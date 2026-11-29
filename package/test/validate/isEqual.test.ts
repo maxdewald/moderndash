@@ -111,6 +111,57 @@ test("arrays with different lengths", () => {
     expect(isEqual([1, 2, 3], [1, 2])).toBe(false);
 });
 
+test("maps", () => {
+    expect(isEqual(new Map(), new Map())).toBe(true);
+    expect(isEqual(new Map([[1, 2]]), new Map([[1, 2]]))).toBe(true);
+    expect(isEqual(new Map([["a", 1], ["b", 2]]), new Map([["b", 2], ["a", 1]]))).toBe(true);
+    expect(isEqual(new Map([[1, { a: [1] }]]), new Map([[1, { a: [1] }]]))).toBe(true);
+    expect(isEqual(new Map([[Number.NaN, 1]]), new Map([[Number.NaN, 1]]))).toBe(true);
+
+    expect(isEqual(new Map([[1, 2]]), new Map([[1, 3]]))).toBe(false);
+    expect(isEqual(new Map([[1, 2]]), new Map([[2, 2]]))).toBe(false);
+    expect(isEqual(new Map([[1, 2]]), new Map([[1, 2], [2, 3]]))).toBe(false);
+    expect(isEqual(new Map([[1, 2]]), new Set([1]))).toBe(false);
+});
+
+test("maps with object keys", () => {
+    const key = { id: 1 };
+    expect(isEqual(new Map([[key, 1]]), new Map([[key, 1]]))).toBe(true);
+    expect(isEqual(new Map([[{ id: 1 }, 1]]), new Map([[{ id: 1 }, 1]]))).toBe(true);
+    expect(isEqual(new Map([[{ id: 1 }, 1], [{ id: 2 }, 2]]), new Map([[{ id: 2 }, 2], [{ id: 1 }, 1]]))).toBe(true);
+
+    expect(isEqual(new Map([[{ id: 1 }, 1]]), new Map([[{ id: 1 }, 2]]))).toBe(false);
+    expect(isEqual(new Map([[{ id: 1 }, 1]]), new Map([[{ id: 2 }, 1]]))).toBe(false);
+    expect(isEqual(new Map([[{ id: 1 }, 1], [{ id: 1 }, 1]]), new Map([[{ id: 1 }, 1], [{ id: 2 }, 1]]))).toBe(false);
+});
+
+test("sets", () => {
+    expect(isEqual(new Set(), new Set())).toBe(true);
+    expect(isEqual(new Set([1]), new Set([1]))).toBe(true);
+    expect(isEqual(new Set([1, 2, 3]), new Set([3, 2, 1]))).toBe(true);
+    expect(isEqual(new Set([Number.NaN]), new Set([Number.NaN]))).toBe(true);
+
+    expect(isEqual(new Set([1, 2, 3, 4]), new Set([1, 2, 3, 5]))).toBe(false);
+    expect(isEqual(new Set([1]), new Set([1, 2]))).toBe(false);
+    expect(isEqual(new Set(["1"]), new Set([1]))).toBe(false);
+});
+
+test("sets with object values", () => {
+    const value = { id: 1 };
+    expect(isEqual(new Set([value]), new Set([value]))).toBe(true);
+    expect(isEqual(new Set([{ id: 1 }, [1, 2]]), new Set([[1, 2], { id: 1 }]))).toBe(true);
+    expect(isEqual(new Set([value, { id: 2 }]), new Set([{ id: 2 }, value]))).toBe(true);
+
+    expect(isEqual(new Set([{ id: 1 }]), new Set([{ id: 2 }]))).toBe(false);
+    expect(isEqual(new Set([{ id: 1 }, { id: 1 }]), new Set([{ id: 1 }, { id: 2 }]))).toBe(false);
+    expect(isEqual(new Set([{ id: 1 }, { id: 2 }]), new Set([{ id: 1 }, { id: 1 }]))).toBe(false);
+});
+
+test("nested maps and sets", () => {
+    expect(isEqual({ a: new Map([["x", new Set([1, 2])]]) }, { a: new Map([["x", new Set([2, 1])]]) })).toBe(true);
+    expect(isEqual({ a: new Map([["x", new Set([1, 2])]]) }, { a: new Map([["x", new Set([1, 3])]]) })).toBe(false);
+});
+
 // eslint-disable-next-line unicorn/consistent-function-scoping
 const testFunction = () => { return 1 };
 test("functions", () => {
