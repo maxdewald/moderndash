@@ -1,19 +1,18 @@
 {
-	"name": "benchmark",
-	"version": "1.0.0",
-	"private": true,
-	"scripts": {
-		"bench": "vitest bench"
-	},
-	"dependencies": {
-	},
-	"devDependencies": {
-        "@types/lodash-es": "latest",
-		"moderndash": "../package",
-		"lodash-es": "latest",
-		"radash": "latest",
-		"remeda": "latest",
-		"rambda": "latest"
-	},
-	"type": "module"
+    "name": "benchmark",
+    "type": "module",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "bench": "vitest bench --run --reporter=verbose",
+        "bench:report": "vitest bench --run --reporter=json --outputFile=bench-results.json && node convertToTable.mjs bench-results.json"
+    },
+    "devDependencies": {
+        "@types/lodash-es": "4.17.12",
+        "lodash-es": "4.18.1",
+        "moderndash": "../package",
+        "radash": "12.1.1",
+        "rambda": "11.4.0",
+        "remeda": "2.62.4"
+    }
 }

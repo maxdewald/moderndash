@@ -35,11 +35,10 @@ jobs:
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2.1.2
         with:
-          publish: npx changeset publish
-          title: Release Package
-          commit: Release Commit
+          publish-script: npx changeset publish
+          pr-title: Release Package
+          commit-message: Release Commit
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true

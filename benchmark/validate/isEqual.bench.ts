@@ -1,65 +1,107 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-import { isEqual as equalLodash } from "lodash-es";
-import { isEqual } from "moderndash";
-import { isEqual as equalRadash } from "radash";
-import { equals as equalRemeda } from "remeda";
-import { bench, describe } from "vitest";
+import { isEqual as equalLodash } from 'lodash-es'
+import { isEqual } from 'moderndash'
+import { isEqual as equalRadash } from 'radash'
+import { isDeepEqual as equalRemeda } from 'remeda'
+import { expect, test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-describe("isEqual", () => {
-    const object = { "a": 1, "b": 2, "c": 3, "d": [1, 2, 3] };
-    const other = { "a": 1, "b": 2, "c": 3, "d": [1, 2, 4] };
-    const same = structuredClone(object);
+function runCases(cases: readonly (readonly [unknown, unknown, boolean])[], implementation: (left: unknown, right: unknown) => boolean) {
+    for (const [left, right, expected] of cases)
+        expect(implementation(left, right)).toBe(expected)
 
-    const set = new Set([1, 2, 3, 4]);
-    const sameSet = new Set([1, 2, 3, 4]);
-    const otherSet = new Set([1, 2, 3, 5]);
+    return () => {
+        for (const [left, right] of cases)
+            consume(implementation(left, right))
+    }
+}
 
-    // Try object with regex/map/date
-    const complex = { "a": 1, "b": 2, "c": 3, "d": [1, 2, 3], "e": /abc/, "f": new Map(), "g": new Date(1) };
-    const sameComplex = { "a": 1, "b": 2, "c": 3, "d": [1, 2, 3], "e": /abc/, "f": new Map(), "g": new Date(1) };
-    const otherComplex = { "a": 1, "b": 2, "c": 3, "d": [1, 2, 3], "e": /abc/, "f": new Map(), "g": new Date(3) };
+test('isEqual', async ({ bench }) => {
+    const object = {
+        a: 1,
+        b: 2,
+        c: 3,
+        d: [1, 2, 3],
+    }
+    const complex = {
+        ...object,
+        e: /abc/,
+        f: {
+            x: [1, 2],
+        },
+        g: new Date(1),
+    }
+    const cases = [
+        [
+            object,
+            {
+                ...object,
+                d: [1, 2, 4],
+            },
+            false,
+        ],
+        [
+            object,
+            structuredClone(object),
+            true,
+        ],
+        [
+            complex,
+            {
+                ...structuredClone(complex),
+                g: new Date(3),
+            },
+            false,
+        ],
+        [
+            complex,
+            structuredClone(complex),
+            true,
+        ],
+    ] as const
 
-    bench("moderndash", () => {
-        isEqual(object, other);
-        isEqual(object, same);
+    await bench.compare(
+        bench('moderndash', runCases(cases, isEqual)),
+        bench('lodash', runCases(cases, equalLodash)),
+        bench('radash', runCases(cases, equalRadash)),
+        bench('remeda', runCases(cases, equalRemeda)),
+        timing,
+    )
+})
 
-        isEqual(complex, otherComplex);
-        isEqual(complex, sameComplex);
+test('isEqual: maps and sets', async ({ bench }) => {
+    const values = Array.from({ length: 16 }, (_, index) => ({
+        items: [index],
+    }))
+    const map = new Map(values.map((value, index) => [index, value]))
+    const set = new Set(values)
+    const equalMap = new Map(structuredClone([...map]).reverse())
+    const equalSet = new Set(structuredClone(values).reverse())
+    const cases = [
+        [map, equalMap, true],
+        [
+            map,
+            new Map(equalMap).set(values.length - 1, {
+                items: [-1],
+            }),
+            false,
+        ],
+        [set, equalSet, true],
+        [
+            set,
+            new Set([
+                ...structuredClone(values.slice(0, -1)),
+                {
+                    items: [-1],
+                },
+            ]),
+            false,
+        ],
+    ] as const
 
-        isEqual(set, otherSet);
-        isEqual(set, sameSet);
-    });
-
-    bench("lodash", () => {
-        equalLodash(object, other);
-        equalLodash(object, same);
-
-        equalLodash(complex, otherComplex);
-        equalLodash(complex, sameComplex);
-
-        equalLodash(set, otherSet);
-        equalLodash(set, sameSet);
-    });
-
-    bench("radash", () => {
-        equalRadash(object, other);
-        equalRadash(object, same);
-
-        equalRadash(complex, otherComplex);
-        equalRadash(complex, sameComplex);
-
-        equalRadash(set, otherSet);
-        equalRadash(set, sameSet);
-    });
-
-    bench("remeda", () => {
-        equalRemeda(object, other);
-        equalRemeda(object, same);
-
-        equalRemeda(complex, otherComplex);
-        equalRemeda(complex, sameComplex);
-
-        equalRemeda(set, otherSet);
-        equalRemeda(set, sameSet);
-    });
-});
+    await bench.compare(
+        bench('moderndash', runCases(cases, isEqual)),
+        bench('lodash', runCases(cases, equalLodash)),
+        bench('remeda', runCases(cases, equalRemeda)),
+        timing,
+    )
+})

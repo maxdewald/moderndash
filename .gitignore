@@ -10,5 +10,6 @@ build
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 package/coverage
+benchmark/bench-results.json
 
 website/src/assets/extractedTypes.json

@@ -1,61 +1,49 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-import { isEmpty as lodashVersion } from "lodash-es";
-import { isEmpty } from "moderndash";
-import { isEmpty as radashVersion } from "radash";
-import { isEmpty as rambdaVersion } from "rambda";
-import { bench, describe } from "vitest";
+import { isEmpty as lodashVersion } from 'lodash-es'
+import { isEmpty } from 'moderndash'
+import { isEmpty as radashVersion } from 'radash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
+import { randomObjectArray } from '../testData.js'
 
-import { randomObject } from "../testData.js";
+const objects = [
+    {},
+    { a: 1 },
+    ...randomObjectArray(32),
+]
+const collections = [
+    new Set(),
+    new Set([1]),
+    new Map(),
+    new Map([
+        ['a', 1],
+    ]),
+]
 
-describe("isEmpty", () => {
-    const object = { "a": 1, "b": 2, "c": 3, "d": [1, 2, 3] };
-    const emptyObj = {};
-    const set = new Set([1, 2, 3, 4]);
-    const emptySet = new Set();
-    
-    const map = new Map([["a", 1], ["b", 2], ["c", 3], ["d", 4]]);
-    const emptyMap = new Map();
+test('isEmpty: plain objects', async ({ bench }) => {
+    const run = (implementation: (value: object) => boolean) => () => {
+        for (const value of objects)
+            consume(implementation(value))
+    }
 
-    const bigObject = randomObject(6, true);
+    await bench.compare(
+        bench('moderndash', run(isEmpty)),
+        bench('lodash', run(lodashVersion)),
+        bench('radash', run(radashVersion)),
+        timing,
+    )
+})
 
+test('isEmpty: maps and sets', async ({ bench }) => {
+    const run = (implementation: (value: object) => boolean) => () => {
+        for (let iteration = 0; iteration < 16; iteration++) {
+            for (const value of collections)
+                consume(implementation(value))
+        }
+    }
 
-    bench("moderndash", () => {
-        isEmpty(object);
-        isEmpty(emptyObj);
-        isEmpty(set);
-        isEmpty(emptySet);
-        isEmpty(map);
-        isEmpty(emptyMap);
-        isEmpty(bigObject);
-    });
-
-    bench("lodash", () => {
-        lodashVersion(object);
-        lodashVersion(emptyObj);
-        lodashVersion(set);
-        lodashVersion(emptySet);
-        lodashVersion(map);
-        lodashVersion(emptyMap);
-        lodashVersion(bigObject);
-    });
-
-    bench("radash", () => {
-        radashVersion(object);
-        radashVersion(emptyObj);
-        radashVersion(set);
-        radashVersion(emptySet);
-        radashVersion(map);
-        radashVersion(emptyMap);
-        radashVersion(bigObject);
-    });
-
-    bench("rambda", () => {
-        rambdaVersion(object);
-        rambdaVersion(emptyObj);
-        rambdaVersion(set);
-        rambdaVersion(emptySet);
-        rambdaVersion(map);
-        rambdaVersion(emptyMap);
-        rambdaVersion(bigObject);
-    });
-});
+    await bench.compare(
+        bench('moderndash', run(isEmpty)),
+        bench('lodash', run(lodashVersion)),
+        timing,
+    )
+})

@@ -1,15 +1,15 @@
-import { hash } from "moderndash";
-import { bench, describe } from "vitest";
+import { hash } from 'moderndash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-import { randomObjectArray } from "../testData.js";
+import { randomObjectArray } from '../testData.js'
 
-describe("hash", () => {
-    const objArr = randomObjectArray(20);
+test('hash', async ({ bench }) => {
+    const objArr = randomObjectArray(20)
 
-    bench("moderndash", async () => {
+    await bench('moderndash', async () => {
         for (const obj of objArr) {
-            // eslint-disable-next-line no-await-in-loop
-            await hash(obj);
+            consume(await hash(obj))
         }
-    });
-});
+    }).run(timing)
+})

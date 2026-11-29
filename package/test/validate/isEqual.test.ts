@@ -30,6 +30,14 @@ test("objects", () => {
     expect(isEqual({ a: 1 }, { a: 2 })).toBe(false);
 });
 
+test("objects with different key orders", () => {
+    const a = { a: 1, b: 2 };
+    const b = { b: 2, a: 1 };
+
+    expect(isEqual(a, b)).toBe(true);
+    expect(isEqual(b, a)).toBe(true);
+});
+
 test("dates", () => {
     expect(isEqual(new Date(1), new Date(1))).toBe(true);
     expect(isEqual(new Date(1), new Date(2))).toBe(false);
@@ -45,6 +53,14 @@ test("nested objects", () => {
     expect(isEqual({ a: { b: 1 } }, { a: { b: 2 } })).toBe(false);
 });
 
+test("nested objects with different key orders", () => {
+    const a = { user: { id: 1, name: "Ada" }, active: true };
+    const b = { active: true, user: { name: "Ada", id: 1 } };
+
+    expect(isEqual(a, b)).toBe(true);
+    expect(isEqual(b, a)).toBe(true);
+});
+
 test("nested arrays", () => {
     expect(isEqual([[1], [2], [3]], [[1], [2], [3]])).toBe(true);
     expect(isEqual([[1], [2], [3]], [[1], [2], [4]])).toBe(false);
@@ -57,10 +73,93 @@ test("nested objects and arrays", () => {
 
 test("objects with different keys", () => {
     expect(isEqual({ a: 1 }, { b: 1 })).toBe(false);
+    expect(isEqual({ a: undefined }, { b: undefined })).toBe(false);
+    expect(isEqual({ a: undefined }, { a: undefined, b: undefined })).toBe(false);
+    expect(isEqual({ a: undefined, b: undefined }, { a: undefined })).toBe(false);
+    expect(isEqual({ a: 1, b: 2 }, { b: 3, a: 1 })).toBe(false);
+});
+
+test("objects with a shared key prefix", () => {
+    expect(isEqual({ a: 1, b: 2, c: 3 }, { a: 1, c: 3, b: 2 })).toBe(true);
+    expect(isEqual({ a: 1, b: 2, c: 3 }, { a: 1, b: 2, d: 3 })).toBe(false);
+    expect(isEqual({ a: 1, b: 2, c: 3 }, { a: 1, c: 3, d: 2 })).toBe(false);
+});
+
+test("objects with different keys do not read getters", () => {
+    const a = {
+        get shared() { throw new Error("Unexpected property access"); },
+        onlyA: 0,
+    };
+    const b = { shared: 1, onlyB: 0 };
+
+    expect(isEqual(a, b)).toBe(false);
+    expect(isEqual(b, a)).toBe(false);
+});
+
+test("objects compare only their own enumerable keys", () => {
+    const inherited = { b: 1 };
+    Object.setPrototypeOf(inherited, { a: 1 });
+    const nonEnumerable = Object.defineProperty({ b: 1 }, "a", { value: 1 });
+
+    for (const other of [inherited, nonEnumerable]) {
+        expect(isEqual({ a: 1 }, other)).toBe(false);
+        expect(isEqual(other, { a: 1 })).toBe(false);
+    }
 });
 
 test("arrays with different lengths", () => {
     expect(isEqual([1, 2, 3], [1, 2])).toBe(false);
+});
+
+test("maps", () => {
+    expect(isEqual(new Map(), new Map())).toBe(true);
+    expect(isEqual(new Map([[1, 2]]), new Map([[1, 2]]))).toBe(true);
+    expect(isEqual(new Map([["a", 1], ["b", 2]]), new Map([["b", 2], ["a", 1]]))).toBe(true);
+    expect(isEqual(new Map([[1, { a: [1] }]]), new Map([[1, { a: [1] }]]))).toBe(true);
+    expect(isEqual(new Map([[Number.NaN, 1]]), new Map([[Number.NaN, 1]]))).toBe(true);
+
+    expect(isEqual(new Map([[1, 2]]), new Map([[1, 3]]))).toBe(false);
+    expect(isEqual(new Map([[1, 2]]), new Map([[2, 2]]))).toBe(false);
+    expect(isEqual(new Map([[1, 2]]), new Map([[1, 2], [2, 3]]))).toBe(false);
+    expect(isEqual(new Map([[1, 2]]), new Set([1]))).toBe(false);
+});
+
+test("maps with object keys", () => {
+    const key = { id: 1 };
+    expect(isEqual(new Map([[key, 1]]), new Map([[key, 1]]))).toBe(true);
+    expect(isEqual(new Map([[{ id: 1 }, 1]]), new Map([[{ id: 1 }, 1]]))).toBe(true);
+    expect(isEqual(new Map([[{ id: 1 }, 1], [{ id: 2 }, 2]]), new Map([[{ id: 2 }, 2], [{ id: 1 }, 1]]))).toBe(true);
+
+    expect(isEqual(new Map([[{ id: 1 }, 1]]), new Map([[{ id: 1 }, 2]]))).toBe(false);
+    expect(isEqual(new Map([[{ id: 1 }, 1]]), new Map([[{ id: 2 }, 1]]))).toBe(false);
+    expect(isEqual(new Map([[{ id: 1 }, 1], [{ id: 1 }, 1]]), new Map([[{ id: 1 }, 1], [{ id: 2 }, 1]]))).toBe(false);
+});
+
+test("sets", () => {
+    expect(isEqual(new Set(), new Set())).toBe(true);
+    expect(isEqual(new Set([1]), new Set([1]))).toBe(true);
+    expect(isEqual(new Set([1, 2, 3]), new Set([3, 2, 1]))).toBe(true);
+    expect(isEqual(new Set([Number.NaN]), new Set([Number.NaN]))).toBe(true);
+
+    expect(isEqual(new Set([1, 2, 3, 4]), new Set([1, 2, 3, 5]))).toBe(false);
+    expect(isEqual(new Set([1]), new Set([1, 2]))).toBe(false);
+    expect(isEqual(new Set(["1"]), new Set([1]))).toBe(false);
+});
+
+test("sets with object values", () => {
+    const value = { id: 1 };
+    expect(isEqual(new Set([value]), new Set([value]))).toBe(true);
+    expect(isEqual(new Set([{ id: 1 }, [1, 2]]), new Set([[1, 2], { id: 1 }]))).toBe(true);
+    expect(isEqual(new Set([value, { id: 2 }]), new Set([{ id: 2 }, value]))).toBe(true);
+
+    expect(isEqual(new Set([{ id: 1 }]), new Set([{ id: 2 }]))).toBe(false);
+    expect(isEqual(new Set([{ id: 1 }, { id: 1 }]), new Set([{ id: 1 }, { id: 2 }]))).toBe(false);
+    expect(isEqual(new Set([{ id: 1 }, { id: 2 }]), new Set([{ id: 1 }, { id: 1 }]))).toBe(false);
+});
+
+test("nested maps and sets", () => {
+    expect(isEqual({ a: new Map([["x", new Set([1, 2])]]) }, { a: new Map([["x", new Set([2, 1])]]) })).toBe(true);
+    expect(isEqual({ a: new Map([["x", new Set([1, 2])]]) }, { a: new Map([["x", new Set([1, 3])]]) })).toBe(false);
 });
 
 // eslint-disable-next-line unicorn/consistent-function-scoping

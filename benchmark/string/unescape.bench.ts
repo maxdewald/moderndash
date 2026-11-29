@@ -1,22 +1,24 @@
-import { unescape as lodashVersion } from "lodash-es";
-import { escapeHtml, unescapeHtml } from "moderndash";
-import { bench, describe } from "vitest";
+import { unescape as lodashVersion } from 'lodash-es'
+import { escapeHtml, unescapeHtml } from 'moderndash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-import { randomStringArray } from "../testData.js";
+import { randomStringArray } from '../testData.js'
 
-describe("escapeHtml", () => {
-    const strings = randomStringArray(100, "abcdefgh$%^&*()_+{}[]|\\:;\"'<>,.?/").map(str => escapeHtml(str));
+test('unescapeHtml', async ({ bench }) => {
+    const strings = randomStringArray(100, 'abcdefgh$%^&*()_+{}[]|\\:;"\'<>,.?/').map(str => escapeHtml(str))
 
-
-    bench("moderndash", () => {
-        for (const str of strings) {
-            unescapeHtml(str);
-        }
-    });
-
-    bench("lodash", () => {
-        for (const str of strings) {
-            lodashVersion(str);
-        }
-    });
-});
+    await bench.compare(
+        bench('moderndash', () => {
+            for (const str of strings) {
+                consume(unescapeHtml(str))
+            }
+        }),
+        bench('lodash', () => {
+            for (const str of strings) {
+                consume(lodashVersion(str))
+            }
+        }),
+        timing,
+    )
+})

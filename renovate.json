@@ -34,7 +34,12 @@
       "matchPackagePatterns": ["*"],
       "groupName": "ModernDash Benchmark Dependencies",
       "groupSlug": "moderndash-benchmark"
+    },
+    {
+      "description": "typedoc, svelte-check and typescript-eslint don't support TS 7 yet",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
     }
   ],
-  "ignoreDeps": ["node", "npm", "ctix", "eslint"]
+  "ignoreDeps": ["node", "npm", "ctix"]
 }

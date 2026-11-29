@@ -1,21 +1,24 @@
-import { deburr as lodashVersion } from "lodash-es";
-import { deburr } from "moderndash";
-import { bench, describe } from "vitest";
+import { deburr as lodashVersion } from 'lodash-es'
+import { deburr } from 'moderndash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-import { randomStringArray } from "../testData.js";
+import { randomStringArray } from '../testData.js'
 
-describe("deburr", () => {
-    const strings = randomStringArray(100, "avdasfaáäæÅèÊøœßðþłŋĦĲ");
+test('deburr', async ({ bench }) => {
+    const strings = randomStringArray(100, 'avdasfaáäæÅèÊøœßðþłŋĦĲ')
 
-    bench("moderndash", () => {
-        for (const str of strings) {
-            deburr(str);
-        }
-    });
-
-    bench("lodash", () => {
-        for (const str of strings) {
-            lodashVersion(str);
-        }
-    });
-});
+    await bench.compare(
+        bench('moderndash', () => {
+            for (const str of strings) {
+                consume(deburr(str))
+            }
+        }),
+        bench('lodash', () => {
+            for (const str of strings) {
+                consume(lodashVersion(str))
+            }
+        }),
+        timing,
+    )
+})

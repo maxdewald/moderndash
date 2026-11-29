@@ -1,20 +1,19 @@
-import { move, randomInt } from "moderndash";
-import { move as rambdaVersion } from "rambda";
-import { bench, describe } from "vitest";
+import { move } from 'moderndash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
+import { randomNumberArray } from '../testData.js'
 
+test('move', async ({ bench }) => {
+    const original = Array.from({ length: 10000 }, (_, index) => index + 1)
+    const targets = randomNumberArray(100, 0, original.length - 1)
+    let array = [...original]
 
-describe ("move", () => {
-    const arr = Array.from({ length: 10000 }, (_, i) => i + 1);
-
-    bench("moderndash", () => {
-        for (let i = 0; i < arr.length / 3; i++) {
-            move(arr, i, randomInt(0, arr.length - 1));
-        }
-    });
-
-    bench("rambda", () => {
-        for (let i = 0; i < arr.length / 3; i++) {
-            rambdaVersion(i, randomInt(0, arr.length - 1), arr);
-        }
-    });
-});
+    await bench('moderndash', {
+        beforeEach() {
+            array = [...original]
+        },
+    }, () => {
+        for (let index = 0; index < targets.length; index++)
+            consume(move(array, index, targets[index]))
+    }).run(timing)
+})

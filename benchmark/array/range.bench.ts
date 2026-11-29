@@ -1,44 +1,41 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-import { range as lodashVersion } from "lodash-es";
-import { range } from "moderndash";
-import { range as radashVersion } from "radash";
-import { bench, describe } from "vitest";
+import { range as lodashVersion } from 'lodash-es'
+import { range } from 'moderndash'
+import { range as radashVersion } from 'radash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-describe("range", () => {
-    const start = 0;
-    const end = 1000000;
-    const step = 2;
+const end = 100_000
+const step = 2
+const implementations = {
+    moderndash: () => range(0, end, step),
+    lodash: () => lodashVersion(0, end + 1, step),
+    radash: () => radashVersion(0, end, value => value, step),
+}
 
-    bench("moderndash", () => {
-        for (let i = 0; i < 10; i++) {
-            // Generate full array
-            range(start + i, end + i, step + i);
+test('range: materialize', async ({ bench }) => {
+    await bench.compare(
+        bench('moderndash', () => consume(implementations.moderndash())),
+        bench('lodash', () => consume(implementations.lodash())),
+        bench('radash', () => consume(Array.from(implementations.radash()))),
+        timing,
+    )
+})
 
-            // iterate over range and break early
-            for (const num of range(start - i, end - i, step + i)) {
-                if (num > end / 3)
-                    break;
-            }
+test('range: consume prefix', async ({ bench }) => {
+    const run = (makeRange: () => Iterable<number>) => () => {
+        let sum = 0
+        for (const value of makeRange()) {
+            if (value > 1000)
+                break
+            sum += value
         }
-    });
-    
-    bench("lodash", () => {
-        for (let i = 0; i < 10; i++) {
-            lodashVersion(start + i, end + i, step + i);
-            for (const num of lodashVersion(start - i, end - i, step + i)) {
-                if (num > end / 3)
-                    break;
-            }
-        }
-    });
-   
-    bench("radash", () => {
-        for (let i = 0; i < 10; i++) {
-            [...radashVersion(start + i, end + i, v => v, step + i)];
-            for (const num of range(start - i, end - i, step + i)) {
-                if (num > end / 3)
-                    break;
-            }
-        }
-    });
-});
+        consume(sum)
+    }
+
+    await bench.compare(
+        bench('moderndash', run(implementations.moderndash)),
+        bench('lodash', run(implementations.lodash)),
+        bench('radash', run(implementations.radash)),
+        timing,
+    )
+})

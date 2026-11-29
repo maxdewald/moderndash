@@ -1,28 +1,30 @@
-import { camelCase as lodashVersion } from "lodash-es";
-import { camelCase } from "moderndash";
-import { camel as radashVersion } from "radash";
-import { bench, describe } from "vitest";
+import { camelCase as lodashVersion } from 'lodash-es'
+import { camelCase } from 'moderndash'
+import { camel as radashVersion } from 'radash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-import { randomStringArray } from "../testData.js";
+import { randomStringArray } from '../testData.js'
 
-describe("camelCase", () => {
-    const stringArray = randomStringArray(200);
+test('camelCase', async ({ bench }) => {
+    const stringArray = randomStringArray(200)
 
-    bench("moderndash", () => {
-        for (const str of stringArray) {
-            camelCase(str);
-        }
-    });
-
-    bench("lodash", () => {
-        for (const str of stringArray) {
-            lodashVersion(str);
-        }
-    });
-
-    bench("radash", () => {
-        for (const str of stringArray) {
-            radashVersion(str);
-        }
-    });
-});
+    await bench.compare(
+        bench('moderndash', () => {
+            for (const str of stringArray) {
+                consume(camelCase(str))
+            }
+        }),
+        bench('lodash', () => {
+            for (const str of stringArray) {
+                consume(lodashVersion(str))
+            }
+        }),
+        bench('radash', () => {
+            for (const str of stringArray) {
+                consume(radashVersion(str))
+            }
+        }),
+        timing,
+    )
+})

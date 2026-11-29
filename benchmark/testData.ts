@@ -1,69 +1,86 @@
-import { randomString } from "moderndash";
+type RandomObject = Record<string, object | number | string | boolean>
 
-type RandomObject = Record<string, object | number | string | boolean>;
+let state = 0x6D2B79F5
 
-const fastRandomInt = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
+function random(): number {
+    state ^= state << 13
+    state ^= state >>> 17
+    state ^= state << 5
+    return (state >>> 0) / 0x100000000
+}
+
+export const fixtureInt = (min: number, max: number) => Math.floor(random() * (max - min + 1)) + min
+
+export function fixtureString(length: number, charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'): string {
+    if (!charset.length)
+        return ''
+
+    let result = ''
+    for (let index = 0; index < length; index++)
+        result += charset[fixtureInt(0, charset.length - 1)]
+    return result
+}
 
 export function randomObject(fieldCount: number, allowNested = true): RandomObject {
-    const generatedObj = {} as RandomObject;
+    const generatedObj = {} as RandomObject
 
     for (let i = 0; i < fieldCount; i++) {
-        let generatedObjField: object | number | string | boolean = "";
+        let generatedObjField: object | number | string | boolean = ''
 
-        switch (fastRandomInt(0, allowNested ? 5 : 4)) {
+        switch (fixtureInt(0, allowNested ? 4 : 3)) {
             case 0:
-                generatedObjField = fastRandomInt(0, 1000);
-                break;
+                generatedObjField = fixtureInt(0, 1000)
+                break
 
             case 1:
-                generatedObjField = Math.random();
-                break;
+                generatedObjField = random()
+                break
 
             case 2:
-                generatedObjField = Math.random() < 0.5;
-                break;
+                generatedObjField = random() < 0.5
+                break
 
             case 3:
-                generatedObjField = randomString(fastRandomInt(0, 3) + 4);
-                break;
+                generatedObjField = fixtureString(fixtureInt(0, 3) + 4)
+                break
 
             case 4:
-                generatedObjField = randomObject(fieldCount, allowNested);
-                break;
+                generatedObjField = randomObject(fieldCount, false)
+                break
         }
 
-        generatedObj[randomString(8)] = generatedObjField;
+        generatedObj[fixtureString(8)] = generatedObjField
     }
 
-    return generatedObj;
+    return generatedObj
 }
 
 export function randomObjectArray(n: number) {
-    const arr = [];
+    const arr = []
 
     for (let i = 0; i < n; i++) {
-        arr.push(randomObject(6));
+        arr.push(randomObject(6))
     }
 
-    return arr;
+    return arr
 }
 
 export function randomStringArray(n: number, charSet?: string) {
-    const arr = [] as string[];
+    const arr = [] as string[]
 
     for (let i = 0; i < n; i++) {
-        arr.push(randomString(fastRandomInt(0, 4) + 4, charSet));
+        arr.push(fixtureString(fixtureInt(0, 4) + 4, charSet))
     }
 
-    return arr;
+    return arr
 }
 
 export function randomNumberArray(n: number, min = 0, max = 1000) {
-    const arr = [] as number[];
+    const arr = [] as number[]
 
     for (let i = 0; i < n; i++) {
-        arr.push(fastRandomInt(min, max));
+        arr.push(fixtureInt(min, max))
     }
 
-    return arr;
+    return arr
 }
