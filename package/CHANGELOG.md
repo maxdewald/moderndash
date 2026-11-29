@@ -1,5 +1,21 @@
 # moderndash
 
+## 5.0.0
+
+### Major Changes
+
+- Drop Node.js 20 support (end-of-life). Node.js 22 or newer is now required. ([`4c38883`](https://github.com/maxdewald/moderndash/commit/4c38883fe1da886628cf22ccb616969b75c2b726))
+
+### Patch Changes
+
+- `isEqual` | Compare object keys independently of their insertion order ([#209](https://github.com/maxdewald/moderndash/pull/209))
+
+- `isEqual` | Compare `Map` and `Set` contents instead of always returning `false` ([#209](https://github.com/maxdewald/moderndash/pull/209))
+
+- `set` | Remove the `hotscript` dependency and type paths with `type-fest` instead ([`c1d64f3`](https://github.com/maxdewald/moderndash/commit/c1d64f3d75ab1a68cf09c3b0542ed4e67b2b1fa2))
+
+- `set` | Fix return type to infer arrays for bracket paths (e.g. `a[0].b`), matching runtime behavior ([`0fbb9db`](https://github.com/maxdewald/moderndash/commit/0fbb9db7eb10f13310fd8e4b8143e857140d377a))
+
 ## 4.0.2
 
 ### Patch Changes
