@@ -79,6 +79,12 @@ test("objects with different keys", () => {
     expect(isEqual({ a: 1, b: 2 }, { b: 3, a: 1 })).toBe(false);
 });
 
+test("objects with a shared key prefix", () => {
+    expect(isEqual({ a: 1, b: 2, c: 3 }, { a: 1, c: 3, b: 2 })).toBe(true);
+    expect(isEqual({ a: 1, b: 2, c: 3 }, { a: 1, b: 2, d: 3 })).toBe(false);
+    expect(isEqual({ a: 1, b: 2, c: 3 }, { a: 1, c: 3, d: 2 })).toBe(false);
+});
+
 test("objects with different keys do not read getters", () => {
     const a = {
         get shared() { throw new Error("Unexpected property access"); },
