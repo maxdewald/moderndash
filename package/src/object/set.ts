@@ -1,6 +1,6 @@
 import type { GenericObject } from "@type/GenericObject";
 import type { PlainObject } from "@type/PlainObject.js";
-import type { Call, Objects } from "hotscript";
+import type { Replace, Split, Paths as TypeFestPaths } from "type-fest";
 
 import { isPlainObject } from "@validate/isPlainObject.js";
 
@@ -9,21 +9,29 @@ const pathSplitRegex = /\.|(?=\[)/g;
 const matchBracketsRegex = /[[\]]/g;
 
 // eslint-disable-next-line @typescript-eslint/ban-types
-type Paths<TObj> = Call<Objects.AllPaths, TObj> | string & {};
-type UpdateObj<TObj, TPath extends string, TVal> =
-    TPath extends `.${infer TRest}` ? UpdateObj<TObj, TRest, TVal>
-        : TPath extends `${infer TKey}[${infer TIndex}]${infer TRest}`
-            ? Call<Objects.Update<TKey, UpdateArray<Call<Objects.Get<TKey>, TObj>, TIndex, TRest, TVal>>, TObj>
-            : Call<Objects.Update<TPath, TVal>, TObj>;
+type Paths<TObj> = (TypeFestPaths<TObj, { bracketNotation: true }> & string) | (string & {});
 
-// Bracket paths create arrays at runtime, replacing any non-array value.
-// Objects.Update treats numeric path components as object keys instead.
-type UpdateArray<TArray, TIndex extends string, TPath extends string, TVal> =
-    TArray extends readonly unknown[]
-        ? TIndex extends keyof TArray
-            ? { [K in keyof TArray]: K extends TIndex ? UpdateObj<TArray[K], TPath, TVal> : TArray[K] }
-            : (TArray[number] | UpdateObj<TArray[number], TPath, TVal>)[]
-        : UpdateObj<{}, TPath, TVal>[];
+// "a.b[0].c" => ["a", "b", "[0]", "c"]
+type PathToKeys<TPath extends string> = Split<Replace<TPath, "[", ".[", { all: true }>, ".", { strict: false }>;
+
+// Mirrors the runtime: non-arrays are replaced by `[]`, non-objects by `{}`.
+type SetKeys<TObj, TKeys extends string[], TVal> = TKeys extends [infer Key extends string, ...infer Rest extends string[]]
+    ? Key extends `[${infer Index}]`
+        ? TObj extends readonly unknown[]
+            ? Index extends keyof TObj
+                ? { [K in keyof TObj]: K extends Index ? SetKeys<TObj[K], Rest, TVal> : TObj[K] }
+                : (TObj[number] | SetKeys<TObj[number], Rest, TVal>)[]
+            : SetKeys<unknown, Rest, TVal>[]
+        : SetKey<TObj extends readonly unknown[] ? Record<never, never> : TObj extends GenericObject ? TObj : Record<never, never>, Key, Rest, TVal>
+    // `infer` hides TVal from the return type's top level, so TS widens `1` to `number`.
+    : TVal extends infer V ? V : never;
+type SetKey<TObj, Key extends string, Rest extends string[], TVal> = {
+    [P in keyof TObj | Key]: P extends Key
+        ? SetKeys<P extends keyof TObj ? TObj[P] : unknown, Rest, TVal>
+        : P extends keyof TObj ? TObj[P] : never
+};
+
+type UpdateObj<TObj extends PlainObject, TPath extends string, TVal> = SetKeys<TObj, PathToKeys<TPath>, TVal>;
 
 /**
  * Sets the value at path of object. If a portion of path doesn’t exist, it’s created.

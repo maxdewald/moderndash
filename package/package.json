@@ -55,7 +55,6 @@
     "provenance": true
   },
   "dependencies": {
-    "hotscript": "1.0.13",
     "type-fest": "6.0.3"
   },
   "devDependencies": {
