@@ -9,7 +9,14 @@ import { randomObjectArray } from "../testData.js";
 describe("omit", () => {
     
     const objects = randomObjectArray(30);
-    const objWithAField = objects.map((obj) => ({ ...obj, a: "a", b: "b", c: "c", d: "d", e: "e" }));
+    const objWithAField = objects.map((obj) => ({
+        ...obj,
+        a: "a",
+        b: "b",
+        c: "c",
+        d: "d",
+        e: "e",
+    }));
     
     bench("moderndash", () => {
         for (const obj of objWithAField) {
