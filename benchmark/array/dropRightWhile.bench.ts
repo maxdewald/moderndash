@@ -1,20 +1,23 @@
-import { dropRightWhile as lodashVersion } from "lodash-es";
-import { dropRightWhile } from "moderndash";
-import { bench, describe } from "vitest";
+import { dropRightWhile as lodashVersion } from 'lodash-es'
+import { dropRightWhile } from 'moderndash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-import { randomNumberArray, randomStringArray } from "../testData.js";
+import { randomNumberArray, randomStringArray } from '../testData.js'
 
-describe("dropRightWhile", () => {
-    const numArray = randomNumberArray(200);
-    const stringArray = randomStringArray(200);
+test('dropRightWhile', async ({ bench }) => {
+    const numArray = randomNumberArray(200)
+    const stringArray = randomStringArray(200)
 
-    bench("moderndash", () => {
-        dropRightWhile(numArray, (num) => num < 20);
-        dropRightWhile(stringArray, (str) => str.includes("a"));
-    });
-
-    bench("lodash", () => {
-        lodashVersion(numArray, (num) => num < 20);
-        lodashVersion(stringArray, (str) => str.includes("a"));
-    });
-});
+    await bench.compare(
+        bench('moderndash', () => {
+            consume(dropRightWhile(numArray, num => num < 20))
+            consume(dropRightWhile(stringArray, str => str.includes('a')))
+        }),
+        bench('lodash', () => {
+            consume(lodashVersion(numArray, num => num < 20))
+            consume(lodashVersion(stringArray, str => str.includes('a')))
+        }),
+        timing,
+    )
+})

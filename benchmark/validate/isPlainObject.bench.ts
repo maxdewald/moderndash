@@ -1,28 +1,35 @@
-import { isPlainObject as lodashVersion } from "lodash-es";
-import { isPlainObject } from "moderndash";
-import { isObject as radashVersion } from "radash";
-import { bench, describe } from "vitest";
+import { isPlainObject as lodashVersion } from 'lodash-es'
+import { isPlainObject } from 'moderndash'
+import { isPlainObject as remedaVersion } from 'remeda'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-import { randomNumberArray, randomObjectArray, randomStringArray } from "../testData.js";
+import { randomNumberArray, randomObjectArray, randomStringArray } from '../testData.js'
 
-describe("isPlainObject", () => {
-    const elements = [...randomObjectArray(20), ...randomNumberArray(10), ...randomStringArray(12), ...randomObjectArray(5)];
+test('isPlainObject', async ({ bench }) => {
+    const elements = [
+        ...randomObjectArray(20),
+        ...randomNumberArray(10),
+        ...randomStringArray(12),
+        ...randomObjectArray(5),
+    ]
 
-    bench("moderndash", () => {
-        for (const object of elements) {
-            isPlainObject(object);
-        }
-    });
-
-    bench("radash", () => {
-        for (const object of elements) {
-            radashVersion(object);
-        }
-    });
-
-    bench("lodash", () => {
-        for (const object of elements) {
-            lodashVersion(object);
-        }
-    });    
-});
+    await bench.compare(
+        bench('moderndash', () => {
+            for (const object of elements) {
+                consume(isPlainObject(object))
+            }
+        }),
+        bench('remeda', () => {
+            for (const object of elements) {
+                consume(remedaVersion(object))
+            }
+        }),
+        bench('lodash', () => {
+            for (const object of elements) {
+                consume(lodashVersion(object))
+            }
+        }),
+        timing,
+    )
+})

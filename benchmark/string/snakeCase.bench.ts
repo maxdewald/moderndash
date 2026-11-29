@@ -1,21 +1,24 @@
-import { snakeCase } from "moderndash";
-import { snake as radashVersion } from "radash";
-import { bench, describe } from "vitest";
+import { snakeCase } from 'moderndash'
+import { snake as radashVersion } from 'radash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-import { randomStringArray } from "../testData.js";
+import { randomStringArray } from '../testData.js'
 
-describe("snakeCase", () => {
-    const stringArray = randomStringArray(200);
+test('snakeCase', async ({ bench }) => {
+    const stringArray = randomStringArray(200)
 
-    bench("moderndash", () => {
-        for (const str of stringArray) {
-            snakeCase(str);
-        }
-    });
-
-    bench("radash", () => {
-        for (const str of stringArray) {
-            radashVersion(str);
-        }
-    });
-});
+    await bench.compare(
+        bench('moderndash', () => {
+            for (const str of stringArray) {
+                consume(snakeCase(str))
+            }
+        }),
+        bench('radash', () => {
+            for (const str of stringArray) {
+                consume(radashVersion(str))
+            }
+        }),
+        timing,
+    )
+})

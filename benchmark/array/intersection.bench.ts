@@ -1,53 +1,57 @@
-import { intersection as lodashVersion, intersectionWith as lodashVersionWith } from "lodash-es";
-import { intersection } from "moderndash";
-import { intersection as remedaVersion } from "remeda";
-import { bench, describe } from "vitest";
+import { intersection as lodashVersion, intersectionWith as lodashVersionWith } from 'lodash-es'
+import { intersection } from 'moderndash'
+import { intersection as remedaVersion } from 'remeda'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-import { randomNumberArray, randomStringArray } from "../testData.js";
+import { randomNumberArray, randomStringArray } from '../testData.js'
 
-const arraySize = 100;
+const arraySize = 100
 
-describe("intersection", () => {
-    const numberArrays = Array.from({ length: arraySize }, () => randomNumberArray(arraySize, 0, 50));
-    const stringArrays = Array.from({ length: arraySize }, () => randomStringArray(arraySize));
+test('intersection', async ({ bench }) => {
+    const numberArrays = Array.from({ length: arraySize + 1 }, () => randomNumberArray(arraySize, 0, 50))
+    const stringArrays = Array.from({ length: arraySize + 1 }, () => randomStringArray(arraySize))
 
-    bench("moderndash", () => {
-        for (let i = 0; i < arraySize; i++) {
-            intersection(numberArrays[i], numberArrays[i + 1]);
-            intersection(stringArrays[i], stringArrays[i + 1]);
-        }
-    });
+    await bench.compare(
+        bench('moderndash', () => {
+            for (let i = 0; i < arraySize; i++) {
+                consume(intersection(numberArrays[i], numberArrays[i + 1]))
+                consume(intersection(stringArrays[i], stringArrays[i + 1]))
+            }
+        }),
+        bench('lodash', () => {
+            for (let i = 0; i < arraySize; i++) {
+                consume(lodashVersion(numberArrays[i], numberArrays[i + 1]))
+                consume(lodashVersion(stringArrays[i], stringArrays[i + 1]))
+            }
+        }),
+        bench('remeda', () => {
+            for (let i = 0; i < arraySize; i++) {
+                consume(remedaVersion(numberArrays[i], numberArrays[i + 1]))
+                consume(remedaVersion(stringArrays[i], stringArrays[i + 1]))
+            }
+        }),
+        timing,
+    )
+})
 
-    bench("lodash", () => {
-        for (let i = 0; i < arraySize; i++) {
-            lodashVersion(numberArrays[i], numberArrays[i + 1]);
-            lodashVersion(stringArrays[i], stringArrays[i + 1]);
-        }
-    });
+test('intersectionWith', async ({ bench }) => {
+    const numberArrays = Array.from({ length: arraySize + 1 }, () => randomNumberArray(arraySize, 0, 50))
+    const stringArrays = Array.from({ length: arraySize + 1 }, () => randomStringArray(arraySize))
 
-    bench("remeda", () => {
-        for (let i = 0; i < arraySize; i++) {
-            remedaVersion(numberArrays[i], numberArrays[i + 1]);
-            remedaVersion(stringArrays[i], stringArrays[i + 1]);
-        }
-    });
-});
-
-describe("intersectionWith", () => {
-    const numberArrays = Array.from({ length: arraySize }, () => randomNumberArray(arraySize, 0, 50));
-    const stringArrays = Array.from({ length: arraySize }, () => randomStringArray(arraySize));
-
-    bench("moderndash", () => {
-        for (let i = 0; i < arraySize; i++) {
-            intersection(numberArrays[i], numberArrays[i + 1], (a, b) => a - b === 0);
-            intersection(stringArrays[i], stringArrays[i + 1], (a, b) => a.replace("a", "") === b.replace("a", "b"));
-        }
-    });
-
-    bench("lodash", () => {
-        for (let i = 0; i < arraySize; i++) {
-            lodashVersionWith(numberArrays[i], numberArrays[i + 1], (a, b) => a - b === 0);
-            lodashVersionWith(stringArrays[i], stringArrays[i + 1], (a, b) => a.replace("a", "") === b.replace("a", "b"));
-        }
-    });
-});
+    await bench.compare(
+        bench('moderndash', () => {
+            for (let i = 0; i < arraySize; i++) {
+                consume(intersection(numberArrays[i], numberArrays[i + 1], (a, b) => a - b === 0))
+                consume(intersection(stringArrays[i], stringArrays[i + 1], (a, b) => a.replace('a', '') === b.replace('a', 'b')))
+            }
+        }),
+        bench('lodash', () => {
+            for (let i = 0; i < arraySize; i++) {
+                consume(lodashVersionWith(numberArrays[i], numberArrays[i + 1], (a, b) => a - b === 0))
+                consume(lodashVersionWith(stringArrays[i], stringArrays[i + 1], (a, b) => a.replace('a', '') === b.replace('a', 'b')))
+            }
+        }),
+        timing,
+    )
+})

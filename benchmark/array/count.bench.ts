@@ -1,28 +1,34 @@
+import { countBy as lodashVersion } from 'lodash-es'
+import { count } from 'moderndash'
+import { counting as radashVersion } from 'radash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
+import { fixtureInt, fixtureString } from '../testData.js'
 
+const arraySize = 10000
+function getRandomArray() {
+    return Array.from({ length: arraySize }, () => ({
+        a: fixtureString(3),
+        b: fixtureInt(1, 3),
+    }))
+}
 
-import { countBy as lodashVersion } from "lodash-es";
-import { count, randomInt, randomString } from "moderndash";
-import { counting as radashVersion } from "radash";
-import { bench, describe } from "vitest";
+test('count', async ({ bench }) => {
+    const arr = getRandomArray()
 
-const arraySize = 10000;
-const getRandomArray = () => Array.from({ length: arraySize }, () => ({ a: randomString(3), b: randomInt(1, 3) }));
-
-describe("count", () => {
-    const arr = getRandomArray();
-
-    bench("moderndash", () => {
-        count(arr, elem => elem.b);
-        count(arr, elem => elem.a + elem.b.toString());
-    });
-
-    bench("lodash", () => {
-        lodashVersion(arr, elem => elem.b);
-        lodashVersion(arr, elem => elem.a + elem.b.toString());
-    });
-
-    bench("radash", () => {
-        radashVersion(arr, elem => elem.b);
-        radashVersion(arr, elem => elem.a + elem.b.toString());
-    });
-});
+    await bench.compare(
+        bench('moderndash', () => {
+            consume(count(arr, elem => elem.b))
+            consume(count(arr, elem => elem.a + elem.b.toString()))
+        }),
+        bench('lodash', () => {
+            consume(lodashVersion(arr, elem => elem.b))
+            consume(lodashVersion(arr, elem => elem.a + elem.b.toString()))
+        }),
+        bench('radash', () => {
+            consume(radashVersion(arr, elem => elem.b))
+            consume(radashVersion(arr, elem => elem.a + elem.b.toString()))
+        }),
+        timing,
+    )
+})

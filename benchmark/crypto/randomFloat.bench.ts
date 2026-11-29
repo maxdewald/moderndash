@@ -1,14 +1,10 @@
-import { random } from "lodash-es";
-import { randomFloat } from "moderndash";
-import { bench, describe } from "vitest";
+import { randomFloat } from 'moderndash'
+import { test } from 'vitest'
+import { consume, timing } from '../harness.js'
 
-describe("randomFloat", () => {
-    bench("moderndash", () => {
-        randomFloat(0, 1);
-    });
-
-    // uses Math.random and is not cryptographically secure but is faster
-    bench("lodash", () => {
-        random(0, 1, true);
-    });
-});
+test('randomFloat: cryptographically secure', async ({ bench }) => {
+    await bench('moderndash', () => {
+        for (let index = 0; index < 64; index++)
+            consume(randomFloat(0, 1))
+    }).run(timing)
+})
