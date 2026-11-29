@@ -56,7 +56,9 @@ npm install moderndash
 ```
 ## 📋 Requirements
 
-**NodeJS**: >=22.x | **Typescript**: >=5.0
+**Node.js**: >=22
+
+The published types use Type-Fest 6, which officially supports TypeScript 6 with `strict` and `exactOptionalPropertyTypes` enabled.
 
 ## 🚀 Performance
 

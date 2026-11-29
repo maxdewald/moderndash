@@ -1,16 +1,16 @@
-<script lang="ts">
-	import type { PageServerData } from "./$types.js";
+<script lang='ts'>
+    import type { PageServerData } from './$types.js'
 
-	import EditButton from "$components/EditButton.svelte";
-	import Meta from "$components/Meta.svelte";
+    import EditButton from '$components/EditButton.svelte'
+    import Meta from '$components/Meta.svelte'
 
-	let { data }: { data: PageServerData } = $props();
+    const { data }: { data: PageServerData } = $props()
 </script>
 
-<Meta title="Documentation"/>
+<Meta title='Documentation' />
 
-<div id="readme">
+<div id='readme'>
     {@html data.parsedMarkdown}
 </div>
 
-<EditButton href="https://github.com/maxdewald/moderndash/edit/main/README.md"/>
+<EditButton href='https://github.com/maxdewald/moderndash/edit/main/README.md' />

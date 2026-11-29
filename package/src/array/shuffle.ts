@@ -10,12 +10,12 @@
  */
 
 export function shuffle<TElem>(array: readonly TElem[]): TElem[] {
-    const shuffledArray = [...array];
-  
+    const shuffledArray = [...array]
+
     for (let index = shuffledArray.length - 1; index > 0; index--) {
         const randomIndex = Math.floor(Math.random() * (index + 1));
-        [shuffledArray[index], shuffledArray[randomIndex]] = [shuffledArray[randomIndex], shuffledArray[index]];
+        [shuffledArray[index], shuffledArray[randomIndex]] = [shuffledArray[randomIndex], shuffledArray[index]]
     }
-  
-    return shuffledArray;
+
+    return shuffledArray
 }

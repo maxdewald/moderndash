@@ -1,10 +1,10 @@
-import type { GenericFunction } from "@type/GenericFunction.js";
+import type { GenericFunction } from '@type/GenericFunction.js'
 
-type Tail<T extends unknown[]> = T extends [infer _Head, ...infer Tail] ? Tail : never;
+type Tail<T extends unknown[]> = T extends [infer _Head, ...infer Tail] ? Tail : never
 
 /**
  * Transforms a function into a decorator function.
- * 
+ *
  * @example
  * ```typescript
  * function log(func: Function, message: string) {
@@ -13,18 +13,18 @@ type Tail<T extends unknown[]> = T extends [infer _Head, ...infer Tail] ? Tail :
  *     return func(...args);
  *   };
  * }
- * 
+ *
  * const logger = toDecorator(log);
- * 
+ *
  * class TestClass {
  *   @logger("Hello world!")
  *   testMethod() {
- *     return 1;  
+ *     return 1;
  *   }
  * }
- *  
+ *
  * const instance = new TestClass();
- * instance.testMethod(); 
+ * instance.testMethod();
  * // => Log "Hello World" and return 1
  * ```
  * @param func The function to transform.
@@ -34,8 +34,8 @@ type Tail<T extends unknown[]> = T extends [infer _Head, ...infer Tail] ? Tail :
 export function toDecorator<TFunc extends GenericFunction<TFunc>>(func: TFunc) {
     return function (...args: Tail<Parameters<TFunc>>) {
         return function (originalMethod: unknown, _context: ClassMethodDecoratorContext) {
-            const funcArgs = [originalMethod, ...args] as Parameters<TFunc>;
-            return func(...funcArgs);
-        };
-    };
+            const funcArgs = [originalMethod, ...args] as Parameters<TFunc>
+            return func(...funcArgs)
+        }
+    }
 }

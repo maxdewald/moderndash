@@ -1,64 +1,64 @@
 {
-  "name": "moderndash",
-  "version": "4.0.2",
-  "type": "module",
-  "description": "A Typescript-First utility library inspired by Lodash. Optimized for modern browsers.",
-  "engines": {
-    "node": ">=22",
-    "npm": ">=10"
-  },
-  "sideEffects": false,
-  "scripts": {
-    "build:index": "barrelsby --directory ./src --delete --exclude src/helpers --location all",
-    "build": "tsup",
-    "prepublishOnly": "npm run test && npm run build && cp '../README.md' './README.md' && cp '../LICENSE' './LICENSE'",
-    "postpublish": "rm './README.md' && rm './LICENSE'",
-    "test-dev": "vitest --ui",
-    "test": "vitest run --coverage"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/maxdewald/moderndash.git"
-  },
-  "keywords": [
-    "lodash",
-    "utility",
-    "helper",
-    "underscore",
-    "esm",
-    "typescript"
-  ],
-  "author": "maxdewald",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/maxdewald/moderndash/issues"
-  },
-  "browserslist": [
-    ">2% and not dead"
-  ],
-  "main": "dist/index.cjs",
-  "module": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+    "name": "moderndash",
+    "type": "module",
+    "version": "4.0.2",
+    "description": "A Typescript-First utility library inspired by Lodash. Optimized for modern browsers.",
+    "author": "maxdewald",
+    "license": "MIT",
+    "homepage": "https://moderndash.io",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/maxdewald/moderndash.git"
     },
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "dist"
-  ],
-  "homepage": "https://moderndash.io",
-  "publishConfig": {
-    "provenance": true
-  },
-  "dependencies": {
-    "type-fest": "6.0.3"
-  },
-  "devDependencies": {
-    "barrelsby": "2.8.1",
-    "tsup": "9.0.0"
-  }
+    "bugs": {
+        "url": "https://github.com/maxdewald/moderndash/issues"
+    },
+    "keywords": [
+        "lodash",
+        "utility",
+        "helper",
+        "underscore",
+        "esm",
+        "typescript"
+    ],
+    "sideEffects": false,
+    "browserslist": [
+        ">2% and not dead"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        },
+        "./package.json": "./package.json"
+    },
+    "main": "dist/index.cjs",
+    "module": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=22",
+        "npm": ">=10"
+    },
+    "scripts": {
+        "build:index": "barrelsby --directory ./src --delete --exclude src/helpers --location all",
+        "build": "tsup",
+        "prepublishOnly": "npm run test && npm run build && cp '../README.md' './README.md' && cp '../LICENSE' './LICENSE'",
+        "postpublish": "rm './README.md' && rm './LICENSE'",
+        "test-dev": "vitest --ui",
+        "test": "vitest run --coverage"
+    },
+    "publishConfig": {
+        "provenance": true
+    },
+    "dependencies": {
+        "type-fest": "6.0.3"
+    },
+    "devDependencies": {
+        "barrelsby": "2.8.1",
+        "tsup": "9.0.0"
+    }
 }

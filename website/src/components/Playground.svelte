@@ -1,83 +1,79 @@
-<script lang="ts">
-	import type { VM } from "@stackblitz/sdk";
+<script lang='ts'>
+    import type { VM } from '@stackblitz/sdk'
 
-	import stackblitz from "@stackblitz/sdk";
-	import { onDestroy, onMount } from "svelte";
+    import stackblitz from '@stackblitz/sdk'
+    import { onMount } from 'svelte'
 
-	let { code }: { code: string } = $props();
+    const { code }: { code: string } = $props()
 
-	let embedElement: HTMLElement | undefined = $state();
-	let stackblitzProject: VM | undefined = $state();
+    let embedElement: HTMLElement | undefined = $state()
+    let stackblitzProject: VM | undefined = $state()
 
-	onMount(createEmbed);
+    const vscodeSettings = {
+        'editor.fontSize': 13,
+        'editor.lineNumbers': 'off',
+        'editor.parameterHints.enabled': true,
+        'editor.inlayHints.enabled': 'on',
+        'typescript.inlayHints.parameterNames.enabled': 'all',
+        'editor.parameterHints': { enabled: true, cycle: true },
+        'editor.folding': false,
+        'editor.lineDecorationsWidth': 20,
+    }
 
-	onDestroy(() => {
-		if (stackblitzProject && embedElement)
-			embedElement.innerHTML = "";
-	});
+    onMount(createEmbed)
 
-	async function createEmbed() {
-		if (!embedElement || stackblitzProject) return;
-		const targetElement = document.createElement("div");
-		embedElement.append(targetElement);
+    async function createEmbed() {
+        if (!embedElement || stackblitzProject)
+            return
+        stackblitzProject = await stackblitz.embedProject(
+            embedElement,
+            {
+                title: 'Node Starter',
+                description: 'A basic Node.js project',
+                template: 'typescript',
+                dependencies: {
+                    moderndash: 'latest',
+                },
+                files: {
+                    'index.html': '',
+                    'index.ts': code,
+                    '.vscode/settings.json': JSON.stringify(vscodeSettings),
+                },
+                settings: {
+                    compile: {
+                        clearConsole: true,
+                    },
+                },
+            },
+            {
+                view: 'default',
+                hideNavigation: true,
+                hideExplorer: true,
+                showSidebar: false,
+                openFile: 'index.ts',
+                devToolsHeight: 100,
+                height: 500,
+            },
+        )
+    }
 
-		stackblitzProject = await stackblitz.embedProject(
-			targetElement,
-			{
-				title: "Node Starter",
-				description: "A basic Node.js project",
-				template: "typescript",
-				dependencies: {
-					"moderndash": "latest"
-				},
-				files: {
-					"index.html": "",
-					"index.ts": code,
-					".vscode/settings.json": JSON.stringify(vscodeSettings)
-				},
-				settings: {
-					compile: {
-						clearConsole: true
-					}
-				}
-			},
-			{
-				view: "default",
-				hideNavigation: true,
-				hideExplorer: true,
-				showSidebar: false,
-				openFile: "index.ts",
-				devToolsHeight: 100,
-				height: 500
-			}
-		);
-	}
+    $effect(() => {
+        void updateCode(code)
+    })
 
-	const vscodeSettings = {
-		"editor.fontSize": 13,
-		"editor.lineNumbers": "off",
-		"editor.parameterHints.enabled": true,
-		"editor.inlayHints.enabled": "on",
-		"typescript.inlayHints.parameterNames.enabled": "all",
-		"editor.parameterHints": { "enabled": true, "cycle": true },
-		"editor.folding": false,
-		"editor.lineDecorationsWidth": 20
-	};
+    async function updateCode(code: string) {
+        if (!stackblitzProject)
+            return
 
-	$effect(() => {
-		void updateCode(code);
-	});
+        await stackblitzProject.applyFsDiff({
+            create: { 'index.ts': code },
+            destroy: [],
+        })
 
-	async function updateCode(code: string) {
-		if (!stackblitzProject) return;
-
-		await stackblitzProject.applyFsDiff({
-			create: { "index.ts": code },
-			destroy: []
-		});
-
-		await stackblitzProject.editor.openFile("index.ts");
-	}
+        await stackblitzProject.editor.openFile('index.ts')
+    }
 </script>
 
-<div bind:this={embedElement} class="bg-gray-900 rounded-md overflow-hidden shadow-xl"></div>
+<div class='bg-gray-900 rounded-md overflow-hidden shadow-xl'>
+    <div bind:this={embedElement}></div>
+</div>

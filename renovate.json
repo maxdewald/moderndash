@@ -1,45 +1,45 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:base"
-  ],
-  "labels": [
-    "Dependency update"
-  ],
-  "schedule": [
-    "before 3am on Monday"
-  ],
-  "separateMajorMinor": false,
-  "packageRules": [
-    {
-      "matchFiles": ["package.json"],
-      "matchPackagePatterns": ["*"],
-      "groupName": "ModernDash Repo Dependencies",
-      "groupSlug": "moderndash-repo"
-    },
-    {
-      "matchFiles": ["website/package.json"],
-      "matchPackagePatterns": ["*"],
-      "groupName": "ModernDash Website Dependencies",
-      "groupSlug": "moderndash-website"
-    },
-    {
-      "matchFiles": ["package/package.json"],
-      "matchPackagePatterns": ["*"],
-      "groupName": "ModernDash Package Dependencies",
-      "groupSlug": "moderndash-package"
-    },
-    {
-      "matchFiles": ["benchmark/package.json"],
-      "matchPackagePatterns": ["*"],
-      "groupName": "ModernDash Benchmark Dependencies",
-      "groupSlug": "moderndash-benchmark"
-    },
-    {
-      "description": "typedoc, svelte-check and typescript-eslint don't support TS 7 yet",
-      "matchPackageNames": ["typescript"],
-      "allowedVersions": "<7"
-    }
-  ],
-  "ignoreDeps": ["node", "npm", "ctix"]
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:base"
+    ],
+    "labels": [
+        "Dependency update"
+    ],
+    "schedule": [
+        "before 3am on Monday"
+    ],
+    "separateMajorMinor": false,
+    "packageRules": [
+        {
+            "matchFiles": ["package.json"],
+            "matchPackagePatterns": ["*"],
+            "groupName": "ModernDash Repo Dependencies",
+            "groupSlug": "moderndash-repo"
+        },
+        {
+            "matchFiles": ["website/package.json"],
+            "matchPackagePatterns": ["*"],
+            "groupName": "ModernDash Website Dependencies",
+            "groupSlug": "moderndash-website"
+        },
+        {
+            "matchFiles": ["package/package.json"],
+            "matchPackagePatterns": ["*"],
+            "groupName": "ModernDash Package Dependencies",
+            "groupSlug": "moderndash-package"
+        },
+        {
+            "matchFiles": ["benchmark/package.json"],
+            "matchPackagePatterns": ["*"],
+            "groupName": "ModernDash Benchmark Dependencies",
+            "groupSlug": "moderndash-benchmark"
+        },
+        {
+            "description": "typedoc, svelte-check and typescript-eslint don't support TS 7 yet",
+            "matchPackageNames": ["typescript"],
+            "allowedVersions": "<7"
+        }
+    ],
+    "ignoreDeps": ["node", "npm", "ctix"]
 }

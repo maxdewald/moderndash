@@ -1,15 +1,15 @@
 {
-	"$schema": "https://json.schemastore.org/tsconfig",
-	"extends": ["@tsconfig/strictest/tsconfig.json", "$app/tsconfig"],
-	"compilerOptions": {
-		"allowJs": true,
-		"moduleResolution": "bundler",
-		"resolveJsonModule": true,
-		"skipLibCheck": true,
-		"sourceMap": true,
-		"noImplicitReturns": false,
-		"noUncheckedIndexedAccess": false
-	},
-	"include": ["src", "test", "*"],
-	"exclude": ["src/service-worker"]
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "extends": ["@tsconfig/strictest/tsconfig.json", "$app/tsconfig"],
+    "compilerOptions": {
+        "moduleResolution": "bundler",
+        "resolveJsonModule": true,
+        "allowJs": true,
+        "noImplicitReturns": false,
+        "noUncheckedIndexedAccess": false,
+        "sourceMap": true,
+        "skipLibCheck": true
+    },
+    "include": ["src", "test", "*"],
+    "exclude": ["src/service-worker"]
 }

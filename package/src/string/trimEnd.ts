@@ -1,7 +1,7 @@
 /**
  * Trims the specified characters from the end of the string.
- * 
- * *Use the native [trimEnd](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trimEnd) method if you want to trim whitespace.*
+ *
+ * Use the native [trimEnd](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trimEnd) method if you want to trim whitespace.*
  * @example
  * ```ts
  * trimEnd('abc$$$', '$') // => 'abc'
@@ -13,10 +13,9 @@
  */
 
 export function trimEnd(str: string, chars: string): string {
-    let lastIndex = str.length - 1;
+    let lastIndex = str.length - 1
     while (lastIndex >= 0 && chars.includes(str[lastIndex])) {
-        lastIndex--;
+        lastIndex--
     }
-    return str.slice(0, lastIndex + 1);
-
+    return str.slice(0, lastIndex + 1)
 }

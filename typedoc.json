@@ -4,4 +4,4 @@
     "json": "./website/src/assets/extractedTypes.json",
     "tsconfig": "./package/tsconfig.json",
     "excludeNotDocumented": true
-  }
+}

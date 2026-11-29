@@ -1,7 +1,7 @@
-import { splitWords } from "@string/splitWords";
+import { splitWords } from '@string/splitWords'
 
-import { capitalize } from "./capitalize.js";
-import { deburr } from "./deburr.js";
+import { capitalize } from './capitalize.js'
+import { deburr } from './deburr.js'
 
 /**
  * Converts `string` to camelCase.
@@ -18,19 +18,21 @@ import { deburr } from "./deburr.js";
  */
 
 export function camelCase(str: string): string {
-    if (str === "") return "";
+    if (str === '')
+        return ''
 
-    str = deburr(str);
-    const words = splitWords(str);
+    str = deburr(str)
+    const words = splitWords(str)
 
-    if (words.length === 0) return "";
-    let camelCase = words[0].toLowerCase();
+    if (words.length === 0)
+        return ''
+    let camelCase = words[0].toLowerCase()
 
     // Start the loop from the second word
     for (let index = 1; index < words.length; index++) {
-        const word = words[index];
-        camelCase += capitalize(word);
+        const word = words[index]
+        camelCase += capitalize(word)
     }
 
-    return camelCase;
+    return camelCase
 }

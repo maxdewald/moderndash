@@ -1,8 +1,8 @@
-import type { PlainObject } from "@type/PlainObject.js";
+import type { PlainObject } from '@type/PlainObject.js'
 
 /**
  * Checks if the value is a plain object.
- * 
+ *
  * Refers to the {@link PlainObject} type.
  * @example
  * isPlainObject({}) // => true
@@ -17,5 +17,5 @@ import type { PlainObject } from "@type/PlainObject.js";
  */
 
 export function isPlainObject(value: unknown): value is PlainObject {
-    return value?.constructor === Object;
+    return value?.constructor === Object
 }

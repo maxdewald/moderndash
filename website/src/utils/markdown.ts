@@ -1,3 +1,3 @@
-import { marked } from "marked";
+import { marked } from 'marked'
 
-export const markdownParser = (text: string) => marked.parse(text);
+export const markdownParser = (text: string) => marked.parse(text)

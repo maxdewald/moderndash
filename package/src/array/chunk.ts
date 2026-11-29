@@ -14,18 +14,18 @@
  */
 
 export function chunk<TElem>(array: readonly TElem[], chunkSize: number): TElem[][] {
-    const intSize = Math.trunc(chunkSize);
+    const intSize = Math.trunc(chunkSize)
 
     if (array.length === 0 || intSize < 1)
-        return [];
-      
-    let index = 0;
-    let resultIndex = 0;
-    const result = new Array(Math.ceil(array.length / intSize)) as TElem[][];
+        return []
+
+    let index = 0
+    let resultIndex = 0
+    const result = new Array(Math.ceil(array.length / intSize)) as TElem[][]
 
     while (index < array.length) {
-        result[resultIndex++] = array.slice(index, (index += intSize));
+        result[resultIndex++] = array.slice(index, (index += intSize))
     }
 
-    return result;
+    return result
 }

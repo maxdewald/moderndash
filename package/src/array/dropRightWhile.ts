@@ -1,5 +1,5 @@
 /**
- * Creates a slice of `array` excluding elements dropped from the end.  
+ * Creates a slice of `array` excluding elements dropped from the end.
  * Elements are dropped until `predicate` returns falsy.
  *
  * @example
@@ -18,9 +18,9 @@
  */
 
 export function dropRightWhile<TElem>(array: readonly TElem[], predicate: (value: TElem) => boolean) {
-    let i = array.length;
+    let i = array.length
     while (i > 0 && predicate(array[i - 1])) {
-        i--;
+        i--
     }
-    return array.slice(0, i);
+    return array.slice(0, i)
 }

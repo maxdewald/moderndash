@@ -1,6 +1,6 @@
-import { splitWords } from "@string/splitWords";
+import { splitWords } from '@string/splitWords'
 
-import { deburr } from "./deburr.js";
+import { deburr } from './deburr.js'
 
 /**
  * Converts a string to snake_case.
@@ -14,22 +14,23 @@ import { deburr } from "./deburr.js";
  * // => 'foo_bar'
  * snakeCase('foo2bar')
  * // => 'foo_2_bar'
- * 
+ *
  * @param str The string to convert.
  * @returns Returns the snake cased string.
  */
 
 export function snakeCase(str: string): string {
-    if (str === "") return "";
-    
-    str = deburr(str);
-    const words = splitWords(str);
-    let snakeCase = "";
+    if (str === '')
+        return ''
+
+    str = deburr(str)
+    const words = splitWords(str)
+    let snakeCase = ''
     for (const word of words) {
         if (snakeCase.length > 0) {
-            snakeCase += "_";
+            snakeCase += '_'
         }
-        snakeCase += word.toLowerCase();
+        snakeCase += word.toLowerCase()
     }
-    return snakeCase;
+    return snakeCase
 }

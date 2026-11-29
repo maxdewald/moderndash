@@ -1,7 +1,7 @@
 /**
  * Trims specified characters from the start of the string.
- * 
- * *Use the native [trimStart](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trimStart) method if you want to trim whitespace.*
+ *
+ * Use the native [trimStart](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trimStart) method if you want to trim whitespace.*
  * @example
  * ```ts
  * trimStart('$$$abc', '$') // => 'abc'
@@ -13,9 +13,9 @@
  */
 
 export function trimStart(str: string, chars: string): string {
-    let startIndex = 0;
+    let startIndex = 0
     while (startIndex < str.length && chars.includes(str[startIndex])) {
-        startIndex++;
+        startIndex++
     }
-    return str.slice(startIndex);
+    return str.slice(startIndex)
 }

@@ -1,4 +1,4 @@
-const escapeCharsRegex = /[$()*+.?[\\\]^{|}]/g;
+const escapeCharsRegex = /[$()*+.?[\\\]^{|}]/g
 
 /**
  * Escapes the `RegExp` special characters `^`, `$`, `\`, `.`, `*`, `+`,
@@ -12,5 +12,5 @@ const escapeCharsRegex = /[$()*+.?[\\\]^{|}]/g;
  */
 
 export function escapeRegExp(str: string): string {
-    return str.replace(escapeCharsRegex, "\\$&");
+    return str.replace(escapeCharsRegex, '\\$&')
 }

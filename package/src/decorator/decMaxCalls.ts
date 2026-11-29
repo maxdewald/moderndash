@@ -1,12 +1,12 @@
-import { toDecorator } from "@decorator/toDecorator.js";
-import { maxCalls } from "@function/maxCalls.js";
+import { toDecorator } from '@decorator/toDecorator.js'
+import { maxCalls } from '@function/maxCalls.js'
 
 /**
- * Only invokes the decorated function as long as it's called `<= n` times.  
+ * Only invokes the decorated function as long as it's called `<= n` times.
  * Subsequent calls to the decorated function return the result of the last invocation.
- * 
+ *
  * Look at {@link maxCalls} for the non-decorator version.
- * 
+ *
  * @example
  * ```typescript
  * class TestClass {
@@ -17,7 +17,7 @@ import { maxCalls } from "@function/maxCalls.js";
  *  }
  * }
  * const instance = new TestClass();
- * instance.testMethod(); // => 1 
+ * instance.testMethod(); // => 1
  * instance.testMethod(); // => 2
  * instance.testMethod(); // => 2
  * ```
@@ -25,5 +25,5 @@ import { maxCalls } from "@function/maxCalls.js";
  */
 
 export function decMaxCalls(n: number) {
-    return toDecorator(maxCalls)(n);
+    return toDecorator(maxCalls)(n)
 }

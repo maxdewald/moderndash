@@ -1,5 +1,5 @@
 /**
- * Creates a slice of `array` excluding elements dropped from the beginning.  
+ * Creates a slice of `array` excluding elements dropped from the beginning.
  * Elements are dropped until `predicate` returns falsy.
  *
  * @example
@@ -18,6 +18,8 @@
  */
 
 export function dropWhile<TElem>(array: readonly TElem[], predicate: (value: TElem) => boolean): TElem[] {
-    const index = array.findIndex(x => !predicate(x));
-    return array.slice(index === -1 ? array.length : index);
+    const index = array.findIndex(x => !predicate(x))
+    return array.slice(index === -1
+        ? array.length
+        : index)
 }

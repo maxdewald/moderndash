@@ -1,11 +1,11 @@
-const htmlEntitiesRegex = /&(?:amp|lt|gt|quot|#39);/g;
+const htmlEntitiesRegex = /&(?:amp|lt|gt|quot|#39);/g
 const entityMap = new Map([
-    ["&amp;", "&"],
-    ["&lt;", "<"],
-    ["&gt;", ">"],
-    ["&quot;", '"'],
-    ["&#39;", "'"]
-]);
+    ['&amp;', '&'],
+    ['&lt;', '<'],
+    ['&gt;', '>'],
+    ['&quot;', '"'],
+    ['&#39;', '\''],
+])
 
 /**
  * Converts the HTML entities `&amp;`, `&lt;`, `&gt;`, `&quot;` and `&#39;`
@@ -19,5 +19,5 @@ const entityMap = new Map([
  */
 
 export function unescapeHtml(str: string): string {
-    return str.replace(htmlEntitiesRegex, (entity: string) => entityMap.get(entity)!);
+    return str.replace(htmlEntitiesRegex, (entity: string) => entityMap.get(entity)!)
 }

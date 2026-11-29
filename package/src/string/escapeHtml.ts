@@ -1,11 +1,11 @@
-const charRegex = /["&'<>]/g;
+const charRegex = /["&'<>]/g
 const escapeChars = new Map([
-    ["&", "&amp;"],
-    ["<", "&lt;"],
-    [">", "&gt;"],
-    ["'", "&#39;"],
-    ['"', "&quot;"]
-]);
+    ['&', '&amp;'],
+    ['<', '&lt;'],
+    ['>', '&gt;'],
+    ['\'', '&#39;'],
+    ['"', '&quot;'],
+])
 
 /**
  * Converts the characters `&`, `<`, `>`, `"` and `'` in a string to their corresponding HTML entities.
@@ -18,5 +18,5 @@ const escapeChars = new Map([
  */
 
 export function escapeHtml(str: string): string {
-    return str.replace(charRegex, char => escapeChars.get(char)!);
+    return str.replace(charRegex, char => escapeChars.get(char)!)
 }

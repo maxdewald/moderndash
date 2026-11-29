@@ -1,13 +1,13 @@
-name: "Legacy Image Format Check"
+name: Legacy Image Format Check
 on:
-  pull_request :
-    paths :
+  pull_request:
+    paths:
       - '**.webp'
       - '**.jpg'
       - '**.jpeg'
       - '**.gif'
       - '**.png'
-      
+
 jobs:
   eslint:
     runs-on: ubuntu-latest
@@ -16,5 +16,5 @@ jobs:
       - uses: batista/lint-filenames@v2
         name: Only allow webp & newer image formats
         with:
-          path: './'
+          path: ./
           pattern: '.*\\.(?!jpg|jpg|png|gif)'

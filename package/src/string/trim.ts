@@ -1,7 +1,7 @@
 /**
  * Trim the string from the left and right by the given characters
- * 
- * *Use the native [trim](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim) method if you want to trim whitespace.*
+ *
+ * Use the native [trim](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim) method if you want to trim whitespace.*
  * @example
  * ```ts
  * trim('$$abc$', '$') // => 'abc'
@@ -13,15 +13,15 @@
  */
 
 export function trim(str: string, chars: string): string {
-    let startIndex = 0;
+    let startIndex = 0
     while (startIndex < str.length && chars.includes(str[startIndex])) {
-        startIndex++;
+        startIndex++
     }
-  
-    let endIndex = str.length - 1;
+
+    let endIndex = str.length - 1
     while (endIndex >= startIndex && chars.includes(str[endIndex])) {
-        endIndex--;
+        endIndex--
     }
-  
-    return str.slice(startIndex, endIndex + 1);
+
+    return str.slice(startIndex, endIndex + 1)
 }

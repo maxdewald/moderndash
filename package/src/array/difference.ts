@@ -1,14 +1,14 @@
-import type { CompareFunction } from "@helpers/ArrayTypeUtils.js";
-import type { ArrayMinLength } from "@type/ArrayMinLength.js";
+import type { CompareFunction } from '@helpers/ArrayTypeUtils.js'
+import type { ArrayMinLength } from '@type/ArrayMinLength.js'
 
-import { fastArrayFlat } from "@helpers/fastArrayFlat.js";
+import { fastArrayFlat } from '@helpers/fastArrayFlat.js'
 
 /**
  * Create a new array with values from the first array that are not present in the other arrays.
  * Optionally, use a compare function to determine the comparison of elements (default is `===`).
- * 
+ *
  * **Consider using the native [Set.prototype.difference()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/difference) function instead.**
- * 
+ *
  * @example
  * difference([2, 1], [2, 3], [6])
  * // => [1]
@@ -24,33 +24,33 @@ import { fastArrayFlat } from "@helpers/fastArrayFlat.js";
  *
  * difference(arr1, arr2, (a, b) => a.id === b.id)
  * // => [{ id: 1, name: 'Yeet' }]
- * 
+ *
  * @param arraysOrCompareFn Two or more arrays with an optional compare function at the end
  * @template TElem The type of the array elements
  * @template TArrays The type of the arrays provided
  * @returns Returns a new array of filtered values
  */
-export function difference<TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2>): TElem[];
-export function difference<TArrays extends ArrayMinLength<unknown[], 2>>(...arraysOrCompareFn: [...TArrays, CompareFunction<TArrays>]): TArrays[0];
+export function difference<TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2>): TElem[]
+export function difference<TArrays extends ArrayMinLength<unknown[], 2>>(...arraysOrCompareFn: [...TArrays, CompareFunction<TArrays>]): TArrays[0]
 export function difference<TArrays extends ArrayMinLength<unknown[], 2>, TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2> | [...TArrays, CompareFunction<TArrays>]): TArrays[0] {
-    const compareFnProvided = typeof arraysOrCompareFn.at(-1) === "function";
-    const compareFunction = compareFnProvided && arraysOrCompareFn.pop() as CompareFunction<TArrays>;
+    const compareFnProvided = typeof arraysOrCompareFn.at(-1) === 'function'
+    const compareFunction = compareFnProvided && arraysOrCompareFn.pop() as CompareFunction<TArrays>
 
-    const arrays = arraysOrCompareFn as TArrays;
-    const firstArray = arrays.shift()!;
-    const combinedRestArray = fastArrayFlat(arrays);
+    const arrays = arraysOrCompareFn as TArrays
+    const firstArray = arrays.shift()!
+    const combinedRestArray = fastArrayFlat(arrays)
 
     if (!compareFunction) {
-        const restSet = new Set(combinedRestArray);
-        return firstArray.filter(element => !restSet.has(element));
+        const restSet = new Set(combinedRestArray)
+        return firstArray.filter(element => !restSet.has(element))
     }
 
-    const difference: TArrays[0] = [];
+    const difference: TArrays[0] = []
     for (const element of firstArray) {
         if (combinedRestArray.every(item => !compareFunction(element, item))) {
-            difference.push(element);
+            difference.push(element)
         }
     }
 
-    return difference;
+    return difference
 }

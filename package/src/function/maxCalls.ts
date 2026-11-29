@@ -1,8 +1,8 @@
-import type { GenericFunction } from "@type/GenericFunction.js";
+import type { GenericFunction } from '@type/GenericFunction.js'
 
 /**
  * Creates a function that invokes the given function as long as it's called `<= n` times.
- *  
+ *
  * Subsequent calls to the created function return the result of the last `func` invocation.
  *
  * This function can be used as a decorator with {@link decMaxCalls}.
@@ -23,13 +23,13 @@ import type { GenericFunction } from "@type/GenericFunction.js";
  */
 
 export function maxCalls<TFunc extends GenericFunction<TFunc>>(func: TFunc, n: number): TFunc {
-    let count = 0;
-    let result: ReturnType<TFunc>;
+    let count = 0
+    let result: ReturnType<TFunc>
     return function (this: unknown, ...args: Parameters<TFunc>): ReturnType<TFunc> {
         if (count < n) {
-            count += 1;
-            result = func.apply(this, args);
+            count += 1
+            result = func.apply(this, args)
         }
-        return result;
-    } as TFunc;
+        return result
+    } as TFunc
 }

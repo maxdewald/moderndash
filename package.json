@@ -1,12 +1,12 @@
 {
     "name": "moderndash-monorepo",
-    "private": true,
     "workspaces": [
         "website",
         "package",
         "benchmark"
     ],
     "type": "module",
+    "private": true,
     "engines": {
         "node": ">=22.12",
         "npm": ">=9.x.x"

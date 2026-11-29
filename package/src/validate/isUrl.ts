@@ -1,9 +1,9 @@
 /**
  * Checks if given string is a valid URL
- * 
- * @deprecated 
+ *
+ * @deprecated
  * **Deprecated: Use the native "URL.canParse" method instead.**
- * 
+ *
  * @example
  * isUrl('https://google.com')
  * // => true
@@ -15,9 +15,10 @@
 
 export function isUrl(str: string): boolean {
     try {
-        new URL(str);
-        return true;
-    } catch {
-        return false;
+        new URL(str)
+        return true
+    }
+    catch {
+        return false
     }
 }

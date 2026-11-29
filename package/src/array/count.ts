@@ -21,12 +21,11 @@
  */
 
 export function count<TElem, TKey extends PropertyKey>(array: readonly TElem[], criteria: (value: TElem) => TKey): Record<TKey, number> {
-    const result = {} as Record<TKey, number>;
+    const result = {} as Record<TKey, number>
     for (const value of array) {
-        const key = criteria(value);
+        const key = criteria(value)
 
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-        result[key] = (result[key] ?? 0) + 1;
+        result[key] = (result[key] ?? 0) + 1
     }
-    return result;
+    return result
 }

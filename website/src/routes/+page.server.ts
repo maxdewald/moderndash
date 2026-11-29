@@ -1,16 +1,15 @@
-import type { PageServerLoad } from "./$types";
+import type { PageServerLoad } from './$types'
 
-import { markdownParser } from "$utils/markdown.js";
+import { markdownParser } from '$utils/markdown.js'
 
-import readme from "../../../README.md?raw";
-
+import readme from '../../../README.md?raw'
 
 // remove first markdown image from readme
-const trimmedReadme = readme.replace(/!\[.*]\(.*\)/, "");
-const parsedMarkdown = markdownParser(trimmedReadme);
+const trimmedReadme = readme.replace(/!\[.*\]\(.*\)/, '')
+const parsedMarkdown = markdownParser(trimmedReadme)
 
-export const load: PageServerLoad = (() => {
+export const load: PageServerLoad = () => {
     return {
-        parsedMarkdown
-    };
-});
+        parsedMarkdown,
+    }
+}

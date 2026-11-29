@@ -1,9 +1,9 @@
 /// <reference types="vitest" />
 // Configure Vitest (https://vitest.dev/config/)
 
-import swc from "@rollup/plugin-swc";
-import { withFilter } from "vite";
-import { defineConfig } from "vitest/config";
+import swc from '@rollup/plugin-swc'
+import { withFilter } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
     plugins: [
@@ -11,12 +11,14 @@ export default defineConfig({
             swc({
                 swc: {
                     jsc: {
-                        parser: { syntax: "typescript", decorators: true },
-                        transform: { decoratorVersion: "2022-03" },
+                        parser: { syntax: 'typescript', decorators: true },
+                        transform: { decoratorVersion: '2022-03' },
                     },
                 },
             }),
-            { transform: { code: "@" } },
+            {
+                transform: { code: '@' },
+            },
         ),
     ],
     resolve: {
@@ -25,7 +27,12 @@ export default defineConfig({
     test: {
         globals: true,
         coverage: {
-            exclude: ["**/index.ts", "src/type", "test/**", "src/helpers/ArrayTypeUtils.ts"]
-        }
+            exclude: [
+                '**/index.ts',
+                'src/type',
+                'test/**',
+                'src/helpers/ArrayTypeUtils.ts',
+            ],
+        },
     },
-});
+})

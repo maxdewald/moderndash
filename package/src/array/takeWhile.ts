@@ -1,5 +1,5 @@
 /**
- * Creates a slice of `array` with elements taken from the beginning.  
+ * Creates a slice of `array` with elements taken from the beginning.
  * Elements are taken until `predicate` returns falsy.
  *
  * @example
@@ -18,15 +18,16 @@
  */
 
 export function takeWhile<TElem>(array: readonly TElem[], predicate: (elem: TElem) => boolean): TElem[] {
-    const result: TElem[] = [];
+    const result: TElem[] = []
 
     for (const element of array) {
         if (predicate(element)) {
-            result.push(element);
-        } else {
-            break;
+            result.push(element)
+        }
+        else {
+            break
         }
     }
 
-    return result;
+    return result
 }

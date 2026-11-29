@@ -1,7 +1,7 @@
-import { splitWords } from "@string/splitWords";
+import { splitWords } from '@string/splitWords'
 
-import { capitalize } from "./capitalize.js";
-import { deburr } from "./deburr.js";
+import { capitalize } from './capitalize.js'
+import { deburr } from './deburr.js'
 
 /**
  * Converts a string to Title Case.
@@ -20,13 +20,14 @@ import { deburr } from "./deburr.js";
  */
 
 export function titleCase(str: string): string {
-    if (str === "") return "";
+    if (str === '')
+        return ''
 
-    str = deburr(str);
-    const words = splitWords(str);
-    let titleCase = "";
+    str = deburr(str)
+    const words = splitWords(str)
+    let titleCase = ''
     for (const word of words) {
-        titleCase += capitalize(word) + " ";
+        titleCase += `${capitalize(word)} `
     }
-    return titleCase.trimEnd();
+    return titleCase.trimEnd()
 }

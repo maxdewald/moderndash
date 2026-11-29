@@ -1,7 +1,7 @@
 /**
- * Creates a slice of `array` with elements taken from the end.  
+ * Creates a slice of `array` with elements taken from the end.
  * Elements are taken until `predicate` returns falsy.
- * 
+ *
  * @example
  * const users = [
  *   { 'user': 'barney',  'active': false },
@@ -18,15 +18,16 @@
  */
 
 export function takeRightWhile<TElem>(array: readonly TElem[], predicate: (elem: TElem) => boolean): TElem[] {
-    const result: TElem[] = [];
+    const result: TElem[] = []
 
     for (let i = array.length - 1; i >= 0; i--) {
         if (predicate(array[i])) {
-            result.unshift(array[i]);
-        } else {
-            break;
+            result.unshift(array[i])
+        }
+        else {
+            break
         }
     }
 
-    return result;
+    return result
 }

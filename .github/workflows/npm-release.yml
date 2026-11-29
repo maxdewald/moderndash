@@ -4,11 +4,11 @@ on:
   push:
     branches:
       - main
-    paths :
-        - 'package/**'
-        - '.changeset/**'
+    paths:
+      - 'package/**'
+      - '.changeset/**'
   workflow_dispatch:
-  
+
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:

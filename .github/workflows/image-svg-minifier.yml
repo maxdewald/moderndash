@@ -1,11 +1,11 @@
 name: SVG Minifier
 on:
   pull_request:
-    paths :
-      - "**.svg"
+    paths:
+      - '**.svg'
   push:
-    paths :
-      - "**.svg"
+    paths:
+      - '**.svg'
   workflow_dispatch:
 
 jobs:

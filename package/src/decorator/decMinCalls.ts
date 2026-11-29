@@ -1,11 +1,11 @@
-import { toDecorator } from "@decorator/toDecorator.js";
-import { minCalls } from "@function/minCalls.js";
+import { toDecorator } from '@decorator/toDecorator.js'
+import { minCalls } from '@function/minCalls.js'
 
-/** 
+/**
  * Only invokes the decorated function after it's called more than `n` times.
- * 
+ *
  * Look at {@link minCalls} for the non-decorator version.
- * 
+ *
  * @example
  * ```typescript
  * class TestClass {
@@ -23,5 +23,5 @@ import { minCalls } from "@function/minCalls.js";
  */
 
 export function decMinCalls(n: number) {
-    return toDecorator(minCalls)(n);
+    return toDecorator(minCalls)(n)
 }
