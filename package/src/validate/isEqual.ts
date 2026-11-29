@@ -79,19 +79,16 @@ function isSameObject(a: PlainObject, b: PlainObject) {
 function isSameMap(a: Map<unknown, unknown>, b: Map<unknown, unknown>) {
     if (a.size !== b.size) return false;
 
+    // only object keys can deep-match a different reference
     const unmatched: [unknown, unknown][] = [];
     for (const [key, value] of a) {
-        if (b.has(key)) {
-            if (!isEqual(value, b.get(key))) return false;
-        } else if (isObjectLike(key)) {
+        if (!b.has(key)) {
+            if (typeof key !== "object") return false;
             unmatched.push([key, value]);
-        } else {
-            return false;
-        }
+        } else if (!isEqual(value, b.get(key))) return false;
     }
     if (unmatched.length === 0) return true;
 
-    // object keys that differ by reference need a deep search
     const candidates = [...b].filter(([key]) => !a.has(key));
     return unmatched.every(([key, value]) =>
         takeMatch(candidates, ([otherKey, otherValue]) => isEqual(key, otherKey) && isEqual(value, otherValue)));
@@ -100,15 +97,15 @@ function isSameMap(a: Map<unknown, unknown>, b: Map<unknown, unknown>) {
 function isSameSet(a: Set<unknown>, b: Set<unknown>) {
     if (a.size !== b.size) return false;
 
+    // only object values can deep-match a different reference
     const unmatched: unknown[] = [];
     for (const value of a) {
         if (b.has(value)) continue;
-        if (!isObjectLike(value)) return false;
+        if (typeof value !== "object") return false;
         unmatched.push(value);
     }
     if (unmatched.length === 0) return true;
 
-    // object values that differ by reference need a deep search
     const candidates = [...b].filter(value => !a.has(value));
     return unmatched.every(value => takeMatch(candidates, other => isEqual(value, other)));
 }
@@ -118,10 +115,6 @@ function takeMatch<T>(candidates: T[], matches: (candidate: T) => boolean) {
     if (index === -1) return false;
     candidates.splice(index, 1);
     return true;
-}
-
-function isObjectLike(value: unknown): value is object {
-    return typeof value === "object" && value !== null;
 }
 
 function isSameArray(a: unknown[] | TypedArray, b: unknown[] | TypedArray) {
