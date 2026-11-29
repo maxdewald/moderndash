@@ -56,7 +56,7 @@ npm install moderndash
 ```
 ## 📋 Requirements
 
-**NodeJS**: >=20.x | **Typescript**: >=5.0
+**NodeJS**: >=22.x | **Typescript**: >=5.0
 
 ## 🚀 Performance
 

@@ -4,7 +4,7 @@
 	import icon from "$assets/moderndashIcon.svg?url";
 	import logo from "$assets/moderndashLogo.svg?url";
 
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 
 	let { title = "", description = "ModernDash is a modern and lightweight alternative to utility libraries like Lodash. It provides important functions while encouraging use of native JS where possible." }: { title?: string; description?: string } = $props();
 
@@ -14,7 +14,7 @@
 <MetaTags
     title={fullTitle}
     {description}
-    canonical={`https://moderndash.io${$page.url.pathname.toLowerCase()}`}
+    canonical={`https://moderndash.io${page.url.pathname.toLowerCase()}`}
     openGraph={{
         images: [
             {
