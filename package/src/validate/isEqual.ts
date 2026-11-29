@@ -42,6 +42,12 @@ export function isEqual(a: unknown, b: unknown): boolean {
     if (isPlainObject(a) && isPlainObject(b))
         return isSameObject(a, b);
 
+    if (a instanceof Map && b instanceof Map)
+        return isSameMap(a, b);
+
+    if (a instanceof Set && b instanceof Set)
+        return isSameSet(a, b);
+
     if (a instanceof ArrayBuffer && b instanceof ArrayBuffer)
         return dataViewsAreEqual(new DataView(a), new DataView(b));
 
@@ -57,17 +63,57 @@ export function isEqual(a: unknown, b: unknown): boolean {
 }
 
 function isSameObject(a: PlainObject, b: PlainObject) {
-    // check if the objects have the same keys
     const keys1 = Object.keys(a);
     const keys2 = Object.keys(b);
-    if (!isEqual(keys1, keys2)) return false;
+    if (keys1.length !== keys2.length) return false;
 
-    // check if the values of each key in the objects are equal
-    for (const key of keys1) {
-        if (!isEqual(a[key], b[key])) return false;
+    // only build a Set when the key order differs
+    if (keys1.some((key, i) => key !== keys2[i])) {
+        const keySet = new Set(keys2);
+        if (!keys1.every(key => keySet.has(key))) return false;
     }
 
-    // the objects are deeply equal
+    return keys1.every(key => isEqual(a[key], b[key]));
+}
+
+function isSameMap(a: Map<unknown, unknown>, b: Map<unknown, unknown>) {
+    if (a.size !== b.size) return false;
+
+    // only object keys can deep-match a different reference
+    const unmatched: [unknown, unknown][] = [];
+    for (const [key, value] of a) {
+        if (!b.has(key)) {
+            if (typeof key !== "object") return false;
+            unmatched.push([key, value]);
+        } else if (!isEqual(value, b.get(key))) return false;
+    }
+    if (unmatched.length === 0) return true;
+
+    const candidates = [...b].filter(([key]) => !a.has(key));
+    return unmatched.every(([key, value]) =>
+        takeMatch(candidates, ([otherKey, otherValue]) => isEqual(key, otherKey) && isEqual(value, otherValue)));
+}
+
+function isSameSet(a: Set<unknown>, b: Set<unknown>) {
+    if (a.size !== b.size) return false;
+
+    // only object values can deep-match a different reference
+    const unmatched: unknown[] = [];
+    for (const value of a) {
+        if (b.has(value)) continue;
+        if (typeof value !== "object") return false;
+        unmatched.push(value);
+    }
+    if (unmatched.length === 0) return true;
+
+    const candidates = [...b].filter(value => !a.has(value));
+    return unmatched.every(value => takeMatch(candidates, other => isEqual(value, other)));
+}
+
+function takeMatch<T>(candidates: T[], matches: (candidate: T) => boolean) {
+    const index = candidates.findIndex(matches);
+    if (index === -1) return false;
+    candidates.splice(index, 1);
     return true;
 }
 
