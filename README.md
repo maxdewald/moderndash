@@ -58,8 +58,6 @@ npm install moderndash
 
 **Node.js**: >=22
 
-The published types use Type-Fest 6, which officially supports TypeScript 6 with `strict` and `exactOptionalPropertyTypes` enabled.
-
 ## 🚀 Performance
 
 ModernDash aims to outperform Lodash and deliver lightning-fast utility functions. Performance is not an afterthought, but a top priority. You can expect ModernDash to exceed or at least match the performance of Lodash in most benchmarks, ensuring that your project stays speedy and efficient.
