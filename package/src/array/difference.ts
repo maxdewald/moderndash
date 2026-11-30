@@ -30,123 +30,84 @@ import type { ArrayMinLength } from '@type/ArrayMinLength.js'
  */
 export function difference<TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2>): TElem[]
 export function difference<TArrays extends ArrayMinLength<unknown[], 2>>(...arraysOrCompareFn: [...TArrays, CompareFunction<TArrays>]): TArrays[0]
-export function difference(...arraysOrCompareFn: unknown[]): unknown[] {
-    let end = arraysOrCompareFn.length
-    const last = arraysOrCompareFn[end - 1]
-    const first = arraysOrCompareFn[0] as unknown[]
-    const length = first.length
-    const result: unknown[] = []
-
+export function difference(first: unknown[], ...others: unknown[]): unknown[] {
+    const last = others.at(-1)
+    const arrays = others as unknown[][]
     if (typeof last === 'function') {
-        end--
-        for (let i = 0; i < length; i++) {
-            const element = first[i]
-            if (!matchesAny(arraysOrCompareFn, end, element, last as (a: unknown, b: unknown) => boolean))
-                result.push(element)
+        arrays.pop()
+        const result: unknown[] = []
+        for (const value of first) {
+            if (!matchesAny(arrays, value, last as (a: unknown, b: unknown) => boolean))
+                result.push(value)
         }
         return result
     }
 
-    if (length === 0)
-        return result
-
-    let otherTotal = 0
-    for (let k = 1; k < end; k++)
-        otherTotal += (arraysOrCompareFn[k] as unknown[]).length
-
-    // Like `filter`, holes in the first array are skipped (`i in first` is only checked for `undefined`).
-    if (otherTotal === 0) {
-        for (let i = 0; i < length; i++) {
-            const element = first[i]
-            if (element !== undefined || i in first)
-                result.push(element)
-        }
+    let total = 0
+    for (const other of arrays)
+        total += other.length
+    if (total === 0) {
+        const result: unknown[] = []
+        first.forEach(value => result.push(value))
         return result
     }
 
     // Scanning a few values is cheaper than building a Set.
-    if (otherTotal <= 16 || length <= 8) {
-        for (let i = 0; i < length; i++) {
-            const element = first[i]
-            if (!includedInAny(arraysOrCompareFn, end, element) && (element !== undefined || i in first))
-                result.push(element)
-        }
-        return result
+    if (total <= 16 || first.length <= 8) {
+        const other = arrays[0]
+        return arrays.length === 1
+            ? first.filter(value => !other.includes(value))
+            : first.filter(value => !arrays.some(array => array.includes(value)))
     }
 
-    const excluded = smallIntegerTable(arraysOrCompareFn, end, otherTotal)
-    if (excluded) {
-        for (let i = 0; i < length; i++) {
-            const element = first[i]
-            if (typeof element !== 'number' || excluded[element] !== 1) {
-                if (element !== undefined || i in first)
-                    result.push(element)
-            }
+    const table = typeof arrays[0][0] === 'number' && smallIntegerTable(arrays, total)
+    const set = table
+        ? undefined
+        : new Set(arrays[0])
+    if (set) {
+        for (let k = 1; k < arrays.length; k++) {
+            for (const value of arrays[k])
+                set.add(value)
         }
-        return result
     }
 
-    const set = new Set(arraysOrCompareFn[1] as unknown[])
-    for (let k = 2; k < end; k++) {
-        const other = arraysOrCompareFn[k] as unknown[]
-        for (let j = 0, otherLength = other.length; j < otherLength; j++)
-            set.add(other[j])
-    }
-    if (length < 128) {
-        for (let i = 0; i < length; i++) {
-            const element = first[i]
-            if (!set.has(element) && (element !== undefined || i in first))
-                result.push(element)
-        }
-        return result
-    }
-
-    // Writing into a pre-sized array beats growing it with `push` for large inputs.
-    // `Array.from({ length })` would fill it first, which is several times slower.
+    // Writing into a pre-sized array beats `filter` and `push` for large inputs.
     // eslint-disable-next-line unicorn/no-new-array
-    const kept: unknown[] = new Array(length)
-    let keptLength = 0
-    for (let i = 0; i < length; i++) {
-        const element = first[i]
-        if (!set.has(element) && (element !== undefined || i in first))
-            kept[keptLength++] = element
+    const result = new Array<unknown>(first.length)
+    let kept = 0
+    for (let i = 0; i < first.length; i++) {
+        const value = first[i]
+        const excluded = table
+            ? typeof value === 'number' && table[value] === 1
+            : set!.has(value)
+        // Skip holes like `filter` does.
+        if (!excluded && (value !== undefined || i in first))
+            result[kept++] = value
     }
-    kept.length = keptLength
-    return kept
+    result.length = kept
+    return result
 }
 
-function matchesAny(arrays: unknown[], end: number, element: unknown, compare: (a: unknown, b: unknown) => boolean): boolean {
-    for (let k = 1; k < end; k++) {
-        const other = arrays[k] as unknown[]
-        for (let j = 0, otherLength = other.length; j < otherLength; j++) {
-            if (compare(element, other[j]))
+function matchesAny(arrays: unknown[][], value: unknown, compare: (a: unknown, b: unknown) => boolean): boolean {
+    for (const other of arrays) {
+        for (let j = 0; j < other.length; j++) {
+            if (compare(value, other[j]))
                 return true
         }
     }
     return false
 }
 
-function includedInAny(arrays: unknown[], end: number, element: unknown): boolean {
-    for (let k = 1; k < end; k++) {
-        if ((arrays[k] as unknown[]).includes(element))
-            return true
-    }
-    return false
-}
-
 // A byte table is much faster than a Set for small non-negative integers like ids or indexes.
 // Returns undefined as soon as a value doesn't fit, so other inputs fall back to a Set.
-function smallIntegerTable(arrays: unknown[], end: number, otherTotal: number): Uint8Array | undefined {
-    const firstOther = arrays[1] as unknown[]
-    if (typeof firstOther[0] !== 'number')
-        return
-    const table = new Uint8Array(Math.min(otherTotal * 4, 65_536))
-    const size = table.length
-    for (let k = 1; k < end; k++) {
-        const other = arrays[k] as unknown[]
-        for (let j = 0, otherLength = other.length; j < otherLength; j++) {
-            const value = other[j]
-            if (typeof value !== 'number' || (value >>> 0) !== value || value >= size)
+function smallIntegerTable(arrays: unknown[][], total: number): Uint8Array | undefined {
+    const size = total < 256
+        ? 64
+        : Math.min(total * 4, 65_536)
+    const table = new Uint8Array(size)
+    for (const other of arrays) {
+        for (const value of other) {
+            if (typeof value !== 'number' || value !== (value >>> 0) || value >= size)
                 return
             table[value] = 1
         }
