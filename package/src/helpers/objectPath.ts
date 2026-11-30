@@ -1,6 +1,6 @@
 import type { Paths as TypeFestPaths } from 'type-fest'
 
-const validPathRegex = /^[^.[\]]+(?:\.[^.[\]]+)*(?:\[\d+\])*(?:\.[^.[\]]+(?:\[\d+\])*)*$/
+const validPathRegex = /^[^.[\]]+(?:\.[^.[\]]+|\[\d+\])*$/
 const pathSplitRegex = /\.|(?=\[)/g
 
 // Known paths for autocompletion, but any string is accepted for dynamic paths.

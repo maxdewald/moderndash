@@ -5,7 +5,7 @@ import type { Get } from 'type-fest'
 import { splitPath } from '@helpers/objectPath.js'
 
 // Only read as own properties, so a path can't reach `Object.prototype` or the constructor.
-const ownOnlyKeys = new Set<PropertyKey>(['__proto__', 'constructor', 'prototype'])
+const ownOnlyKeys = new Set<PropertyKey>(['__proto__', 'constructor'])
 
 /**
  * Gets the value at path of object. If the resolved value is `undefined`, the `defaultValue` is returned in its place.
@@ -48,7 +48,7 @@ export function get(obj: unknown, path: string, defaultValue?: unknown): unknown
     let current = obj
 
     for (const key of splitPath(path)) {
-        if (current === null || current === undefined || (ownOnlyKeys.has(key) && !Object.hasOwn(current, key)))
+        if (current == null || (ownOnlyKeys.has(key) && !Object.hasOwn(current, key)))
             return defaultValue
 
         current = (current as GenericObject)[key]

@@ -1,7 +1,7 @@
 import { createTwoslasher } from 'twoslash'
 import ts from 'typescript'
 
-const packageDir = new URL('../..', import.meta.url).pathname.replace(/\/$/, '')
+const packageDir = new URL('../..', import.meta.url).pathname
 const { options } = ts.parseJsonConfigFileContent(ts.readConfigFile(`${packageDir}/tsconfig.json`, ts.sys.readFile).config, ts.sys, packageDir)
 const twoslasher = createTwoslasher({ compilerOptions: options, vfsRoot: packageDir })
 
@@ -14,12 +14,6 @@ function completions(code: string): string[][] {
     return completions.map(({ completions }) => completions.map(entry => entry.name).filter(Boolean).sort())
 }
 
-// Loading the TypeScript program is slow on a cold CI runner, so it happens once up front.
-beforeAll(() => {
-    completions('')
-}, 60_000)
-
-const obj = `declare const obj: { a: { b: number[], t: [string, boolean] }, c?: { d: string } | null }`
 const paths = [
     'a',
     'a.b',
@@ -30,20 +24,17 @@ const paths = [
     'c.d',
 ]
 
-test('suggest every real path in get and set', () => {
-    expect(completions(`${obj}
+// Loading the TypeScript program is slow on a cold CI runner.
+test('suggest every real path in get and set, none for dynamic keys', { timeout: 60_000 }, () => {
+    expect(completions(`declare const obj: { a: { b: number[], t: [string, boolean] }, c?: { d: string } | null }
+declare const rec: Record<string, number>
 get(obj, '')
 //        ^|
 get(obj, '', 'fallback')
 //        ^|
 set(obj, '', 1)
 //        ^|
-`)).toEqual([paths, paths, paths])
-})
-
-test('suggest no paths for objects with dynamic keys', () => {
-    expect(completions(`declare const rec: Record<string, number>
 get(rec, '')
 //        ^|
-`)).toEqual([[]])
+`)).toEqual([paths, paths, paths, []])
 })
