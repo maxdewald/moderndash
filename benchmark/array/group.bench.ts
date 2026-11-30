@@ -1,6 +1,7 @@
+import { groupBy as esToolkitVersion } from 'es-toolkit'
 import { groupBy as lodashVersion } from 'lodash-es'
 import { group } from 'moderndash'
-import { group as radashVersion } from 'radash'
+import { group as radashiVersion } from 'radashi'
 import { groupBy as remedaVersion } from 'remeda'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
@@ -20,9 +21,13 @@ test('group', async ({ bench }) => {
             consume(lodashVersion(strArray, elem => elem.length))
             consume(lodashVersion(numArray, elem => elem % 2))
         }),
-        bench('radash', () => {
-            consume(radashVersion(strArray, elem => elem.length))
-            consume(radashVersion(numArray, elem => elem % 2))
+        bench('es-toolkit', () => {
+            consume(esToolkitVersion(strArray, elem => elem.length))
+            consume(esToolkitVersion(numArray, elem => elem % 2))
+        }),
+        bench('radashi', () => {
+            consume(radashiVersion(strArray, elem => elem.length))
+            consume(radashiVersion(numArray, elem => elem % 2))
         }),
         bench('remeda', () => {
             consume(remedaVersion(strArray, elem => elem.length))

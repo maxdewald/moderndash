@@ -1,3 +1,4 @@
+import { takeWhile as esToolkitVersion } from 'es-toolkit'
 import { takeWhile as lodashVersion } from 'lodash-es'
 import { takeWhile } from 'moderndash'
 import { takeWhile as remedaVersion } from 'remeda'
@@ -24,6 +25,13 @@ test('takeWhile', async ({ bench }) => {
 
             for (const array of stringArrays)
                 consume(lodashVersion(array, str => str.includes('a')))
+        }),
+        bench('es-toolkit', () => {
+            for (const array of numArrays)
+                consume(esToolkitVersion(array, num => num < 20))
+
+            for (const array of stringArrays)
+                consume(esToolkitVersion(array, str => str.includes('a')))
         }),
         bench('remeda', () => {
             for (const array of numArrays)

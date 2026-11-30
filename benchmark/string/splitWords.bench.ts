@@ -1,3 +1,4 @@
+import { words as esToolkitWords } from 'es-toolkit'
 import { words } from 'lodash-es'
 import { splitWords } from 'moderndash'
 import { test } from 'vitest'
@@ -14,6 +15,11 @@ test('splitWords', async ({ bench }) => {
             consume(words('camelCase'))
             consume(words('PascalCase'))
             consume(words('hello_world-123'))
+        }),
+        bench('es-toolkit', () => {
+            consume(esToolkitWords('camelCase'))
+            consume(esToolkitWords('PascalCase'))
+            consume(esToolkitWords('hello_world-123'))
         }),
         timing,
     )

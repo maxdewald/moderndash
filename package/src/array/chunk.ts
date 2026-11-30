@@ -20,11 +20,18 @@ export function chunk<TElem>(array: readonly TElem[], chunkSize: number): TElem[
         return []
 
     let index = 0
-    let resultIndex = 0
     const result = new Array(Math.ceil(array.length / intSize)) as TElem[][]
 
-    while (index < array.length) {
-        result[resultIndex++] = array.slice(index, (index += intSize))
+    for (let resultIndex = 0; resultIndex < result.length; resultIndex++) {
+        // `slice` has a fixed cost per call, so copying by hand is faster for small chunks.
+        if (intSize > 16) {
+            result[resultIndex] = array.slice(index, (index += intSize))
+            continue
+        }
+        const chunk = new Array(Math.min(intSize, array.length - index)) as TElem[]
+        for (let chunkIndex = 0; chunkIndex < chunk.length; chunkIndex++)
+            chunk[chunkIndex] = array[index++]
+        result[resultIndex] = chunk
     }
 
     return result

@@ -1,6 +1,7 @@
+import { uniq as uniqEsToolkit, uniqWith as uniqWithEsToolkit } from 'es-toolkit'
 import { uniq as uniqLodash, uniqWith as uniqWithLodash } from 'lodash-es'
 import { unique } from 'moderndash'
-import { unique as uniqueRadash } from 'radash'
+import { unique as uniqueRadashi } from 'radashi'
 import { uniq as uniqRambda, uniqWith as uniqWithRambda } from 'rambda'
 import { unique as uniqRemeda, uniqueWith as uniqWithRemeda } from 'remeda'
 import { test } from 'vitest'
@@ -23,13 +24,17 @@ test('unique', async ({ bench }) => {
             consume(uniqLodash(strings))
             consume(uniqLodash(numbers))
         }),
+        bench('es-toolkit', () => {
+            consume(uniqEsToolkit(strings))
+            consume(uniqEsToolkit(numbers))
+        }),
         bench('rambda', () => {
             consume(uniqRambda(strings))
             consume(uniqRambda(numbers))
         }),
-        bench('radash', () => {
-            consume(uniqueRadash(strings))
-            consume(uniqueRadash(numbers))
+        bench('radashi', () => {
+            consume(uniqueRadashi(strings))
+            consume(uniqueRadashi(numbers))
         }),
         bench('remeda', () => {
             consume(uniqRemeda(strings))
@@ -53,6 +58,10 @@ test('unique with custom compare function', async ({ bench }) => {
         bench('lodash', () => {
             consume(uniqWithLodash(strings, customCompareFn))
             consume(uniqWithLodash(numbers, customCompareFn))
+        }),
+        bench('es-toolkit', () => {
+            consume(uniqWithEsToolkit(strings, customCompareFn))
+            consume(uniqWithEsToolkit(numbers, customCompareFn))
         }),
         bench('remeda', () => {
             consume(uniqWithRemeda(strings, customCompareFn))

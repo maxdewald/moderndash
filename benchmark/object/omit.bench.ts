@@ -1,6 +1,7 @@
+import { omit as esToolkitVersion } from 'es-toolkit'
 import { omit as lodashVersion } from 'lodash-es'
 import { omit } from 'moderndash'
-import { omit as radashVersion } from 'radash'
+import { omit as radashiVersion } from 'radashi'
 import { omit as remedaVersion } from 'remeda'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
@@ -25,8 +26,9 @@ test('omit', async ({ bench }) => {
 
     await bench.compare(
         bench('moderndash', run(omit)),
-        bench('radash', run(radashVersion)),
+        bench('radashi', run(radashiVersion)),
         bench('lodash', run(lodashVersion)),
+        bench('es-toolkit', run(esToolkitVersion)),
         bench('remeda', run(remedaVersion)),
         timing,
     )

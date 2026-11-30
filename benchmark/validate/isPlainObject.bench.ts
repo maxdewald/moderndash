@@ -1,3 +1,4 @@
+import { isPlainObject as esToolkitVersion } from 'es-toolkit'
 import { isPlainObject as lodashVersion } from 'lodash-es'
 import { isPlainObject } from 'moderndash'
 import { isPlainObject as remedaVersion } from 'remeda'
@@ -28,6 +29,11 @@ test('isPlainObject', async ({ bench }) => {
         bench('lodash', () => {
             for (const object of elements) {
                 consume(lodashVersion(object))
+            }
+        }),
+        bench('es-toolkit', () => {
+            for (const object of elements) {
+                consume(esToolkitVersion(object))
             }
         }),
         timing,

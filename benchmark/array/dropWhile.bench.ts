@@ -1,3 +1,4 @@
+import { dropWhile as esToolkitVersion } from 'es-toolkit'
 import { dropWhile as lodashVersion } from 'lodash-es'
 import { dropWhile } from 'moderndash'
 import { test } from 'vitest'
@@ -17,6 +18,10 @@ test('dropWhile', async ({ bench }) => {
         bench('lodash', () => {
             consume(lodashVersion(numArray, num => num < 20))
             consume(lodashVersion(stringArray, str => str.includes('a')))
+        }),
+        bench('es-toolkit', () => {
+            consume(esToolkitVersion(numArray, num => num < 20))
+            consume(esToolkitVersion(stringArray, str => str.includes('a')))
         }),
         timing,
     )

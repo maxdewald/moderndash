@@ -1,6 +1,7 @@
+import { shuffle as esToolkitVersion } from 'es-toolkit'
 import { shuffle as lodashVersion } from 'lodash-es'
 import { shuffle } from 'moderndash'
-import { shuffle as radashVersion } from 'radash'
+import { shuffle as radashiVersion } from 'radashi'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
 
@@ -19,9 +20,13 @@ test('shuffle', async ({ bench }) => {
             consume(lodashVersion(strings))
             consume(lodashVersion(numbers))
         }),
-        bench('radash', () => {
-            consume(radashVersion(strings))
-            consume(radashVersion(numbers))
+        bench('es-toolkit', () => {
+            consume(esToolkitVersion(strings))
+            consume(esToolkitVersion(numbers))
+        }),
+        bench('radashi', () => {
+            consume(radashiVersion(strings))
+            consume(radashiVersion(numbers))
         }),
         timing,
     )

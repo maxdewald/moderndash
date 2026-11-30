@@ -1,6 +1,7 @@
+import { range as esToolkitVersion } from 'es-toolkit'
 import { range as lodashVersion } from 'lodash-es'
 import { range } from 'moderndash'
-import { range as radashVersion } from 'radash'
+import { range as radashiVersion } from 'radashi'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
 
@@ -9,14 +10,16 @@ const step = 2
 const implementations = {
     moderndash: () => range(0, end, step),
     lodash: () => lodashVersion(0, end + 1, step),
-    radash: () => radashVersion(0, end, value => value, step),
+    esToolkit: () => esToolkitVersion(0, end + 1, step),
+    radashi: () => radashiVersion(0, end, value => value, step),
 }
 
 test('range: materialize', async ({ bench }) => {
     await bench.compare(
         bench('moderndash', () => consume(implementations.moderndash())),
         bench('lodash', () => consume(implementations.lodash())),
-        bench('radash', () => consume(Array.from(implementations.radash()))),
+        bench('es-toolkit', () => consume(implementations.esToolkit())),
+        bench('radashi', () => consume(Array.from(implementations.radashi()))),
         timing,
     )
 })
@@ -35,7 +38,8 @@ test('range: consume prefix', async ({ bench }) => {
     await bench.compare(
         bench('moderndash', run(implementations.moderndash)),
         bench('lodash', run(implementations.lodash)),
-        bench('radash', run(implementations.radash)),
+        bench('es-toolkit', run(implementations.esToolkit)),
+        bench('radashi', run(implementations.radashi)),
         timing,
     )
 })

@@ -31,6 +31,16 @@ test('coerce `size` to an integer', () => {
     ])
 })
 
+test('chunk with sizes larger than the copy threshold', () => {
+    const large = Array.from({ length: 50 }, (_, index) => index)
+    expect(chunk(large, 20)).toEqual([
+        large.slice(0, 20),
+        large.slice(20, 40),
+        large.slice(40),
+    ])
+    expect(chunk(large, 100)).toEqual([large])
+})
+
 test('empty array on negative size', () => {
     expect(chunk(array, -1)).toEqual([])
 })

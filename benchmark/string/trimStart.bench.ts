@@ -1,3 +1,4 @@
+import { trimStart as esToolkitVersion } from 'es-toolkit'
 import { trimStart as lodashVersion } from 'lodash-es'
 import { trimStart } from 'moderndash'
 import { test } from 'vitest'
@@ -17,6 +18,11 @@ test('trimStart', async ({ bench }) => {
         bench('lodash', () => {
             for (const str of stringArray) {
                 consume(lodashVersion(str, 'ab'))
+            }
+        }),
+        bench('es-toolkit', () => {
+            for (const str of stringArray) {
+                consume(esToolkitVersion(str, ['a', 'b']))
             }
         }),
         timing,

@@ -1,3 +1,4 @@
+import { median as esToolkitVersion } from 'es-toolkit'
 import { median } from 'moderndash'
 import { median as remedaVersion } from 'remeda'
 import { test } from 'vitest'
@@ -20,6 +21,11 @@ test('median', async ({ bench }) => {
             consume(remedaVersion(numbers1))
             consume(remedaVersion(numbers2))
             consume(remedaVersion(numbers3))
+        }),
+        bench('es-toolkit', () => {
+            consume(esToolkitVersion(numbers1))
+            consume(esToolkitVersion(numbers2))
+            consume(esToolkitVersion(numbers3))
         }),
         timing,
     )

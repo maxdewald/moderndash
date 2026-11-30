@@ -1,5 +1,5 @@
 import { flatKeys } from 'moderndash'
-import { crush as radashVersion } from 'radash'
+import { crush as radashiVersion } from 'radashi'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
 
@@ -17,9 +17,9 @@ test('flatKeys', async ({ bench }) => {
             for (let index = 0; index < 32; index++)
                 consume(flatKeys(obj))
         }),
-        bench('radash', () => {
+        bench('radashi', () => {
             for (let index = 0; index < 32; index++)
-                consume(radashVersion(obj))
+                consume(radashiVersion(obj))
         }),
         timing,
     )

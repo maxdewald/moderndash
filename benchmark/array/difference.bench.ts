@@ -1,6 +1,7 @@
+import { difference as esToolkitVersion, differenceWith as esToolkitVersionWith } from 'es-toolkit'
 import { difference as lodashVersion, differenceWith as lodashVersionWith } from 'lodash-es'
 import { difference } from 'moderndash'
-import { diff as radashVersion } from 'radash'
+import { diff as radashiVersion } from 'radashi'
 import { difference as remedaVersion, differenceWith as remedaVersionWith } from 'remeda'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
@@ -31,10 +32,16 @@ test('difference', async ({ bench }) => {
                 consume(lodashVersion(strArray1[i], strArray2[i]))
             }
         }),
-        bench('radash', () => {
+        bench('es-toolkit', () => {
             for (let i = 0; i < arrays1.length; i++) {
-                consume(radashVersion(arrays1[i], arrays2[i]))
-                consume(radashVersion(strArray1[i], strArray2[i]))
+                consume(esToolkitVersion(arrays1[i], arrays2[i]))
+                consume(esToolkitVersion(strArray1[i], strArray2[i]))
+            }
+        }),
+        bench('radashi', () => {
+            for (let i = 0; i < arrays1.length; i++) {
+                consume(radashiVersion(arrays1[i], arrays2[i]))
+                consume(radashiVersion(strArray1[i], strArray2[i]))
             }
         }),
         bench('remeda', () => {
@@ -73,6 +80,11 @@ test('difference compareFn', async ({ bench }) => {
         bench('lodash', () => {
             for (let i = 0; i < arrays1.length; i++) {
                 consume(lodashVersionWith(arrays1[i], arrays2[i], (a, b) => a - 1 === b))
+            }
+        }),
+        bench('es-toolkit', () => {
+            for (let i = 0; i < arrays1.length; i++) {
+                consume(esToolkitVersionWith(arrays1[i], arrays2[i], (a, b) => a - 1 === b))
             }
         }),
         bench('remeda', () => {

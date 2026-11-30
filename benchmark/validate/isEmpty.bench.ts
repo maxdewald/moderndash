@@ -1,6 +1,6 @@
 import { isEmpty as lodashVersion } from 'lodash-es'
 import { isEmpty } from 'moderndash'
-import { isEmpty as radashVersion } from 'radash'
+import { isEmpty as radashiVersion } from 'radashi'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
 import { apiResponse, randomObjectArray } from '../testData.js'
@@ -28,7 +28,7 @@ test('isEmpty: plain objects', async ({ bench }) => {
     await bench.compare(
         bench('moderndash', run(isEmpty)),
         bench('lodash', run(lodashVersion)),
-        bench('radash', run(radashVersion)),
+        bench('radashi', run(radashiVersion)),
         timing,
     )
 })
@@ -71,7 +71,7 @@ test('isEmpty: mixed values', async ({ bench }) => {
     await bench.compare(
         bench('moderndash', run(isEmpty)),
         bench('lodash', run(lodashVersion)),
-        bench('radash', run(radashVersion)),
+        bench('radashi', run(radashiVersion)),
         timing,
     )
 })

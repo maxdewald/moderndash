@@ -60,9 +60,13 @@ npm install moderndash
 
 ## 🚀 Performance
 
-ModernDash aims to outperform Lodash and deliver lightning-fast utility functions. Performance is not an afterthought, but a top priority. You can expect ModernDash to exceed or at least match the performance of Lodash in most benchmarks, ensuring that your project stays speedy and efficient.
+Benchmarks compare selected functions and workloads; results vary by function, runtime, and hardware.
 
-**[[ Benchmark Results](https://github.com/maxdewald/moderndash/blob/main/benchmark/RESULTS.md) ]**
+<div align=center>
+  <img alt="Benchmark results" width=100% src="https://raw.githubusercontent.com/maxdewald/moderndash/main/website/src/assets/benchmarkResults.svg"></img>
+</div>
+
+To reproduce, run `npm ci`, `npm run build --workspace=package` and `npm run bench:report --workspace=benchmark`.
 
 ## 🗃 FAQ
 
