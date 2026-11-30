@@ -8,23 +8,15 @@ import { randomStringArray } from '../testData.js'
 
 test('escapeHtml', async ({ bench }) => {
     const strings = randomStringArray(100, 'abcdefgh$%^&*()_+{}[]|\\:;"\'<>,.?/')
+    const run = (implementation: (value: string) => string) => () => {
+        for (const str of strings)
+            consume(implementation(str))
+    }
 
     await bench.compare(
-        bench('moderndash', () => {
-            for (const str of strings) {
-                consume(escapeHtml(str))
-            }
-        }),
-        bench('lodash', () => {
-            for (const str of strings) {
-                consume(lodashVersion(str))
-            }
-        }),
-        bench('es-toolkit', () => {
-            for (const str of strings) {
-                consume(esToolkitVersion(str))
-            }
-        }),
+        bench('moderndash', run(escapeHtml)),
+        bench('lodash', run(lodashVersion)),
+        bench('es-toolkit', run(esToolkitVersion)),
         timing,
     )
 })

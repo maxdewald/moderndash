@@ -5,7 +5,7 @@
     "private": true,
     "scripts": {
         "bench": "vitest bench --run --reporter=verbose",
-        "bench:report": "vitest bench --run --reporter=json --outputFile=bench-results.json && node renderChart.mjs bench-results.json ../website/src/assets/benchmarkResults.svg"
+        "bench:report": "vitest bench --run --reporter=json --outputFile=bench-results.json && node renderChart.mjs"
     },
     "devDependencies": {
         "@types/lodash-es": "4.17.12",

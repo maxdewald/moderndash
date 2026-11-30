@@ -8,23 +8,15 @@ import { randomStringArray } from '../testData.js'
 
 test('pascalCase', async ({ bench }) => {
     const stringArray = randomStringArray(200)
+    const run = (implementation: (value: string) => string) => () => {
+        for (const str of stringArray)
+            consume(implementation(str))
+    }
 
     await bench.compare(
-        bench('moderndash', () => {
-            for (const str of stringArray) {
-                consume(pascalCase(str))
-            }
-        }),
-        bench('radashi', () => {
-            for (const str of stringArray) {
-                consume(radashiVersion(str))
-            }
-        }),
-        bench('es-toolkit', () => {
-            for (const str of stringArray) {
-                consume(esToolkitVersion(str))
-            }
-        }),
+        bench('moderndash', run(pascalCase)),
+        bench('radashi', run(radashiVersion)),
+        bench('es-toolkit', run(esToolkitVersion)),
         timing,
     )
 })

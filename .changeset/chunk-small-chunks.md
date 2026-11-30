@@ -2,4 +2,4 @@
 "moderndash": patch
 ---
 
-`chunk` | Speed up small chunk sizes and chunk sizes that cover the whole array.
+`chunk` | Speed up chunk sizes of 16 or less.
