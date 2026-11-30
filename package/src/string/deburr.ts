@@ -1,3 +1,5 @@
+const asciiRegex = /^[\0-\x7F]*$/
+
 /** Sparse array indexed by char code for O(1) ligature lookups. */
 const ligatures: Record<number, string> = {
     0xC6: 'AE',
@@ -45,6 +47,10 @@ const ligatures: Record<number, string> = {
  * @returns Returns the deburred string.
  */
 export function deburr(str: string): string {
+    // ASCII has no diacritics or ligatures, and most input is ASCII.
+    if (asciiRegex.test(str))
+        return str
+
     const nfd = str.normalize('NFD')
     let result = ''
     for (let i = 0; i < nfd.length; i++) {
