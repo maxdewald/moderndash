@@ -1,6 +1,7 @@
 import { get as esToolkitVersion } from 'es-toolkit/compat'
 import { get as lodashVersion } from 'lodash-es'
 import { get } from 'moderndash'
+import { get as radashiVersion } from 'radashi'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
 
@@ -38,6 +39,7 @@ test('get: nested paths', async ({ bench }) => {
         bench('moderndash', run(get)),
         bench('es-toolkit', run(esToolkitVersion)),
         bench('lodash', run(lodashVersion)),
+        bench('radashi', run(radashiVersion)),
         timing,
     )
 })

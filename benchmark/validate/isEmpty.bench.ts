@@ -1,3 +1,4 @@
+import { isEmpty as esToolkitVersion } from 'es-toolkit/compat'
 import { isEmpty as lodashVersion } from 'lodash-es'
 import { isEmpty } from 'moderndash'
 import { isEmpty as radashiVersion } from 'radashi'
@@ -27,6 +28,7 @@ test('isEmpty: plain objects', async ({ bench }) => {
 
     await bench.compare(
         bench('moderndash', run(isEmpty)),
+        bench('es-toolkit', run(esToolkitVersion)),
         bench('lodash', run(lodashVersion)),
         bench('radashi', run(radashiVersion)),
         timing,
@@ -43,6 +45,7 @@ test('isEmpty: maps and sets', async ({ bench }) => {
 
     await bench.compare(
         bench('moderndash', run(isEmpty)),
+        bench('es-toolkit', run(esToolkitVersion)),
         bench('lodash', run(lodashVersion)),
         timing,
     )
@@ -70,6 +73,7 @@ test('isEmpty: mixed values', async ({ bench }) => {
 
     await bench.compare(
         bench('moderndash', run(isEmpty)),
+        bench('es-toolkit', run(esToolkitVersion)),
         bench('lodash', run(lodashVersion)),
         bench('radashi', run(radashiVersion)),
         timing,
