@@ -60,13 +60,9 @@ npm install moderndash
 
 ## 🚀 Performance
 
-Benchmarks compare selected functions and workloads; results vary by function, runtime, and hardware.
-
 <div align=center>
   <img alt="Benchmark results" width=100% src="https://raw.githubusercontent.com/maxdewald/moderndash/main/website/src/assets/benchmarkResults.svg"></img>
 </div>
-
-To reproduce, run `npm ci`, `npm run build --workspace=package` and `npm run bench:report --workspace=benchmark`.
 
 ## 🗃 FAQ
 
