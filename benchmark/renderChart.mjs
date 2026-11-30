@@ -6,10 +6,17 @@ const report = JSON.parse(readFileSync(new URL('bench-results.json', import.meta
 if (!report.success)
     throw new Error('Benchmark run failed')
 
+// Benchmark scenarios of the most used moderndash and es-toolkit functions in public GitHub code.
 const functions = [
     'isEqual',
+    'isEmpty: mixed values',
     'unique',
     'sort',
+    'debounce',
+    'memoize',
+    'merge',
+    'get: nested paths',
+    'set: in-place',
     'titleCase',
     'camelCase',
     'kebabCase',
@@ -67,10 +74,11 @@ const header = libraries.map((library, index) => {
         : 'lib'}">${label}</text>`
 }).join('\n  ')
 
-const rows = functions.map((name, row) => {
-    const tasks = scenarios.get(name)
+const rows = functions.map((scenario, row) => {
+    const name = scenario.split(':')[0]
+    const tasks = scenarios.get(scenario)
     if (!tasks)
-        throw new Error(`Missing benchmark: ${name}`)
+        throw new Error(`Missing benchmark: ${scenario}`)
     const baseline = tasks.find(task => task.name === baselineName)
     if (!baseline)
         throw new Error(`Missing ${baselineName} result: ${name}`)

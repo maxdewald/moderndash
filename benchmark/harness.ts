@@ -6,7 +6,10 @@ export const timing = smoke
             iterations: 5,
             warmupIterations: 2,
         }
-    : { time: 2000, warmupTime: 500 }
+    : {
+            time: Number(import.meta.env.VITE_BENCH_TIME ?? 2000),
+            warmupTime: 500,
+        }
 
 const sink: unknown[] = Array.from({ length: 8 })
 let cursor = 0
