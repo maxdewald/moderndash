@@ -20,8 +20,8 @@
 <p></p>
 
 <div align=center class="center">
-  <a href="https://bundlephobia.com/package/moderndash@latest">
-    <img alt="npm bundle size" src="https://img.shields.io/bundlephobia/minzip/moderndash@latest?color=Green">
+  <a href="https://bundlejs.com/?q=moderndash">
+    <img alt="npm bundle size" src="https://deno.bundlejs.com/badge?q=moderndash">
   </a>
   <a href="https://www.npmjs.com/package/moderndash">
     <img alt="npm" src="https://img.shields.io/npm/dm/moderndash">
