@@ -1,5 +1,13 @@
 # moderndash
 
+## 5.2.0
+
+### Minor Changes
+
+- `camelCase`, `kebabCase`, `pascalCase`, `snakeCase`, `titleCase` | Performance | 1.7× faster on accented text and 1.35× faster on mixed phrases, by caching the ASCII form of each non-ASCII character ([#216](https://github.com/maxdewald/moderndash/pull/216))
+
+- `unique` | Performance | 1.1–1.2× faster with a compare function, by replacing the `.some()` callback with a plain loop ([#218](https://github.com/maxdewald/moderndash/pull/218))
+
 ## 5.1.0
 
 ### Minor Changes
