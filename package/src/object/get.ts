@@ -2,15 +2,15 @@ import type { Paths } from '@helpers/objectPath.js'
 import type { GenericObject } from '@type/GenericObject'
 import type { Get } from 'type-fest'
 
-import { pathToKeys } from '@helpers/objectPath.js'
+import { splitPath } from '@helpers/objectPath.js'
 
 // Only read as own properties, so a path can't reach `Object.prototype` or the constructor.
-const ownOnlyKeys = new Set(['__proto__', 'constructor', 'prototype'])
+const ownOnlyKeys = new Set<PropertyKey>(['__proto__', 'constructor', 'prototype'])
 
 /**
  * Gets the value at path of object. If the resolved value is `undefined`, the `defaultValue` is returned in its place.
  *
- * Use it for paths only known at runtime. For static paths, prefer optional chaining (`obj?.a?.b ?? defaultValue`).
+ * Use it for paths only known at runtime. For static paths, prefer optional chaining (`obj?.a?.b`).
  *
  * @example
  * const obj = { a: { b: [{ c: 3 }] } };
@@ -47,7 +47,7 @@ export function get<TObj extends GenericObject | null | undefined, TPath extends
 export function get(obj: unknown, path: string, defaultValue?: unknown): unknown {
     let current = obj
 
-    for (const key of pathToKeys(path)) {
+    for (const key of splitPath(path)) {
         if (current === null || current === undefined || (ownOnlyKeys.has(key) && !Object.hasOwn(current, key)))
             return defaultValue
 
