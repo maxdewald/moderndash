@@ -37,6 +37,53 @@ test('return the first array if no elements are present in the other arrays', ()
     expect(diff).toEqual(array1)
 })
 
+test('use SameValueZero for small and large inputs', () => {
+    expect(difference([1, Number.NaN, -0, 2], [Number.NaN, 0])).toEqual([1, 2])
+
+    const large = Array.from({ length: 40 }, (_, i) => i)
+    expect(difference([
+        ...large,
+        Number.NaN,
+        -0,
+        1.5,
+        -1,
+        70_000,
+    ], large.slice(1), [Number.NaN, 0])).toEqual([1.5, -1, 70_000])
+})
+
+test('fall back when the other arrays are not small integers', () => {
+    const others = [
+        ...Array.from({ length: 20 }, (_, i) => i),
+        'a',
+        1.5,
+        -2,
+    ]
+    expect(difference([0, 1.5, -2, 'a', 'b', 25, undefined], others)).toEqual(['b', 25, undefined])
+    expect(difference(['a', 'b', 1, 30], Array.from({ length: 20 }, (_, i) => String(i)), ['a'])).toEqual(['b', 1, 30])
+})
+
+test('skip holes like filter and keep duplicates', () => {
+    // eslint-disable-next-line no-sparse-arrays
+    const sparse = [1, , 2, 2, undefined]
+    expect(difference(sparse, [])).toEqual([1, 2, 2, undefined])
+    expect(difference(sparse, [1])).toEqual([2, 2, undefined])
+
+    const largeSparse = Array.from({ length: 200 }, (_, i) => `v${i}`)
+    delete largeSparse[5]
+    const others = Array.from({ length: 20 }, (_, i) => `v${i}`)
+    expect(difference(largeSparse, others)).toEqual(largeSparse.slice(20))
+})
+
+test('not mutate the input arrays', () => {
+    const first = [1, 2, 3]
+    const other = [2]
+    const compare = (a: number, b: number) => a === b
+    difference(first, other, compare)
+    difference(first, other)
+    expect(first).toEqual([1, 2, 3])
+    expect(other).toEqual([2])
+})
+
 test('can deal with different types', () => {
     const diff = difference([
         { id: 1 },
