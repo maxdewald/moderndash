@@ -142,6 +142,35 @@ test('objects with different keys do not read getters', () => {
     expect(isEqual(b, a)).toBe(false)
 })
 
+test('a value mismatch does not read later getters', () => {
+    const a = {
+        id: 1,
+        get later() { throw new Error('Unexpected property access') },
+    }
+    const b = { id: 2, later: 0 }
+
+    expect(isEqual(a, b)).toBe(false)
+    expect(isEqual(b, a)).toBe(false)
+})
+
+test.each([
+    [undefined, true],
+    [2, false],
+] as const)('a deleted key is still compared with %s', (second, expected) => {
+    let reads = 0
+    const a = {
+        get first() {
+            Reflect.deleteProperty(this, 'second')
+            return ++reads
+        },
+        second: 2,
+        third: 3,
+    }
+
+    expect(isEqual(a, { first: 1, second, third: 3 })).toBe(expected)
+    expect(reads).toBe(1)
+})
+
 test('objects compare only their own enumerable keys', () => {
     const inherited = { b: 1 }
     Object.setPrototypeOf(inherited, { a: 1 })
@@ -151,6 +180,15 @@ test('objects compare only their own enumerable keys', () => {
         expect(isEqual({ a: 1 }, other)).toBe(false)
         expect(isEqual(other, { a: 1 })).toBe(false)
     }
+})
+
+test('a hole in the first array does not read the other array at that index', () => {
+    const other = Object.defineProperty([0], 0, {
+        get() { throw new Error('Unexpected element access') },
+    })
+    const sparse: number[] = []
+    sparse.length = 1
+    expect(isEqual(sparse, other)).toBe(true)
 })
 
 test('arrays with different lengths', () => {

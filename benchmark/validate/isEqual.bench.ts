@@ -4,6 +4,7 @@ import { isEqual as equalRadash } from 'radash'
 import { isDeepEqual as equalRemeda } from 'remeda'
 import { expect, test } from 'vitest'
 import { consume, timing } from '../harness.js'
+import { apiResponse } from '../testData.js'
 
 function runCases(cases: readonly (readonly [unknown, unknown, boolean])[], implementation: (left: unknown, right: unknown) => boolean) {
     for (const [left, right, expected] of cases)
@@ -95,6 +96,98 @@ test('isEqual: maps and sets', async ({ bench }) => {
                 },
             ]),
             false,
+        ],
+    ] as const
+
+    await bench.compare(
+        bench('moderndash', runCases(cases, isEqual)),
+        bench('lodash', runCases(cases, equalLodash)),
+        bench('remeda', runCases(cases, equalRemeda)),
+        timing,
+    )
+})
+
+test('isEqual: API responses', async ({ bench }) => {
+    const response = apiResponse(50)
+    const lastDiffers = structuredClone(response)
+    lastDiffers[49]!.address.city = 'changed'
+    const firstDiffers = structuredClone(response)
+    firstDiffers[0]!.id = -1
+    const cases = [
+        [
+            response,
+            structuredClone(response),
+            true,
+        ],
+        [response, lastDiffers, false],
+        [response, firstDiffers, false],
+    ] as const
+
+    await bench.compare(
+        bench('moderndash', runCases(cases, isEqual)),
+        bench('lodash', runCases(cases, equalLodash)),
+        bench('radash', runCases(cases, equalRadash)),
+        bench('remeda', runCases(cases, equalRemeda)),
+        timing,
+    )
+})
+
+test('isEqual: flat objects and primitives', async ({ bench }) => {
+    const props = {
+        id: 1,
+        label: 'Save',
+        disabled: false,
+        size: 'md',
+        variant: 'primary',
+        onClick: null,
+    }
+    const cases = [
+        [
+            props,
+            { ...props },
+            true,
+        ],
+        [
+            props,
+            { ...props, disabled: true },
+            false,
+        ],
+        [
+            props,
+            Object.fromEntries(Object.entries(props).reverse()),
+            true,
+        ],
+        [1, 1, true],
+        ['a', 'b', false],
+        [Number.NaN, Number.NaN, true],
+        [
+            [1, 2, 3],
+            [1, 2, 3],
+            true,
+        ],
+    ] as const
+
+    await bench.compare(
+        bench('moderndash', runCases(cases, isEqual)),
+        bench('lodash', runCases(cases, equalLodash)),
+        bench('remeda', runCases(cases, equalRemeda)),
+        timing,
+    )
+})
+
+test('isEqual: large arrays', async ({ bench }) => {
+    const numbers = Array.from({ length: 2000 }, (_, index) => index * 7)
+    const floats = new Float64Array(numbers)
+    const cases = [
+        [
+            numbers,
+            [...numbers],
+            true,
+        ],
+        [
+            floats,
+            floats.slice(),
+            true,
         ],
     ] as const
 
