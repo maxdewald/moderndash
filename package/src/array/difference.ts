@@ -30,9 +30,10 @@ import type { ArrayMinLength } from '@type/ArrayMinLength.js'
  */
 export function difference<TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2>): TElem[]
 export function difference<TArrays extends ArrayMinLength<unknown[], 2>>(...arraysOrCompareFn: [...TArrays, CompareFunction<TArrays>]): TArrays[0]
-export function difference(first: unknown[], ...others: unknown[]): unknown[] {
-    const last = others.at(-1)
+// The `= []` default only makes this signature compatible with the variadic overloads.
+export function difference(first: unknown[] = [], ...others: unknown[]): unknown[] {
     const arrays = others as unknown[][]
+    const last = others.at(-1)
     if (typeof last === 'function') {
         arrays.pop()
         const result: unknown[] = []
