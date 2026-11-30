@@ -31,12 +31,11 @@ export function isEqual(a: unknown, b: unknown): boolean {
     if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null)
         return false
 
-    // Plain objects and arrays are by far the most common, so they are checked first.
-    if (isPlainObject(a))
-        return isPlainObject(b) && isSameObject(a, b)
-
     if (Array.isArray(a))
         return Array.isArray(b) && isSameArray(a, b)
+
+    if (isPlainObject(a))
+        return isPlainObject(b) && isSameObject(a, b)
 
     if (a instanceof Date && b instanceof Date)
         return a.getTime() === b.getTime()
@@ -69,28 +68,23 @@ function isSameObject(a: PlainObject, b: PlainObject) {
     if (length !== keys2.length)
         return false
 
-    // Same key count, so every key of `a` being an enumerable own key of `b` means equal key sets.
-    // Checked before any value is read so getters of mismatching objects are never triggered.
-    let sameOrder = true
+    // Check both key sets before reading any getters.
     for (let index = 0; index < length; index++) {
         const key = keys1[index]!
-        if (key !== keys2[index]) {
-            sameOrder = false
-            if (!Object.prototype.propertyIsEnumerable.call(b, key))
-                return false
-        }
-    }
-
-    // Same key order is the common case: compare values by position instead of a lookup per key.
-    if (sameOrder)
-        return isSameArray(Object.values(a), Object.values(b))
-
-    for (let index = 0; index < length; index++) {
-        const key = keys1[index]!
-        if (!isEqual(a[key], b[key]))
+        if (key !== keys2[index] && !Object.prototype.propertyIsEnumerable.call(b, key))
             return false
     }
-    return true
+
+    let index = 0
+    for (const key in a) {
+        if (key !== keys1[index])
+            break
+        if (!isEqual(a[key], b[key]))
+            return false
+        index++
+    }
+    // A getter can delete a later key. Finish against the original keys without rereading any values.
+    return index === length || keys1.slice(index).every(key => isEqual(a[key], b[key]))
 }
 
 function isSameMap(a: Map<unknown, unknown>, b: Map<unknown, unknown>) {
@@ -150,7 +144,7 @@ function isSameArray(a: unknown[], b: unknown[]) {
     if (length !== b.length)
         return false
     for (let index = 0; index < length; index++) {
-        if (!isEqual(a[index], b[index]))
+        if (index in a && !isEqual(a[index], b[index]))
             return false
     }
     return true
