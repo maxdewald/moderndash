@@ -1,3 +1,4 @@
+import { get as esToolkitVersion } from 'es-toolkit/compat'
 import { get as lodashVersion } from 'lodash-es'
 import { get } from 'moderndash'
 import { test } from 'vitest'
@@ -35,6 +36,7 @@ test('get: nested paths', async ({ bench }) => {
 
     await bench.compare(
         bench('moderndash', run(get)),
+        bench('es-toolkit', run(esToolkitVersion)),
         bench('lodash', run(lodashVersion)),
         timing,
     )
