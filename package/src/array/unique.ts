@@ -1,7 +1,7 @@
 /**
  * Creates unique array retaining first occurrence of elements.
  *
- * A compare function is optional (default is `===`).
+ * Without a comparator, values use Set equality (SameValueZero).
  *
  * @example
  * unique([2, 1, 2])
@@ -17,12 +17,12 @@
  * unique(users, isEqual)
  * // => [{ id: 1, name: 'john' }, { id: 2, name: 'john' }]
  *
- * // compare by id
+ * // compare by name
  * unique(users, (a, b) => a.name === b.name)
  * // => [{ id: 1, name: 'john' }]
  *
  * @param array Array to inspect
- * @param iteratee Iteratee invoked per element
+ * @param compareFn Compares the current value with a previously retained value
  * @template TElem Type of the array elements
  * @returns A new unique array
  */
@@ -34,11 +34,13 @@ export function unique<TElem>(array: readonly TElem[], compareFn?: (a: TElem, b:
         ]
     }
 
-    // Custom compare function can't be optimized with Set
     const uniqueArray: TElem[] = []
 
     for (const value of array) {
-        if (!uniqueArray.some(uniqueValue => compareFn(value, uniqueValue)))
+        let i = 0
+        while (i < uniqueArray.length && !compareFn(value, uniqueArray[i]))
+            i++
+        if (i === uniqueArray.length)
             uniqueArray.push(value)
     }
 
