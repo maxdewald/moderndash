@@ -1,5 +1,23 @@
 # moderndash
 
+## 5.1.0
+
+### Minor Changes
+
+- `get` | New function to read a value at a path, with a typed result and an optional default value. 2.1× faster than es-toolkit ([#210](https://github.com/maxdewald/moderndash/pull/210))
+
+- `camelCase`, `kebabCase`, `pascalCase`, `snakeCase`, `titleCase` | Performance | 2.5–2.7× faster on random strings and 1.7–1.8× faster on phrases and accented text, by scanning words in a single pass ([#211](https://github.com/maxdewald/moderndash/pull/211))
+
+- `isEmpty` | Performance | 23% faster on typical objects and 8.6× faster on a 200-key object, by stopping at the first own key ([#212](https://github.com/maxdewald/moderndash/pull/212))
+
+- `isEqual` | Performance | 1.3–1.4× faster deep comparisons of arrays, typed arrays and plain objects (50 equal API records: 8.98 → 7.11 µs) ([#213](https://github.com/maxdewald/moderndash/pull/213))
+
+- `set` | Performance | 3.5× faster by sharing a cached path parser with `get` ([#210](https://github.com/maxdewald/moderndash/pull/210))
+
+### Patch Changes
+
+- `chunk` | Speed up chunk sizes of 16 or less. ([#215](https://github.com/maxdewald/moderndash/pull/215))
+
 ## 5.0.0
 
 ### Major Changes
