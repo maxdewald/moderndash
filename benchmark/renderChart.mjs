@@ -33,32 +33,38 @@ const scenarios = new Map(report.testResults.flatMap(file => file.assertionResul
 )))
 
 const color = {
-    ground: '#eef0f3',
-    ink: '#0b0c0e',
-    muted: '#5a606b',
-    line: '#d5d7da',
-    accent: '#1f2de6',
-    accentTint: '#dfe7f7',
-    faster: '#04654a',
-    slower: '#a61b1b',
+    ground: '#ffffff',
+    ink: '#0f172a',
+    muted: '#64748b',
+    line: '#e2e8f0',
+    accent: '#1d4ed8',
+    accentTint: '#eff6ff',
+    accentLine: '#bfdbfe',
+    faster: '#166534',
+    fasterTint: '#dcfce7',
+    slower: '#991b1b',
+    slowerTint: '#fee2e2',
 }
 
-const width = 1000
-const pad = 48
-const nameWidth = 180
+const width = 860
+const pad = 32
+const nameWidth = 150
 const columnWidth = (width - pad * 2 - nameWidth) / libraries.length
-const rowHeight = 44
-const top = 196
-const height = top + functions.length * rowHeight + 88
+const rowHeight = 40
+const top = 116
+const height = top + functions.length * rowHeight + 48
 const columnCenter = index => pad + nameWidth + index * columnWidth + columnWidth / 2
+const chipWidth = 84
+const chipHeight = 28
 
 const header = libraries.map((library, index) => {
     const x = columnCenter(index)
-    const own = library === 'moderndash'
-    const label = `<text x="${x}" y="${top - 18}" text-anchor="middle" class="${own ? 'lib lib-own' : 'lib'}">${library}</text>`
-    return library === baselineName
-        ? `${label}\n  <text x="${x}" y="${top - 40}" text-anchor="middle" class="tag">baseline</text>`
-        : label
+    const label = library === baselineName
+        ? `${library} (1×)`
+        : library
+    return `<text x="${x}" y="${top - 14}" text-anchor="middle" class="${library === 'moderndash'
+        ? 'lib lib-own'
+        : 'lib'}">${label}</text>`
 }).join('\n  ')
 
 const rows = functions.map((name, row) => {
@@ -70,55 +76,60 @@ const rows = functions.map((name, row) => {
         throw new Error(`Missing ${baselineName} result: ${name}`)
     const fastest = Math.min(...tasks.filter(task => libraries.includes(task.name)).map(task => task.latency.mean))
     const y = top + row * rowHeight
+    const textY = y + rowHeight / 2 + 6
     const cells = libraries.map((library, index) => {
         const x = columnCenter(index)
         const task = tasks.find(candidate => candidate.name === library)
         if (!task)
-            return `<text x="${x}" y="${y + 28}" text-anchor="middle" class="num none">–</text>`
+            return `<text x="${x}" y="${textY}" text-anchor="middle" class="num none">–</text>`
         const ratio = baseline.latency.mean / task.latency.mean
-        const style = `num ${library === baselineName
-            ? 'none'
-            : ratio >= 1
-                ? 'faster'
-                : 'slower'}${task.latency.mean === fastest
+        const best = task.latency.mean === fastest
             ? ' best'
-            : ''}`
-        return `<text x="${x}" y="${y + 28}" text-anchor="middle" class="${style}">${ratio.toFixed(2)}×</text>`
+            : ''
+        // Within ±3% is measurement noise, so it reads as a tie rather than a win or loss.
+        if (library === baselineName || Math.abs(ratio - 1) < 0.03)
+            return `<text x="${x}" y="${textY}" text-anchor="middle" class="num none${best}">${ratio.toFixed(2)}×</text>`
+        const tone = ratio > 1
+            ? 'faster'
+            : 'slower'
+        return [
+            `<rect x="${x - chipWidth / 2}" y="${y + (rowHeight - chipHeight) / 2}" width="${chipWidth}" height="${chipHeight}" rx="6" fill="${color[`${tone}Tint`]}"/>`,
+            `<text x="${x}" y="${textY}" text-anchor="middle" class="num ${tone}${best}">${ratio.toFixed(2)}×</text>`,
+        ].join('\n  ')
     })
     return [
-        `<line x1="${pad}" y1="${y}" x2="${width - pad}" y2="${y}" class="rule"/>`,
-        `<text x="${pad}" y="${y + 28}" class="fn">${name}</text>`,
+        row > 0
+            ? `<line x1="${pad}" y1="${y}" x2="${width - pad}" y2="${y}" class="rule"/>`
+            : '',
+        `<text x="${pad + 12}" y="${textY}" class="fn">${name}</text>`,
         ...cells,
-    ].join('\n  ')
+    ].filter(Boolean).join('\n  ')
 }).join('\n  ')
 
-const ownX = pad + nameWidth + 6
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <style>
-    text { font-family: -apple-system, 'Segoe UI', sans-serif; fill: ${color.ink}; }
-    .title { font-size: 32px; font-weight: 500; letter-spacing: -0.03em; }
-    .lead { font-size: 16px; fill: ${color.muted}; }
-    .lib { font-size: 15px; font-weight: 500; }
-    .lib-own { fill: ${color.accent}; }
-    .tag { font-size: 13px; fill: ${color.muted}; }
-    .fn, .num { font-family: ui-monospace, Menlo, monospace; font-size: 15px; font-variant-numeric: tabular-nums; }
-    .num { fill: ${color.ink}; }
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: ${color.ink}; }
+    .title { font-size: 22px; font-weight: 700; }
+    .lead { font-size: 14px; fill: ${color.muted}; }
+    .lib { font-size: 15px; font-weight: 600; fill: ${color.muted}; }
+    .lib-own { fill: ${color.accent}; font-weight: 700; }
+    .fn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 600; }
+    .num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
     .faster { fill: ${color.faster}; }
     .slower { fill: ${color.slower}; }
-    .best { font-weight: 600; }
-    .none.best { fill: ${color.ink}; }
     .none { fill: ${color.muted}; }
+    .best { font-weight: 800; }
+    .none.best { fill: ${color.ink}; }
     .rule { stroke: ${color.line}; stroke-width: 1; }
-    .meta { font-size: 13px; fill: ${color.muted}; }
+    .meta { font-size: 12px; fill: ${color.muted}; }
   </style>
-  <rect width="${width}" height="${height}" rx="8" fill="${color.ground}"/>
-  <rect x="${ownX}" y="${top - 52}" width="${columnWidth - 12}" height="${functions.length * rowHeight + 60}" rx="6" fill="${color.accentTint}"/>
-  <text x="${pad}" y="76" class="title">How fast is ModernDash?</text>
-  <text x="${pad}" y="108" class="lead">Speed against es-toolkit for the same task. Green is faster, red is slower, bold is the fastest.</text>
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" fill="${color.ground}" stroke="${color.line}"/>
+  <rect x="${pad + nameWidth + 4}" y="${top - 38}" width="${columnWidth - 8}" height="${functions.length * rowHeight + 42}" rx="8" fill="${color.accentTint}" stroke="${color.accentLine}"/>
+  <text x="${pad}" y="42" class="title">How fast is ModernDash?</text>
+  <text x="${pad}" y="66" class="lead">Speed vs es-toolkit on the same task · green faster · red slower · grey within 3% · bold = fastest</text>
   ${header}
   ${rows}
-  <line x1="${pad}" y1="${top + functions.length * rowHeight}" x2="${width - pad}" y2="${top + functions.length * rowHeight}" class="rule"/>
-  <text x="${pad}" y="${height - 32}" class="meta">Node ${process.version.slice(1)} on ${cpus()[0]?.model?.trim() ?? 'an unknown CPU'}. A dash means the library has no such function.</text>
+  <text x="${pad}" y="${height - 16}" class="meta">Node ${process.version.slice(1)} · ${cpus()[0]?.model?.trim() ?? 'unknown CPU'} · – = no such function</text>
 </svg>
 `
 
