@@ -28,20 +28,21 @@ export function isEqual(a: unknown, b: unknown): boolean {
     if (Object.is(a, b))
         return true
 
-    if (typeof a !== typeof b)
+    if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null)
         return false
 
-    if (Array.isArray(a) && Array.isArray(b))
-        return isSameArray(a, b)
+    // Plain objects and arrays are by far the most common, so they are checked first.
+    if (isPlainObject(a))
+        return isPlainObject(b) && isSameObject(a, b)
+
+    if (Array.isArray(a))
+        return Array.isArray(b) && isSameArray(a, b)
 
     if (a instanceof Date && b instanceof Date)
         return a.getTime() === b.getTime()
 
     if (a instanceof RegExp && b instanceof RegExp)
         return a.toString() === b.toString()
-
-    if (isPlainObject(a) && isPlainObject(b))
-        return isSameObject(a, b)
 
     if (a instanceof Map && b instanceof Map)
         return isSameMap(a, b)
@@ -50,16 +51,13 @@ export function isEqual(a: unknown, b: unknown): boolean {
         return isSameSet(a, b)
 
     if (a instanceof ArrayBuffer && b instanceof ArrayBuffer)
-        return dataViewsAreEqual(new DataView(a), new DataView(b))
+        return isSameBytes(new Uint8Array(a), new Uint8Array(b))
 
     if (a instanceof DataView && b instanceof DataView)
-        return dataViewsAreEqual(a, b)
+        return isSameBytes(new Uint8Array(a.buffer, a.byteOffset, a.byteLength), new Uint8Array(b.buffer, b.byteOffset, b.byteLength))
 
-    if (isTypedArray(a) && isTypedArray(b)) {
-        if (a.byteLength !== b.byteLength)
-            return false
-        return isSameArray(a, b)
-    }
+    if (isTypedArray(a) && isTypedArray(b))
+        return a.byteLength === b.byteLength && isSameTypedArray(a, b)
 
     return false
 }
@@ -67,17 +65,32 @@ export function isEqual(a: unknown, b: unknown): boolean {
 function isSameObject(a: PlainObject, b: PlainObject) {
     const keys1 = Object.keys(a)
     const keys2 = Object.keys(b)
-    if (keys1.length !== keys2.length)
+    const length = keys1.length
+    if (length !== keys2.length)
         return false
 
-    // only build a Set when the key order differs
-    if (keys1.some((key, i) => key !== keys2[i])) {
-        const keySet = new Set(keys2)
-        if (!keys1.every(key => keySet.has(key)))
-            return false
+    // Same key count, so every key of `a` being an enumerable own key of `b` means equal key sets.
+    // Checked before any value is read so getters of mismatching objects are never triggered.
+    let sameOrder = true
+    for (let index = 0; index < length; index++) {
+        const key = keys1[index]!
+        if (key !== keys2[index]) {
+            sameOrder = false
+            if (!Object.prototype.propertyIsEnumerable.call(b, key))
+                return false
+        }
     }
 
-    return keys1.every(key => isEqual(a[key], b[key]))
+    // Same key order is the common case: compare values by position instead of a lookup per key.
+    if (sameOrder)
+        return isSameArray(Object.values(a), Object.values(b))
+
+    for (let index = 0; index < length; index++) {
+        const key = keys1[index]!
+        if (!isEqual(a[key], b[key]))
+            return false
+    }
+    return true
 }
 
 function isSameMap(a: Map<unknown, unknown>, b: Map<unknown, unknown>) {
@@ -132,17 +145,35 @@ function takeMatch<T>(candidates: T[], matches: (candidate: T) => boolean) {
     return true
 }
 
-function isSameArray(a: unknown[] | TypedArray, b: unknown[] | TypedArray) {
-    if (a.length !== b.length)
+function isSameArray(a: unknown[], b: unknown[]) {
+    const length = a.length
+    if (length !== b.length)
         return false
-    return a.every((element, index) => isEqual(element, b[index]))
+    for (let index = 0; index < length; index++) {
+        if (!isEqual(a[index], b[index]))
+            return false
+    }
+    return true
 }
 
-function dataViewsAreEqual(a: DataView, b: DataView) {
-    if (a.byteLength !== b.byteLength)
+// Elements are numbers or bigints, so `Object.is` is enough.
+function isSameTypedArray(a: TypedArray, b: TypedArray) {
+    const length = a.length
+    if (length !== b.length)
         return false
-    for (let offset = 0; offset < a.byteLength; offset++) {
-        if (a.getUint8(offset) !== b.getUint8(offset))
+    for (let index = 0; index < length; index++) {
+        if (!Object.is(a[index], b[index]))
+            return false
+    }
+    return true
+}
+
+function isSameBytes(a: Uint8Array, b: Uint8Array) {
+    const length = a.length
+    if (length !== b.length)
+        return false
+    for (let index = 0; index < length; index++) {
+        if (a[index] !== b[index])
             return false
     }
     return true
