@@ -1,14 +1,10 @@
+import type { Paths } from '@helpers/objectPath.js'
 import type { GenericObject } from '@type/GenericObject'
 import type { PlainObject } from '@type/PlainObject.js'
-import type { Replace, Split, Paths as TypeFestPaths } from 'type-fest'
+import type { Replace, Split } from 'type-fest'
 
+import { matchBracketsRegex, pathSplitRegex, validPathRegex } from '@helpers/objectPath.js'
 import { isPlainObject } from '@validate/isPlainObject.js'
-
-const validPathRegex = /^[^.[\]]+(?:\.[^.[\]]+)*(?:\[\d+\])*(?:\.[^.[\]]+(?:\[\d+\])*)*$/
-const pathSplitRegex = /\.|(?=\[)/g
-const matchBracketsRegex = /[[\]]/g
-
-type Paths<TObj> = (TypeFestPaths<TObj, { bracketNotation: true }> & string) | (string & {})
 
 // "a.b[0].c" => ["a", "b", "[0]", "c"]
 type PathToKeys<TPath extends string> = Split<Replace<TPath, '[', '.[', { all: true }>, '.', { strict: false }>
