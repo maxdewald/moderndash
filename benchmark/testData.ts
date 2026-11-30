@@ -99,3 +99,22 @@ export const casePhrases = [
     'Straße Æther',
     'naïve coöperate',
 ]
+
+// Realistic API-like records, so benchmarks reflect typical usage and not only random noise.
+export function apiResponse(n: number) {
+    return Array.from({ length: n }, (_, id) => ({
+        id,
+        name: fixtureString(10),
+        email: `${fixtureString(6)}@example.com`,
+        active: fixtureInt(0, 1) === 1,
+        tags: [
+            fixtureString(4),
+            fixtureString(5),
+        ],
+        address: {
+            city: fixtureString(8),
+            zip: String(fixtureInt(10000, 99999)),
+        },
+        createdAt: '2024-01-01T00:00:00Z',
+    }))
+}
