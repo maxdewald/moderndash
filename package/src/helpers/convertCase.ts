@@ -4,6 +4,9 @@ const isDigit = (code: number) => code >= 48 && code <= 57
 const isUpper = (code: number) => code >= 65 && code <= 90
 const isLower = (code: number) => code >= 97 && code <= 122
 
+// Deburring char by char equals deburring the whole string, so each char's ASCII form is cached.
+const asciiCache: string[] = []
+
 // Hand-rolled splitWords scanner: same word boundaries, no regex or word array.
 export function convertCase(str: string, separator: string, capitalizeFirst: boolean, capitalizeRest: boolean): string {
     const lower = str.toLowerCase()
@@ -14,8 +17,12 @@ export function convertCase(str: string, separator: string, capitalizeFirst: boo
     while (position < str.length) {
         const code = str.charCodeAt(position)
         // Non-ASCII letters left after deburring are never part of a word, so a space is equivalent.
-        if (code >= 128)
-            return convertCase(deburr(str).replace(/[^\0-\x7F]/g, ' '), separator, capitalizeFirst, capitalizeRest)
+        if (code >= 128) {
+            let ascii = str.slice(0, position)
+            for (; position < str.length; position++)
+                ascii += asciiCache[str.charCodeAt(position)] ??= deburr(str[position]).replace(/[^\0-\x7F]/g, ' ')
+            return convertCase(ascii, separator, capitalizeFirst, capitalizeRest)
+        }
         if (!isLower(code) && !isUpper(code) && !isDigit(code)) {
             position++
             continue
