@@ -37,8 +37,15 @@ export function isEmpty(value: string | object | null | undefined): boolean {
     if (ArrayBuffer.isView(value))
         return value.byteLength === 0
 
-    if (typeof value === 'object')
-        return Object.keys(value).length === 0
+    if (typeof value !== 'object')
+        return false
 
-    return false
+    // Stops at the first own key instead of collecting all keys like `Object.keys`.
+    for (const key in value) {
+        // `Object.hasOwn` is ~2x slower here in V8.
+        // eslint-disable-next-line e18e/prefer-object-has-own
+        if (Object.prototype.hasOwnProperty.call(value, key))
+            return false
+    }
+    return true
 }
