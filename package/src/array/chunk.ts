@@ -14,17 +14,37 @@
  */
 
 export function chunk<TElem>(array: readonly TElem[], chunkSize: number): TElem[][] {
+    const length = array.length
     const intSize = Math.trunc(chunkSize)
 
-    if (array.length === 0 || intSize < 1)
+    if (length === 0 || intSize < 1)
         return []
 
-    let index = 0
-    let resultIndex = 0
-    const result = new Array(Math.ceil(array.length / intSize)) as TElem[][]
+    if (intSize >= length) {
+        return [
+            array.slice(),
+        ]
+    }
 
-    while (index < array.length) {
-        result[resultIndex++] = array.slice(index, (index += intSize))
+    const chunkCount = Math.ceil(length / intSize)
+    const result = new Array(chunkCount) as TElem[][]
+
+    // `slice` has a fixed per-call cost but copies natively, so it only wins for larger chunks.
+    if (intSize > 16) {
+        for (let chunkIndex = 0, index = 0; chunkIndex < chunkCount; chunkIndex++, index += intSize)
+            result[chunkIndex] = array.slice(index, index + intSize)
+        return result
+    }
+
+    let index = 0
+    for (let chunkIndex = 0; chunkIndex < chunkCount; chunkIndex++) {
+        const currentSize = index + intSize < length
+            ? intSize
+            : length - index
+        const currentChunk = new Array(currentSize) as TElem[]
+        for (let elemIndex = 0; elemIndex < currentSize; elemIndex++)
+            currentChunk[elemIndex] = array[index++]
+        result[chunkIndex] = currentChunk
     }
 
     return result

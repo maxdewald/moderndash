@@ -1,6 +1,7 @@
+import { sortBy as esToolkitVersion } from 'es-toolkit'
 import { sortBy as lodashVersion } from 'lodash-es'
 import { sort } from 'moderndash'
-import { sort as radashVersion } from 'radash'
+import { sort as radashiVersion } from 'radashi'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
 import { fixtureInt } from '../testData.js'
@@ -17,11 +18,16 @@ test('sort', async ({ bench }) => {
                 order: 'asc',
             }))
         }),
-        bench('radash', () => {
-            consume(radashVersion(randomArr, item => item.a))
+        bench('radashi', () => {
+            consume(radashiVersion(randomArr, item => item.a))
         }),
         bench('lodash', () => {
             consume(lodashVersion(randomArr, item => item.a))
+        }),
+        bench('es-toolkit', () => {
+            consume(esToolkitVersion(randomArr, [
+                item => item.a,
+            ]))
         }),
         timing,
     )

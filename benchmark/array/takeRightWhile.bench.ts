@@ -1,3 +1,4 @@
+import { takeRightWhile as esToolkitVersion } from 'es-toolkit'
 import { takeRightWhile as lodashVersion } from 'lodash-es'
 import { takeRightWhile } from 'moderndash'
 import { test } from 'vitest'
@@ -23,6 +24,13 @@ test('takeRightWhile', async ({ bench }) => {
 
             for (const array of stringArrays)
                 consume(lodashVersion(array, str => str.includes('a')))
+        }),
+        bench('es-toolkit', () => {
+            for (const array of numArrays)
+                consume(esToolkitVersion(array, num => num < 20))
+
+            for (const array of stringArrays)
+                consume(esToolkitVersion(array, str => str.includes('a')))
         }),
         timing,
     )

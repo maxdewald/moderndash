@@ -1,3 +1,4 @@
+import { deburr as esToolkitVersion } from 'es-toolkit'
 import { deburr as lodashVersion } from 'lodash-es'
 import { deburr } from 'moderndash'
 import { test } from 'vitest'
@@ -17,6 +18,11 @@ test('deburr', async ({ bench }) => {
         bench('lodash', () => {
             for (const str of strings) {
                 consume(lodashVersion(str))
+            }
+        }),
+        bench('es-toolkit', () => {
+            for (const str of strings) {
+                consume(esToolkitVersion(str))
             }
         }),
         timing,

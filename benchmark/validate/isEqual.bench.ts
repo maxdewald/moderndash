@@ -1,6 +1,7 @@
+import { isEqual as equalEsToolkit } from 'es-toolkit'
 import { isEqual as equalLodash } from 'lodash-es'
 import { isEqual } from 'moderndash'
-import { isEqual as equalRadash } from 'radash'
+import { isEqual as equalRadashi } from 'radashi'
 import { isDeepEqual as equalRemeda } from 'remeda'
 import { expect, test } from 'vitest'
 import { consume, timing } from '../harness.js'
@@ -63,7 +64,8 @@ test('isEqual', async ({ bench }) => {
     await bench.compare(
         bench('moderndash', runCases(cases, isEqual)),
         bench('lodash', runCases(cases, equalLodash)),
-        bench('radash', runCases(cases, equalRadash)),
+        bench('es-toolkit', runCases(cases, equalEsToolkit)),
+        bench('radashi', runCases(cases, equalRadashi)),
         bench('remeda', runCases(cases, equalRemeda)),
         timing,
     )
@@ -102,6 +104,7 @@ test('isEqual: maps and sets', async ({ bench }) => {
     await bench.compare(
         bench('moderndash', runCases(cases, isEqual)),
         bench('lodash', runCases(cases, equalLodash)),
+        bench('es-toolkit', runCases(cases, equalEsToolkit)),
         bench('remeda', runCases(cases, equalRemeda)),
         timing,
     )
@@ -126,7 +129,8 @@ test('isEqual: API responses', async ({ bench }) => {
     await bench.compare(
         bench('moderndash', runCases(cases, isEqual)),
         bench('lodash', runCases(cases, equalLodash)),
-        bench('radash', runCases(cases, equalRadash)),
+        bench('es-toolkit', runCases(cases, equalEsToolkit)),
+        bench('radashi', runCases(cases, equalRadashi)),
         bench('remeda', runCases(cases, equalRemeda)),
         timing,
     )

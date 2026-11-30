@@ -1,3 +1,4 @@
+import { escape as esToolkitVersion } from 'es-toolkit'
 import { escape as lodashVersion } from 'lodash-es'
 import { escapeHtml } from 'moderndash'
 import { test } from 'vitest'
@@ -17,6 +18,11 @@ test('escapeHtml', async ({ bench }) => {
         bench('lodash', () => {
             for (const str of strings) {
                 consume(lodashVersion(str))
+            }
+        }),
+        bench('es-toolkit', () => {
+            for (const str of strings) {
+                consume(esToolkitVersion(str))
             }
         }),
         timing,

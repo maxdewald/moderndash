@@ -1,6 +1,7 @@
+import { trim as esToolkitVersion } from 'es-toolkit'
 import { trim as lodashVersion } from 'lodash-es'
 import { trim } from 'moderndash'
-import { trim as radashVersion } from 'radash'
+import { trim as radashiVersion } from 'radashi'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
 
@@ -20,9 +21,14 @@ test('trim', async ({ bench }) => {
                 consume(lodashVersion(str, 'a'))
             }
         }),
-        bench('radash', () => {
+        bench('es-toolkit', () => {
             for (const str of stringArray) {
-                consume(radashVersion(str, 'a'))
+                consume(esToolkitVersion(str, 'a'))
+            }
+        }),
+        bench('radashi', () => {
+            for (const str of stringArray) {
+                consume(radashiVersion(str, 'a'))
             }
         }),
         timing,

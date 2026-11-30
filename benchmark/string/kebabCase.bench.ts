@@ -1,6 +1,7 @@
+import { kebabCase as esToolkitVersion } from 'es-toolkit'
 import { kebabCase as lodashVersion } from 'lodash-es'
 import { kebabCase } from 'moderndash'
-import { dash as radashVersion } from 'radash'
+import { dash as radashiVersion } from 'radashi'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
 
@@ -21,7 +22,8 @@ test.for([
     await bench.compare(
         bench('moderndash', run(kebabCase)),
         bench('lodash', run(lodashVersion)),
-        bench('radash', run(radashVersion)),
+        bench('es-toolkit', run(esToolkitVersion)),
+        bench('radashi', run(radashiVersion)),
         timing,
     )
 })

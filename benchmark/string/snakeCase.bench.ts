@@ -1,5 +1,6 @@
+import { snakeCase as esToolkitVersion } from 'es-toolkit'
 import { snakeCase } from 'moderndash'
-import { snake as radashVersion } from 'radash'
+import { snake as radashiVersion } from 'radashi'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
 
@@ -14,9 +15,14 @@ test('snakeCase', async ({ bench }) => {
                 consume(snakeCase(str))
             }
         }),
-        bench('radash', () => {
+        bench('radashi', () => {
             for (const str of stringArray) {
-                consume(radashVersion(str))
+                consume(radashiVersion(str))
+            }
+        }),
+        bench('es-toolkit', () => {
+            for (const str of stringArray) {
+                consume(esToolkitVersion(str))
             }
         }),
         timing,

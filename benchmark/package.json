@@ -5,14 +5,14 @@
     "private": true,
     "scripts": {
         "bench": "vitest bench --run --reporter=verbose",
-        "bench:report": "vitest bench --run --reporter=json --outputFile=bench-results.json && node convertToTable.mjs bench-results.json"
+        "bench:report": "vitest bench --run --reporter=json --outputFile=bench-results.json && node renderChart.mjs bench-results.json ../website/src/assets/benchmarkResults.svg"
     },
     "devDependencies": {
         "@types/lodash-es": "4.17.12",
         "es-toolkit": "1.53.2",
         "lodash-es": "4.18.1",
         "moderndash": "../package",
-        "radash": "12.1.1",
+        "radashi": "13.1.1",
         "rambda": "11.4.0",
         "remeda": "2.62.4"
     }
