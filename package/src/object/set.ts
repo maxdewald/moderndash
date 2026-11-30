@@ -1,14 +1,10 @@
+import type { Paths } from '@helpers/objectPath.js'
 import type { GenericObject } from '@type/GenericObject'
 import type { PlainObject } from '@type/PlainObject.js'
-import type { Replace, Split, Paths as TypeFestPaths } from 'type-fest'
+import type { Replace, Split } from 'type-fest'
 
+import { splitPath } from '@helpers/objectPath.js'
 import { isPlainObject } from '@validate/isPlainObject.js'
-
-const validPathRegex = /^[^.[\]]+(?:\.[^.[\]]+)*(?:\[\d+\])*(?:\.[^.[\]]+(?:\[\d+\])*)*$/
-const pathSplitRegex = /\.|(?=\[)/g
-const matchBracketsRegex = /[[\]]/g
-
-type Paths<TObj> = (TypeFestPaths<TObj, { bracketNotation: true }> & string) | (string & {})
 
 // "a.b[0].c" => ["a", "b", "[0]", "c"]
 type PathToKeys<TPath extends string> = Split<Replace<TPath, '[', '.[', { all: true }>, '.', { strict: false }>
@@ -62,14 +58,11 @@ type UpdateObj<TObj extends PlainObject, TPath extends string, TVal> = SetKeys<T
  */
 
 export function set<TObj extends GenericObject, TPath extends Paths<TObj>, TVal>(obj: TObj, path: TPath, value: TVal): UpdateObj<TObj, TPath, TVal> {
-    if (!validPathRegex.test(path))
-        throw new Error('Invalid path, look at the examples for the correct format.')
-
-    const pathParts = (path as string).split(pathSplitRegex)
+    const pathParts = splitPath(path)
     let currentObj: PlainObject = obj
 
     for (let index = 0; index < pathParts.length; index++) {
-        const key = pathParts[index].replace(matchBracketsRegex, '')
+        const key = pathParts[index]
 
         if (key === '__proto__')
             return obj as UpdateObj<TObj, TPath, TVal>
@@ -79,7 +72,7 @@ export function set<TObj extends GenericObject, TPath extends Paths<TObj>, TVal>
             break
         }
 
-        const nextElementInArray = pathParts[index + 1].startsWith('[')
+        const nextElementInArray = typeof pathParts[index + 1] === 'number'
         const nextElementInObject = !nextElementInArray
 
         if (nextElementInArray && !Array.isArray(currentObj[key])) {

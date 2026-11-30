@@ -26,6 +26,10 @@ export default defineConfig({
     },
     test: {
         globals: true,
+        typecheck: {
+            enabled: true,
+            include: ['test/**/*.test.ts'],
+        },
         coverage: {
             exclude: [
                 '**/index.ts',

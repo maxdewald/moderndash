@@ -1,3 +1,4 @@
+import { set as esToolkitVersion } from 'es-toolkit/compat'
 import { set as lodashVersion } from 'lodash-es'
 import { set } from 'moderndash'
 import { test } from 'vitest'
@@ -21,6 +22,7 @@ test('set: in-place', async ({ bench }) => {
 
     await bench.compare(
         bench('moderndash', run(set)),
+        bench('es-toolkit', run(esToolkitVersion)),
         bench('lodash', run(lodashVersion)),
         timing,
     )
