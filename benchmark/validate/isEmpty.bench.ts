@@ -3,7 +3,7 @@ import { isEmpty } from 'moderndash'
 import { isEmpty as radashVersion } from 'radash'
 import { test } from 'vitest'
 import { consume, timing } from '../harness.js'
-import { randomObjectArray } from '../testData.js'
+import { apiResponse, randomObjectArray } from '../testData.js'
 
 const objects = [
     {},
@@ -44,6 +44,34 @@ test('isEmpty: maps and sets', async ({ bench }) => {
     await bench.compare(
         bench('moderndash', run(isEmpty)),
         bench('lodash', run(lodashVersion)),
+        timing,
+    )
+})
+
+test('isEmpty: mixed values', async ({ bench }) => {
+    const values = [
+        '',
+        'text',
+        [],
+        [1],
+        null,
+        undefined,
+        {},
+        apiResponse(1)[0]!,
+        new Uint8Array(0),
+        new Set([1]),
+    ]
+    const run = (implementation: (value: any) => boolean) => () => {
+        for (let iteration = 0; iteration < 16; iteration++) {
+            for (const value of values)
+                consume(implementation(value))
+        }
+    }
+
+    await bench.compare(
+        bench('moderndash', run(isEmpty)),
+        bench('lodash', run(lodashVersion)),
+        bench('radash', run(radashVersion)),
         timing,
     )
 })
