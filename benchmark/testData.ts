@@ -85,7 +85,6 @@ export function randomNumberArray(n: number, min = 0, max = 1000) {
     return arr
 }
 
-// Realistic inputs, so benchmarks reflect typical usage and not only random noise.
 export const casePhrases = [
     'hello world',
     'fooBar_baz-qux',
@@ -95,8 +94,6 @@ export const casePhrases = [
     'created-at',
     'getHTTPResponseCode',
     'Version 2 release notes',
-]
-export const accentedPhrases = [
     'Crème brûlée',
     'déjà vu façade',
     'Straße Æther',

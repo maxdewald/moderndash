@@ -4,11 +4,7 @@ const isDigit = (code: number) => code >= 48 && code <= 57
 const isUpper = (code: number) => code >= 65 && code <= 90
 const isLower = (code: number) => code >= 97 && code <= 122
 
-/**
- * Splits `str` into words and joins them with `separator`, lower casing each word.
- * The first letter is upper cased for the first word if `capitalizeFirst`, for the rest if `capitalizeRest`.
- * Hand-rolled scanner for the `splitWords` regex `/\d*[a-z]+|[A-Z][a-z]+|\d*[A-Z]+(?=[^a-z]|$)|\d+/g`.
- */
+// Hand-rolled splitWords scanner: same word boundaries, no regex or word array.
 export function convertCase(str: string, separator: string, capitalizeFirst: boolean, capitalizeRest: boolean): string {
     const lower = str.toLowerCase()
     let result = ''
@@ -55,14 +51,11 @@ export function convertCase(str: string, separator: string, capitalizeFirst: boo
 
         if (result !== '')
             result += separator
-        if (capitalize) {
-            result += (isLower(code)
-                ? String.fromCharCode(code - 32)
-                : str[position]) + lower.slice(position + 1, end)
-        }
-        else {
-            result += lower.slice(position, end)
-        }
+        result += capitalize
+            ? (isLower(code)
+                    ? String.fromCharCode(code - 32)
+                    : str[position]) + lower.slice(position + 1, end)
+            : lower.slice(position, end)
 
         capitalize = capitalizeRest
         position = end
