@@ -1,6 +1,4 @@
-import { splitWords } from '@string/splitWords'
-
-import { deburr } from './deburr.js'
+import { convertCase } from '@helpers/convertCase'
 
 /**
  * Converts a string to snake_case.
@@ -20,17 +18,5 @@ import { deburr } from './deburr.js'
  */
 
 export function snakeCase(str: string): string {
-    if (str === '')
-        return ''
-
-    str = deburr(str)
-    const words = splitWords(str)
-    let snakeCase = ''
-    for (const word of words) {
-        if (snakeCase.length > 0) {
-            snakeCase += '_'
-        }
-        snakeCase += word.toLowerCase()
-    }
-    return snakeCase
+    return convertCase(str, '_', false, false)
 }

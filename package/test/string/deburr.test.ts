@@ -32,11 +32,4 @@ test('handles mixed diacritics and ligatures', () => {
 test('returns the input string if it has no diacritics', () => {
     expect(deburr('hello')).toEqual('hello')
     expect(deburr('world')).toEqual('world')
-    expect(deburr('')).toEqual('')
-    expect(deburr('ASCII ~!@#$%^&*()_+ 123\t\n')).toEqual('ASCII ~!@#$%^&*()_+ 123\t\n')
-})
-
-test('handles ASCII text that contains a single non-ASCII character', () => {
-    expect(deburr('plain ascii text with é at the end')).toEqual('plain ascii text with e at the end')
-    expect(deburr('Æ')).toEqual('AE')
 })

@@ -1,7 +1,4 @@
-import { splitWords } from '@string/splitWords'
-
-import { capitalize } from './capitalize.js'
-import { deburr } from './deburr.js'
+import { convertCase } from '@helpers/convertCase'
 
 /**
  * Converts a string to PascalCase.
@@ -19,14 +16,5 @@ import { deburr } from './deburr.js'
  */
 
 export function pascalCase(str: string): string {
-    if (str === '')
-        return ''
-
-    str = deburr(str)
-    const words = splitWords(str)
-    let pascalCase = ''
-    for (const word of words) {
-        pascalCase += capitalize(word)
-    }
-    return pascalCase
+    return convertCase(str, '', true, true)
 }
