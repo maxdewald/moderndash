@@ -85,6 +85,21 @@ export function randomNumberArray(n: number, min = 0, max = 1000) {
     return arr
 }
 
+export const casePhrases = [
+    'hello world',
+    'fooBar_baz-qux',
+    'XMLHttpRequest',
+    '  some__mixed  CASE text ',
+    'user_id',
+    'created-at',
+    'getHTTPResponseCode',
+    'Version 2 release notes',
+    'Crème brûlée',
+    'déjà vu façade',
+    'Straße Æther',
+    'naïve coöperate',
+]
+
 // Realistic API-like records, so benchmarks reflect typical usage and not only random noise.
 export function apiResponse(n: number) {
     return Array.from({ length: n }, (_, id) => ({

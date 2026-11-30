@@ -1,6 +1,4 @@
-import { splitWords } from '@string/splitWords'
-
-import { deburr } from './deburr.js'
+import { convertCase } from '@helpers/convertCase'
 
 /**
  * Converts a string to kebab-case.
@@ -18,14 +16,5 @@ import { deburr } from './deburr.js'
  */
 
 export function kebabCase(str: string): string {
-    if (str === '')
-        return ''
-
-    str = deburr(str)
-    const words = splitWords(str)
-    let kebabCase = ''
-    for (const word of words) {
-        kebabCase += `${word.toLowerCase()}-`
-    }
-    return kebabCase.slice(0, -1)
+    return convertCase(str, '-', false, false)
 }
