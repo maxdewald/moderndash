@@ -2,4 +2,4 @@
 "moderndash": patch
 ---
 
-`isEqual` | Faster arrays, typed arrays and same-order objects by using plain loops and comparing object values by position
+`isEqual` | Speed up deep comparisons of arrays, typed arrays and plain objects.
