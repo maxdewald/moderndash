@@ -114,6 +114,83 @@ test('keep dotted numeric keys as object properties', () => {
     expect(value).toBe('x')
 })
 
+test('infer literal types from const objects', () => {
+    const obj = {
+        a: { b: 1 },
+    } as const
+
+    const value = get(obj, 'a.b')
+    expectTypeOf(value).toEqualTypeOf<1>()
+    expect(value).toBe(1)
+})
+
+test('infer types through interfaces and recursive types', () => {
+    interface Tree { value: number, children: Tree[] }
+    const tree: Tree = {
+        value: 1,
+        children: [
+            { value: 2, children: [] },
+        ],
+    }
+
+    const value = get(tree, 'children[0].value')
+    expectTypeOf(value).toEqualTypeOf<number | undefined>()
+    expect(value).toBe(2)
+})
+
+test('infer array elements with a dynamic index', () => {
+    const obj = {
+        a: [
+            { b: 1 },
+        ],
+    }
+    const index: number = 0
+
+    const value = get(obj, `a[${index}].b`)
+    expectTypeOf(value).toEqualTypeOf<number | undefined>()
+    expect(value).toBe(1)
+})
+
+test('include undefined for keys only some union members have', () => {
+    const obj: { user: { id: string } | { error: string } } = {
+        user: { error: 'nope' },
+    }
+
+    const value = get(obj, 'user.id')
+    expectTypeOf(value).toEqualTypeOf<string | undefined>()
+    expect(value).toBeUndefined()
+})
+
+test('include undefined for record lookups unless a default is given', () => {
+    const labels: Record<string, { label: string }> = {
+        home: { label: 'Home' },
+    }
+
+    expectTypeOf(get(labels, 'home.label')).toEqualTypeOf<string | undefined>()
+
+    const value = get(labels, 'missing.label', 'fallback')
+    expectTypeOf(value).toEqualTypeOf<string>()
+    expect(value).toBe('fallback')
+})
+
+test('keep undefined when the default value may be undefined', () => {
+    const obj: { a?: number } = {}
+    const fallback = undefined as string | undefined
+
+    expectTypeOf(get(obj, 'a', fallback)).toEqualTypeOf<number | string | undefined>()
+})
+
+test('return unknown for unknown keys', () => {
+    expectTypeOf(get({ a: 1 }, 'b')).toEqualTypeOf<unknown>()
+})
+
+test('reject invalid arguments at compile time', () => {
+    // @ts-expect-error primitives can't be queried
+    expect(get(5, 'a')).toBeUndefined()
+    // @ts-expect-error paths must be strings
+    expect(() => get({ a: 1 }, 1)).toThrow()
+})
+
 test('allow _, $ and - in path', () => {
     expect(get({
         a: { c_1: 1 },
