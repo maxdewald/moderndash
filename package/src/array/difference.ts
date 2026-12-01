@@ -30,88 +30,36 @@ import type { ArrayMinLength } from '@type/ArrayMinLength.js'
  */
 export function difference<TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2>): TElem[]
 export function difference<TArrays extends ArrayMinLength<unknown[], 2>>(...arraysOrCompareFn: [...TArrays, CompareFunction<TArrays>]): TArrays[0]
-// The `= []` default only makes this signature compatible with the variadic overloads.
-export function difference(first: unknown[] = [], ...others: unknown[]): unknown[] {
-    const arrays = others as unknown[][]
-    const last = others.at(-1)
-    if (typeof last === 'function') {
-        arrays.pop()
-        const result: unknown[] = []
-        for (const value of first) {
-            if (!matchesAny(arrays, value, last as (a: unknown, b: unknown) => boolean))
-                result.push(value)
-        }
-        return result
-    }
+export function difference<TArrays extends ArrayMinLength<unknown[], 2>, TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2> | [...TArrays, CompareFunction<TArrays>]): TArrays[0] {
+    const compareFnProvided = typeof arraysOrCompareFn.at(-1) === 'function'
+    const compareFunction = compareFnProvided && arraysOrCompareFn.pop() as CompareFunction<TArrays>
 
-    let total = 0
-    for (const other of arrays)
-        total += other.length
-    if (total === 0) {
-        const result: unknown[] = []
-        first.forEach(value => result.push(value))
-        return result
+    const arrays = arraysOrCompareFn as TArrays
+    const firstArray = arrays[0]
+
+    if (compareFunction) {
+        return firstArray.filter((element) => {
+            for (let k = 1; k < arrays.length; k++) {
+                const other = arrays[k]
+                for (let i = 0; i < other.length; i++) {
+                    if (compareFunction(element, other[i]))
+                        return false
+                }
+            }
+            return true
+        })
     }
 
     // Scanning a few values is cheaper than building a Set.
-    if (total <= 16 || first.length <= 8) {
-        const other = arrays[0]
-        return arrays.length === 1
-            ? first.filter(value => !other.includes(value))
-            : first.filter(value => !arrays.some(array => array.includes(value)))
+    if (arrays.length === 2 && (arrays[1].length <= 16 || firstArray.length <= 8)) {
+        const other = arrays[1]
+        return firstArray.filter(element => !other.includes(element))
     }
 
-    const table = typeof arrays[0][0] === 'number' && smallIntegerTable(arrays, total)
-    const set = table
-        ? undefined
-        : new Set(arrays[0])
-    if (set) {
-        for (let k = 1; k < arrays.length; k++) {
-            for (const value of arrays[k])
-                set.add(value)
-        }
+    const restSet = new Set(arrays[1])
+    for (let k = 2; k < arrays.length; k++) {
+        for (const item of arrays[k])
+            restSet.add(item)
     }
-
-    // Writing into a pre-sized array beats `filter` and `push` for large inputs.
-    // eslint-disable-next-line unicorn/no-new-array
-    const result = new Array<unknown>(first.length)
-    let kept = 0
-    for (let i = 0; i < first.length; i++) {
-        const value = first[i]
-        const excluded = table
-            ? typeof value === 'number' && table[value] === 1
-            : set!.has(value)
-        // Skip holes like `filter` does.
-        if (!excluded && (value !== undefined || i in first))
-            result[kept++] = value
-    }
-    result.length = kept
-    return result
-}
-
-function matchesAny(arrays: unknown[][], value: unknown, compare: (a: unknown, b: unknown) => boolean): boolean {
-    for (const other of arrays) {
-        for (let j = 0; j < other.length; j++) {
-            if (compare(value, other[j]))
-                return true
-        }
-    }
-    return false
-}
-
-// A byte table is much faster than a Set for small non-negative integers like ids or indexes.
-// Returns undefined as soon as a value doesn't fit, so other inputs fall back to a Set.
-function smallIntegerTable(arrays: unknown[][], total: number): Uint8Array | undefined {
-    const size = total < 256
-        ? 64
-        : Math.min(total * 4, 65_536)
-    const table = new Uint8Array(size)
-    for (const other of arrays) {
-        for (const value of other) {
-            if (typeof value !== 'number' || value !== (value >>> 0) || value >= size)
-                return
-            table[value] = 1
-        }
-    }
-    return table
+    return firstArray.filter(element => !restSet.has(element))
 }
