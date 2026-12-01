@@ -16,7 +16,6 @@
             "@helpers/*": ["./src/helpers/*"],
             "@promise/*": ["./src/promise/*"],
             "@validate/*": ["./src/validate/*"],
-            "@type/*": ["./src/type/*"],
             "@decorator/*": ["./src/decorator/*"]
         },
         "types": ["vitest/globals"],

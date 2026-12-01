@@ -1,6 +1,5 @@
-import type { ArrayMinLength } from '@type/ArrayMinLength.js'
-import type { GenericObject } from '@type/GenericObject'
-import type { PlainObject } from '@type/PlainObject.js'
+import type { GenericObject } from '@helpers/GenericObject.js'
+import type { MinimumLengthArray, UnknownRecord } from 'type-fest'
 
 import { isPlainObject } from '@validate/isPlainObject.js'
 
@@ -25,13 +24,13 @@ import { isPlainObject } from '@validate/isPlainObject.js'
  * @returns A new merged object
  */
 
-export function merge<TTarget extends GenericObject, TSources extends ArrayMinLength<GenericObject, 1>>(target: TTarget, ...sources: TSources): MergeDeepObjects<[TTarget, ...TSources]> {
+export function merge<TTarget extends GenericObject, TSources extends MinimumLengthArray<GenericObject, 1>>(target: TTarget, ...sources: TSources): MergeDeepObjects<[TTarget, ...TSources]> {
     const targetCopy = { ...target }
     for (const source of sources) {
         for (const [key, value] of Object.entries(source)) {
             if (key === '__proto__')
                 continue;
-            (targetCopy as PlainObject)[key] = isPlainObject(value) && isPlainObject(targetCopy[key])
+            (targetCopy as UnknownRecord)[key] = isPlainObject(value) && isPlainObject(targetCopy[key])
                 ? merge(targetCopy[key], value)
                 : value
         }
@@ -40,7 +39,7 @@ export function merge<TTarget extends GenericObject, TSources extends ArrayMinLe
 }
 
 type OptionalPropertyNames<T>
-    = { [K in keyof T]-?: (PlainObject extends { [P in K]: T[K] } ? K : never) }[keyof T]
+    = { [K in keyof T]-?: (UnknownRecord extends { [P in K]: T[K] } ? K : never) }[keyof T]
 
 type SpreadProperties<L, R, K extends keyof L & keyof R>
     = { [P in K]: L[P] | Exclude<R[P], undefined> }

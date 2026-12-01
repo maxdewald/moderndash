@@ -1,4 +1,4 @@
-import type { PlainObject } from '@type/PlainObject.js'
+import type { UnknownRecord } from 'type-fest'
 
 import { flatKeys } from '@object/flatKeys.js'
 
@@ -22,7 +22,7 @@ test('infers flattened keys for nested objects', () => {
         },
     }
     const flat = flatKeys(obj)
-    const flatGeneric = flatKeys(obj as PlainObject)
+    const flatGeneric = flatKeys(obj as UnknownRecord)
 
     expectTypeOf(flat).toEqualTypeOf<Record<'a' | 'b' | 'b.c' | 'b.d' | 'b.d.e', unknown>>()
     expectTypeOf(flatGeneric).toEqualTypeOf<Record<string, unknown>>()

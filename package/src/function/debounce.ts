@@ -1,4 +1,4 @@
-import type { GenericFunction } from '@type/GenericFunction.js'
+import type { GenericFunction } from '@helpers/GenericFunction.js'
 
 /**
  * Creates a debounced version of a function. Only calling it after a specified amount of time has passed without any new calls.

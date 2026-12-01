@@ -1,5 +1,5 @@
 import type { CompareFunction } from '@helpers/ArrayTypeUtils.js'
-import type { ArrayMinLength } from '@type/ArrayMinLength.js'
+import type { MinimumLengthArray } from 'type-fest'
 
 import { fastArrayFlat } from '@helpers/fastArrayFlat.js'
 
@@ -36,9 +36,9 @@ import { unique } from './unique.js'
  * @returns New array of intersecting values
  */
 
-export function intersection<TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2>): TElem[]
-export function intersection<TArrays extends ArrayMinLength<unknown[], 2>>(...arraysOrCompareFn: [...TArrays, CompareFunction<TArrays>]): TArrays[0]
-export function intersection<TArrays extends ArrayMinLength<unknown[], 2>, TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2> | [...TArrays, CompareFunction<TArrays>]): TArrays[0] {
+export function intersection<TElem>(...arraysOrCompareFn: MinimumLengthArray<TElem[], 2>): TElem[]
+export function intersection<TArrays extends MinimumLengthArray<unknown[], 2>>(...arraysOrCompareFn: [...TArrays, CompareFunction<TArrays>]): TArrays[0]
+export function intersection<TArrays extends MinimumLengthArray<unknown[], 2>, TElem>(...arraysOrCompareFn: MinimumLengthArray<TElem[], 2> | [...TArrays, CompareFunction<TArrays>]): TArrays[0] {
     const compareFnProvided = typeof arraysOrCompareFn.at(-1) === 'function'
     const compareFunction = compareFnProvided && arraysOrCompareFn.pop() as CompareFunction<TArrays>
 
