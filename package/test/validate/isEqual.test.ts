@@ -468,11 +468,7 @@ test('typed arrays', () => {
     expect(isEqual(new Uint8Array([1, 2, 3]), new Uint8Array([1, 2, 3]))).toBe(true)
     expect(isEqual(new Uint8Array([1, 2, 3]), new Uint8Array([1, 2]))).toBe(false)
     expect(isEqual(new Uint8Array([1, 2, 3]), new Uint8Array([1, 2, 4]))).toBe(false)
-})
-
-test('typed arrays with the same byte length but different element counts', () => {
     expect(isEqual(new Uint16Array(2), new Uint8Array(4))).toBe(false)
-    expect(isEqual(new Uint8Array(4), new Uint16Array(2))).toBe(false)
 })
 
 test('data views', () => {

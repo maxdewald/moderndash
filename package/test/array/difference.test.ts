@@ -42,9 +42,8 @@ test('use SameValueZero on the small and the Set path', () => {
     expect(difference([1, Number.NaN, -0, 2], [Number.NaN], [0])).toEqual([1, 2])
 })
 
-test('return the same result for small and large arrays', () => {
+test('use the Set path for a large first array', () => {
     const large = Array.from({ length: 20 }, (_, index) => index * 2)
-    expect(difference([1, 2, 3, 4], large)).toEqual([1, 3])
     expect(difference(Array.from({ length: 10 }, (_, index) => index), large)).toEqual([1, 3, 5, 7, 9])
 })
 

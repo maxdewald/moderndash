@@ -37,13 +37,10 @@ test('stop retrying after reaching max retries', async () => {
     expect(mockFailFn).toHaveBeenCalledTimes(2)
 })
 
-test('call the function once for a negative or NaN maxRetries', async () => {
-    for (const maxRetries of [-1, Number.NaN]) {
-        const mockFailFn = vi.fn().mockRejectedValue(new Error('error'))
-        await expect(retry(mockFailFn, { maxRetries })).rejects.toThrow('error')
-
-        expect(mockFailFn).toHaveBeenCalledOnce()
-    }
+test.each([-1, Number.NaN])('call the function once for maxRetries %s', async (maxRetries) => {
+    const mockFailFn = vi.fn().mockRejectedValue(new Error('error'))
+    await expect(retry(mockFailFn, { maxRetries })).rejects.toThrow('error')
+    expect(mockFailFn).toHaveBeenCalledOnce()
 })
 
 test('call onRetry callback when retrying', async () => {
