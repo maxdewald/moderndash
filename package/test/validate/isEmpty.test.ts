@@ -37,9 +37,6 @@ test('isEmpty with Map', () => {
 test('isEmpty with object', () => {
     expect(isEmpty({})).toBe(true)
     expect(isEmpty({ a: 1, b: 2 })).toBe(false)
-})
-
-test('isEmpty ignores inherited keys', () => {
     expect(isEmpty(Object.create({ a: 1 }))).toBe(true)
 })
 

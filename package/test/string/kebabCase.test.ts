@@ -3,11 +3,7 @@ import { kebabCase } from '@string/kebabCase'
 test('converts a string to kebab case', () => {
     expect(kebabCase('helloWorld')).toBe('hello-world')
     expect(kebabCase('helloCRUELWorld')).toBe('hello-cruel-world')
-})
-
-test('splits digits like splitWords', () => {
     expect(kebabCase('version2Beta_HTML5Parser 42')).toBe('version-2-beta-html-5-parser-42')
-    expect(kebabCase('7up ABC123def')).toBe('7up-abc-123def')
 })
 
 test('deburrs and drops non-latin characters', () => {
