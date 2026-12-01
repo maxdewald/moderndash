@@ -1,5 +1,11 @@
 # moderndash
 
+## 6.0.2
+
+### Patch Changes
+
+- `retry` | Fix | A negative or `NaN` `maxRetries` now calls the function once and rethrows its error. An error thrown by `onRetry` is no longer retried ([#230](https://github.com/maxdewald/moderndash/pull/230))
+
 ## 6.0.1
 
 ### Patch Changes
