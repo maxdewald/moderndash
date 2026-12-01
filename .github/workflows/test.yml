@@ -5,13 +5,18 @@ on:
     paths:
       - 'package/src/**'
       - 'package/test/**'
+  pull_request:
   workflow_dispatch:
 
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     strategy:
+      fail-fast: false
       matrix:
         node-version: [22.x, 24.x, 26.x]
 
@@ -33,3 +38,9 @@ jobs:
         run: |
           cd package
           npm run test
+
+      - name: Report Coverage
+        if: always() && matrix.node-version == '24.x'
+        uses: davelosert/vitest-coverage-report-action@v2
+        with:
+          working-directory: package

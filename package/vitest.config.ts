@@ -31,6 +31,9 @@ export default defineConfig({
             include: ['test/**/*.test.ts'],
         },
         coverage: {
+            reporter: ['text', 'json-summary', 'json'],
+            reportOnFailure: true,
+            thresholds: { 100: true },
             exclude: [
                 '**/index.ts',
                 'test/**',
