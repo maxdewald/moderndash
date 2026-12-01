@@ -1,5 +1,19 @@
 # moderndash
 
+## 6.0.0
+
+### Major Changes
+
+- `group` | Remove the deprecated function. Use the native `Object.groupBy()` instead ([`39140a8`](https://github.com/maxdewald/moderndash/commit/39140a845dadd45c5c0215c8067659d7744bd899))
+
+- Remove the exported types `ArrayMinLength`, `GenericFunction`, `GenericObject`, `Jsonifiable` and `PlainObject`. Use [type-fest](https://github.com/sindresorhus/type-fest) instead: `MinimumLengthArray`, `Jsonifiable` and `UnknownRecord` ([#223](https://github.com/maxdewald/moderndash/pull/223))
+
+### Minor Changes
+
+- `difference` | Performance | 2.6× faster on small arrays, 2.2× faster with a compare function, 1.9× faster when filtering a few values against many, and 1.4–1.5× faster with more than two arrays. Small inputs skip the Set and the other arrays are no longer copied into one ([#220](https://github.com/maxdewald/moderndash/pull/220))
+
+- `memoize` | Performance | Up to 6× faster on cache hits with a single string or number argument, and about 2.5× with `ttl`. Cache keys are unchanged ([#222](https://github.com/maxdewald/moderndash/pull/222))
+
 ## 5.2.0
 
 ### Minor Changes
