@@ -42,24 +42,17 @@ export async function retry<TRes>(
     const backOffFn = options?.backoff ?? (retries => (2 ** retries) * 100)
     const maxRetries = options?.maxRetries ?? 5
     const onRetry = options?.onRetry ?? (() => {})
-    let retries = 0
-    let lastError: unknown
 
-    while (retries <= maxRetries) {
+    for (let retries = 1; ; retries++) {
         try {
-            if (retries > 0)
-                onRetry(lastError, retries)
             return await func()
         }
         catch (error) {
-            lastError = error
-            retries++
-            if (retries > maxRetries) {
+            // Negated so a `NaN` maxRetries throws instead of retrying forever.
+            if (!(retries <= maxRetries))
                 throw error
-            }
             await sleep(backOffFn(retries))
+            onRetry(error, retries)
         }
-    /* c8 ignore next 3 */
     }
-    throw new Error('Retry terminated without success, this should never happen')
 }
