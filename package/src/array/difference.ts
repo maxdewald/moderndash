@@ -1,8 +1,6 @@
 import type { CompareFunction } from '@helpers/ArrayTypeUtils.js'
 import type { ArrayMinLength } from '@type/ArrayMinLength.js'
 
-import { fastArrayFlat } from '@helpers/fastArrayFlat.js'
-
 /**
  * Create a new array with values from the first array that are not present in the other arrays.
  * Optionally, use a compare function to determine the comparison of elements (default is `===`).
@@ -37,20 +35,31 @@ export function difference<TArrays extends ArrayMinLength<unknown[], 2>, TElem>(
     const compareFunction = compareFnProvided && arraysOrCompareFn.pop() as CompareFunction<TArrays>
 
     const arrays = arraysOrCompareFn as TArrays
-    const firstArray = arrays.shift()!
-    const combinedRestArray = fastArrayFlat(arrays)
+    const firstArray = arrays[0]
 
-    if (!compareFunction) {
-        const restSet = new Set(combinedRestArray)
-        return firstArray.filter(element => !restSet.has(element))
+    if (compareFunction) {
+        return firstArray.filter((element) => {
+            for (let k = 1; k < arrays.length; k++) {
+                const other = arrays[k]
+                for (let i = 0; i < other.length; i++) {
+                    if (compareFunction(element, other[i]))
+                        return false
+                }
+            }
+            return true
+        })
     }
 
-    const difference: TArrays[0] = []
-    for (const element of firstArray) {
-        if (combinedRestArray.every(item => !compareFunction(element, item))) {
-            difference.push(element)
-        }
+    // Scanning a few values is cheaper than building a Set.
+    if (arrays.length === 2 && (arrays[1].length <= 16 || firstArray.length <= 8)) {
+        const other = arrays[1]
+        return firstArray.filter(element => !other.includes(element))
     }
 
-    return difference
+    const restSet = new Set(arrays[1])
+    for (let k = 2; k < arrays.length; k++) {
+        for (const item of arrays[k])
+            restSet.add(item)
+    }
+    return firstArray.filter(element => !restSet.has(element))
 }

@@ -37,6 +37,19 @@ test('return the first array if no elements are present in the other arrays', ()
     expect(diff).toEqual(array1)
 })
 
+test('use SameValueZero on the small and the Set path', () => {
+    expect(difference([1, Number.NaN, -0, 2], [Number.NaN, 0])).toEqual([1, 2])
+    expect(difference([1, Number.NaN, -0, 2], [Number.NaN], [0])).toEqual([1, 2])
+})
+
+test('not mutate the input arrays', () => {
+    const first = [1, 2, 3]
+    const other = [2]
+    difference(first, other, (a, b) => a === b)
+    expect(first).toEqual([1, 2, 3])
+    expect(other).toEqual([2])
+})
+
 test('can deal with different types', () => {
     const diff = difference([
         { id: 1 },
