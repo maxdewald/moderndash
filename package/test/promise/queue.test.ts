@@ -17,16 +17,22 @@ const callbackMock2 = vi.fn(() => 'resolved2')
 const callbackMock3 = vi.fn(() => 'resolved3')
 
 beforeEach(() => {
+    vi.useFakeTimers()
     queue = new Queue(2)
     callbackMock.mockClear()
     callbackMock2.mockClear()
     callbackMock3.mockClear()
 })
 
+afterEach(() => {
+    vi.useRealTimers()
+})
+
 test('add a promise to the queue', async () => {
-    const result = await queue.add(createAsync(callbackMock))
+    const result = queue.add(createAsync(callbackMock))
+    await vi.advanceTimersByTimeAsync(20)
     expect(callbackMock).toHaveBeenCalledOnce()
-    expect(result).toBe('resolved1')
+    await expect(result).resolves.toBe('resolved1')
 })
 
 test('add an array of async to the queue', async () => {
@@ -35,11 +41,11 @@ test('add an array of async to the queue', async () => {
         createAsync(callbackMock2),
     ])
 
-    await sleep(10)
+    await vi.advanceTimersByTimeAsync(10)
     expect(callbackMock).not.toHaveBeenCalledOnce()
     expect(callbackMock2).not.toHaveBeenCalledOnce()
 
-    await sleep(10)
+    await vi.advanceTimersByTimeAsync(10)
     expect(callbackMock).toHaveBeenCalledOnce()
     expect(callbackMock2).toHaveBeenCalledOnce()
     expect(await results).toEqual(['resolved1', 'resolved2'])
@@ -47,11 +53,11 @@ test('add an array of async to the queue', async () => {
 test('pause the execution of the promises in the queue', async () => {
     queue.pause()
     void queue.add(createAsync(callbackMock))
-    await sleep(20)
+    await vi.advanceTimersByTimeAsync(20)
     expect(queue.isPaused()).toBe(true)
     expect(callbackMock).not.toHaveBeenCalled()
     queue.resume()
-    await sleep(20)
+    await vi.advanceTimersByTimeAsync(20)
     expect(callbackMock).toHaveBeenCalled()
 })
 test('clear the queue', async () => {
@@ -62,7 +68,7 @@ test('clear the queue', async () => {
     ]).catch(() => {})
     queue.clear()
 
-    await sleep(20)
+    await vi.advanceTimersByTimeAsync(20)
     expect(callbackMock).not.toHaveBeenCalled()
     expect(callbackMock2).not.toHaveBeenCalled()
 })
@@ -81,13 +87,13 @@ test('do not run more then the specified number of tasks', async () => {
     void queue.add(createAsync(callbackMock2))
     void queue.add(createAsync(callbackMock3))
     expect(queue.getQueue().length).toBe(1)
-    await sleep(20)
+    await vi.advanceTimersByTimeAsync(20)
 
     expect(callbackMock).toHaveBeenCalledOnce()
     expect(callbackMock2).toHaveBeenCalledOnce()
     expect(callbackMock3).not.toHaveBeenCalled()
 
-    await sleep(20)
+    await vi.advanceTimersByTimeAsync(20)
     expect(callbackMock3).toHaveBeenCalledOnce()
 })
 
@@ -102,7 +108,7 @@ test('done promise', async () => {
     void queue.add(createAsync(callbackMock))
     const donePromise = trackPromise(queue.done())
     expect(donePromise.state).toBe('pending')
-    await queue.done()
+    await vi.advanceTimersByTimeAsync(20)
     expect(donePromise.state).toBe('resolved')
     expect(callbackMock).toHaveBeenCalledOnce()
 
@@ -110,7 +116,7 @@ test('done promise', async () => {
     void queue.add(createAsync(callbackMock2))
     const donePromise2 = trackPromise(queue.done())
     expect(donePromise2.state).toBe('pending')
-    await queue.done()
+    await vi.advanceTimersByTimeAsync(20)
     expect(donePromise2.state).toBe('resolved')
     expect(callbackMock2).toHaveBeenCalledOnce()
 })
