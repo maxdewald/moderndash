@@ -21,7 +21,6 @@ const functions = [
     'camelCase',
     'kebabCase',
     'chunk',
-    'group',
     'pick',
     'omit',
     'difference',
