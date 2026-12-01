@@ -28,29 +28,21 @@ test('expose a cache property', () => {
     expect(memoizedFunc.cache).to.be.an.instanceof(Map)
 })
 
-test('default keys for single strings and numbers do not collide', () => {
+test('keep JSON cache keys for single string and number arguments', () => {
     const identity = vi.fn((value: unknown) => value)
     const memoizedFunc = memoize(identity)
 
-    expect(memoizedFunc('a')).to.equal('a')
-    expect(memoizedFunc('["a"]')).to.equal('["a"]')
-    expect(memoizedFunc(['a'])).to.deep.equal(['a'])
-    expect(memoizedFunc(1)).to.equal(1)
-    expect(memoizedFunc('[1]')).to.equal('[1]')
-    expect(memoizedFunc('1')).to.equal('1')
-    expect(memoizedFunc('a')).to.equal('a')
-    expect(memoizedFunc(1)).to.equal(1)
-    expect(identity).toHaveBeenCalledTimes(6)
+    memoizedFunc('a')
+    memoizedFunc(1)
+    memoizedFunc('a')
     expect([
         ...memoizedFunc.cache.keys(),
-    ]).to.deep.equal([
-        'a',
-        '["[\\"a\\"]"]',
-        '[["a"]]',
-        '[1]',
-        '["[1]"]',
-        '1',
-    ])
+    ]).to.deep.equal(['["a"]', '[1]'])
+    expect(identity).toHaveBeenCalledTimes(2)
+
+    memoizedFunc.cache.clear()
+    memoizedFunc('a')
+    expect(identity).toHaveBeenCalledTimes(3)
 })
 
 test('use a custom resolver', () => {

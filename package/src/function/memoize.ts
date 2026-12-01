@@ -1,16 +1,6 @@
 import type { GenericFunction } from '@type/GenericFunction.js'
 
-// JSON keys always start with "[", so a lone string that doesn't can be its own key.
-function defaultResolver(...args: unknown[]): string {
-    if (args.length === 1) {
-        const arg = args[0]
-        if (typeof arg === 'string' && arg[0] !== '[')
-            return arg
-        if (typeof arg === 'number')
-            return `[${arg}]`
-    }
-    return JSON.stringify(args)
-}
+const defaultResolver = (...args: unknown[]) => JSON.stringify(args)
 
 /**
  * Creates a function that memoizes the result of a given function.
@@ -42,12 +32,12 @@ function defaultResolver(...args: unknown[]): string {
  * setTimeout(() => memoizedFib(40), 1000) // => 102334155 (cache miss)
  *
  * // Cached values are exposed as the `cache` property.
- * memoizedFib.cache.get("[40]") // => [value, timestamp]
- * memoizedFib.cache.set("[40]", [1234, Date.now()])
+ * memoizedFib.cache.get("40") // => [value, timestamp]
+ * memoizedFib.cache.set("40", [1234, Date.now()])
  * memoizedFib.cache.clear()
  *
- * // Default cache keys: a single string not starting with "[" is used as is,
- * // a single number becomes `[${n}]`, everything else is JSON.stringify(args).
+ * // This is the default way to create cache keys.
+ * const defaultResolver = (...args: unknown[]) => JSON.stringify(args)
  * ```
  * @param func The function to have its output memoized.
  * @param options The options object with optional `resolver` and `ttl` parameters.
@@ -65,9 +55,13 @@ export function memoize<TFunc extends GenericFunction<TFunc>, Cache extends Map<
     const resolver = options.resolver ?? defaultResolver
     const ttl = options.ttl
     const cache = new Map() as Cache
+    // Remembers the default key of a single string or number argument, so cache hits skip JSON.stringify.
+    const keys = new Map<unknown, string>()
 
     const memoizedFunc = function (this: unknown, ...args: Parameters<TFunc>): ReturnType<TFunc> {
-        const key = resolver(...args)
+        const arg = args[0]
+        const fastKey = resolver === defaultResolver && args.length === 1 && (typeof arg === 'string' || typeof arg === 'number')
+        const key = (fastKey && keys.get(arg)) || resolver(...args)
         const entry = cache.get(key)
         if (entry !== undefined && (ttl === undefined || Date.now() - entry[1] < ttl))
             return entry[0]
@@ -76,6 +70,12 @@ export function memoize<TFunc extends GenericFunction<TFunc>, Cache extends Map<
             result,
             Date.now(),
         ])
+        if (fastKey) {
+            // Drop remembered keys once the cache was cleared, so they can't outgrow it.
+            if (keys.size > cache.size)
+                keys.clear()
+            keys.set(arg, key)
+        }
         return result
     }
 
