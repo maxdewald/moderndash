@@ -35,9 +35,7 @@ test('keep JSON cache keys for single string and number arguments', () => {
     memoizedFunc('a')
     memoizedFunc(1)
     memoizedFunc('a')
-    expect([
-        ...memoizedFunc.cache.keys(),
-    ]).to.deep.equal(['["a"]', '[1]'])
+    expect(Array.from(memoizedFunc.cache.keys())).to.deep.equal(['["a"]', '[1]'])
     expect(identity).toHaveBeenCalledTimes(2)
 
     memoizedFunc.cache.clear()
