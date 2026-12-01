@@ -55,20 +55,26 @@ export function memoize<TFunc extends GenericFunction<TFunc>, Cache extends Map<
     const resolver = options.resolver ?? defaultResolver
     const ttl = options.ttl
     const cache = new Map() as Cache
+    // Default keys of single string or number arguments, so cache hits skip JSON.stringify.
+    // Reset once it outgrows the cache, e.g. after cache.clear().
+    const keys = new Map<unknown, string>()
 
     const memoizedFunc = function (this: unknown, ...args: Parameters<TFunc>): ReturnType<TFunc> {
-        const key = resolver(...args)
-        if (cache.has(key)) {
-            const [cacheResult, cacheTime] = cache.get(key)!
-            if (ttl === undefined || (Date.now() - cacheTime < ttl)) {
-                return cacheResult
-            }
-        }
+        const arg = (args as unknown[])[0]
+        const fastKey = resolver === defaultResolver && (args as unknown[]).length === 1 && (typeof arg === 'string' || typeof arg === 'number')
+        const key = (fastKey && keys.get(arg)) || resolver(...args)
+        const entry = cache.get(key)
+        if (entry !== undefined && (ttl === undefined || Date.now() - entry[1] < ttl))
+            return entry[0]
         const result = func.apply(this, args)
         cache.set(key, [
             result,
             Date.now(),
         ])
+        if (keys.size > cache.size)
+            keys.clear()
+        if (fastKey)
+            keys.set(arg, key)
         return result
     }
 

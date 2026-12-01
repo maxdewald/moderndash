@@ -28,6 +28,21 @@ test('expose a cache property', () => {
     expect(memoizedFunc.cache).to.be.an.instanceof(Map)
 })
 
+test('keep JSON cache keys for single string and number arguments', () => {
+    const identity = vi.fn((value: unknown) => value)
+    const memoizedFunc = memoize(identity)
+
+    memoizedFunc('a')
+    memoizedFunc(1)
+    memoizedFunc('a')
+    expect(Array.from(memoizedFunc.cache.keys())).to.deep.equal(['["a"]', '[1]'])
+    expect(identity).toHaveBeenCalledTimes(2)
+
+    memoizedFunc.cache.clear()
+    memoizedFunc('a')
+    expect(identity).toHaveBeenCalledTimes(3)
+})
+
 test('use a custom resolver', () => {
     const memoizedFunc = memoize(testFn, {
         resolver: (a: number, b: number) => (a + b).toString(),
