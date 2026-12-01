@@ -28,6 +28,31 @@ test('expose a cache property', () => {
     expect(memoizedFunc.cache).to.be.an.instanceof(Map)
 })
 
+test('default keys for single strings and numbers do not collide', () => {
+    const identity = vi.fn((value: unknown) => value)
+    const memoizedFunc = memoize(identity)
+
+    expect(memoizedFunc('a')).to.equal('a')
+    expect(memoizedFunc('["a"]')).to.equal('["a"]')
+    expect(memoizedFunc(['a'])).to.deep.equal(['a'])
+    expect(memoizedFunc(1)).to.equal(1)
+    expect(memoizedFunc('[1]')).to.equal('[1]')
+    expect(memoizedFunc('1')).to.equal('1')
+    expect(memoizedFunc('a')).to.equal('a')
+    expect(memoizedFunc(1)).to.equal(1)
+    expect(identity).toHaveBeenCalledTimes(6)
+    expect([
+        ...memoizedFunc.cache.keys(),
+    ]).to.deep.equal([
+        'a',
+        '["[\\"a\\"]"]',
+        '[["a"]]',
+        '[1]',
+        '["[1]"]',
+        '1',
+    ])
+})
+
 test('use a custom resolver', () => {
     const memoizedFunc = memoize(testFn, {
         resolver: (a: number, b: number) => (a + b).toString(),

@@ -1,6 +1,16 @@
 import type { GenericFunction } from '@type/GenericFunction.js'
 
-const defaultResolver = (...args: unknown[]) => JSON.stringify(args)
+// JSON keys always start with "[", so a lone string that doesn't can be its own key.
+function defaultResolver(...args: unknown[]): string {
+    if (args.length === 1) {
+        const arg = args[0]
+        if (typeof arg === 'string' && arg[0] !== '[')
+            return arg
+        if (typeof arg === 'number')
+            return `[${arg}]`
+    }
+    return JSON.stringify(args)
+}
 
 /**
  * Creates a function that memoizes the result of a given function.
@@ -32,12 +42,12 @@ const defaultResolver = (...args: unknown[]) => JSON.stringify(args)
  * setTimeout(() => memoizedFib(40), 1000) // => 102334155 (cache miss)
  *
  * // Cached values are exposed as the `cache` property.
- * memoizedFib.cache.get("40") // => [value, timestamp]
- * memoizedFib.cache.set("40", [1234, Date.now()])
+ * memoizedFib.cache.get("[40]") // => [value, timestamp]
+ * memoizedFib.cache.set("[40]", [1234, Date.now()])
  * memoizedFib.cache.clear()
  *
- * // This is the default way to create cache keys.
- * const defaultResolver = (...args: unknown[]) => JSON.stringify(args)
+ * // Default cache keys: a single string not starting with "[" is used as is,
+ * // a single number becomes `[${n}]`, everything else is JSON.stringify(args).
  * ```
  * @param func The function to have its output memoized.
  * @param options The options object with optional `resolver` and `ttl` parameters.
@@ -58,12 +68,9 @@ export function memoize<TFunc extends GenericFunction<TFunc>, Cache extends Map<
 
     const memoizedFunc = function (this: unknown, ...args: Parameters<TFunc>): ReturnType<TFunc> {
         const key = resolver(...args)
-        if (cache.has(key)) {
-            const [cacheResult, cacheTime] = cache.get(key)!
-            if (ttl === undefined || (Date.now() - cacheTime < ttl)) {
-                return cacheResult
-            }
-        }
+        const entry = cache.get(key)
+        if (entry !== undefined && (ttl === undefined || Date.now() - entry[1] < ttl))
+            return entry[0]
         const result = func.apply(this, args)
         cache.set(key, [
             result,
