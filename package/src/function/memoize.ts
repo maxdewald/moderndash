@@ -60,8 +60,8 @@ export function memoize<TFunc extends GenericFunction<TFunc>, Cache extends Map<
     const keys = new Map<unknown, string>()
 
     const memoizedFunc = function (this: unknown, ...args: Parameters<TFunc>): ReturnType<TFunc> {
-        const arg = args[0]
-        const fastKey = resolver === defaultResolver && args.length === 1 && (typeof arg === 'string' || typeof arg === 'number')
+        const arg = (args as unknown[])[0]
+        const fastKey = resolver === defaultResolver && (args as unknown[]).length === 1 && (typeof arg === 'string' || typeof arg === 'number')
         const key = (fastKey && keys.get(arg)) || resolver(...args)
         const entry = cache.get(key)
         if (entry !== undefined && (ttl === undefined || Date.now() - entry[1] < ttl))
