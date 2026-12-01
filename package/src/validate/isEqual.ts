@@ -1,4 +1,4 @@
-import type { PlainObject } from '@type/PlainObject.js'
+import type { UnknownRecord } from 'type-fest'
 
 import { isPlainObject } from './isPlainObject.js'
 
@@ -61,7 +61,7 @@ export function isEqual(a: unknown, b: unknown): boolean {
     return false
 }
 
-function isSameObject(a: PlainObject, b: PlainObject) {
+function isSameObject(a: UnknownRecord, b: UnknownRecord) {
     const keys1 = Object.keys(a)
     const keys2 = Object.keys(b)
     const length = keys1.length

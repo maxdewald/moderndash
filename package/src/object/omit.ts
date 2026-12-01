@@ -1,4 +1,4 @@
-import type { GenericObject } from '@type/GenericObject'
+import type { GenericObject } from '@helpers/GenericObject.js'
 
 import { difference } from '@array/difference.js'
 import { pick } from '@object/pick.js'

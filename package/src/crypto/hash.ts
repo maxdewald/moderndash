@@ -1,4 +1,4 @@
-import type { Jsonifiable } from '@type/Jsonifiable.js'
+import type { Jsonifiable } from 'type-fest'
 
 type SupportedAlgorithms = 'SHA-256' | 'SHA-384' | 'SHA-512'
 

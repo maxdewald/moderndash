@@ -1,5 +1,5 @@
+import type { GenericObject } from '@helpers/GenericObject.js'
 import type { Paths } from '@helpers/objectPath.js'
-import type { GenericObject } from '@type/GenericObject'
 import type { Get } from 'type-fest'
 
 import { splitPath } from '@helpers/objectPath.js'

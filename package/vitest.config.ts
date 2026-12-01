@@ -33,7 +33,6 @@ export default defineConfig({
         coverage: {
             exclude: [
                 '**/index.ts',
-                'src/type',
                 'test/**',
                 'src/helpers/ArrayTypeUtils.ts',
             ],

@@ -1,4 +1,4 @@
-import type { GenericObject } from '@type/GenericObject'
+import type { GenericObject } from '@helpers/GenericObject.js'
 
 /**
  * Creates an object composed of the picked `object` properties.

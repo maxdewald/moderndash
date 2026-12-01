@@ -1,5 +1,5 @@
 import type { CompareFunction } from '@helpers/ArrayTypeUtils.js'
-import type { ArrayMinLength } from '@type/ArrayMinLength.js'
+import type { MinimumLengthArray } from 'type-fest'
 
 /**
  * Create a new array with values from the first array that are not present in the other arrays.
@@ -28,9 +28,9 @@ import type { ArrayMinLength } from '@type/ArrayMinLength.js'
  * @template TArrays The type of the arrays provided
  * @returns Returns a new array of filtered values
  */
-export function difference<TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2>): TElem[]
-export function difference<TArrays extends ArrayMinLength<unknown[], 2>>(...arraysOrCompareFn: [...TArrays, CompareFunction<TArrays>]): TArrays[0]
-export function difference<TArrays extends ArrayMinLength<unknown[], 2>, TElem>(...arraysOrCompareFn: ArrayMinLength<TElem[], 2> | [...TArrays, CompareFunction<TArrays>]): TArrays[0] {
+export function difference<TElem>(...arraysOrCompareFn: MinimumLengthArray<TElem[], 2>): TElem[]
+export function difference<TArrays extends MinimumLengthArray<unknown[], 2>>(...arraysOrCompareFn: [...TArrays, CompareFunction<TArrays>]): TArrays[0]
+export function difference<TArrays extends MinimumLengthArray<unknown[], 2>, TElem>(...arraysOrCompareFn: MinimumLengthArray<TElem[], 2> | [...TArrays, CompareFunction<TArrays>]): TArrays[0] {
     const compareFnProvided = typeof arraysOrCompareFn.at(-1) === 'function'
     const compareFunction = compareFnProvided && arraysOrCompareFn.pop() as CompareFunction<TArrays>
 

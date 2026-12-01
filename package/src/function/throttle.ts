@@ -1,4 +1,4 @@
-import type { GenericFunction } from '@type/GenericFunction.js'
+import type { GenericFunction } from '@helpers/GenericFunction.js'
 
 /**
  * Generates a function that invokes the given function `func` at most once per every `wait` milliseconds.

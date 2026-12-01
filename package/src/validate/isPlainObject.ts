@@ -1,9 +1,9 @@
-import type { PlainObject } from '@type/PlainObject.js'
+import type { UnknownRecord } from 'type-fest'
 
 /**
  * Checks if the value is a plain object.
  *
- * Refers to the {@link PlainObject} type.
+ * Narrows the value to `Record<PropertyKey, unknown>`.
  * @example
  * isPlainObject({}) // => true
  * isPlainObject({ a: 1 }) // => true
@@ -16,6 +16,6 @@ import type { PlainObject } from '@type/PlainObject.js'
  * @returns Boolean indicating if the value is a plain object
  */
 
-export function isPlainObject(value: unknown): value is PlainObject {
+export function isPlainObject(value: unknown): value is UnknownRecord {
     return value?.constructor === Object
 }

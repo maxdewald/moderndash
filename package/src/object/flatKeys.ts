@@ -1,4 +1,4 @@
-import type { GenericObject } from '@type/GenericObject'
+import type { GenericObject } from '@helpers/GenericObject.js'
 import type { Paths } from 'type-fest'
 
 import { isPlainObject } from '@validate/isPlainObject.js'

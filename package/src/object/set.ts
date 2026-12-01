@@ -1,7 +1,6 @@
+import type { GenericObject } from '@helpers/GenericObject.js'
 import type { Paths } from '@helpers/objectPath.js'
-import type { GenericObject } from '@type/GenericObject'
-import type { PlainObject } from '@type/PlainObject.js'
-import type { Replace, Split } from 'type-fest'
+import type { Replace, Split, UnknownRecord } from 'type-fest'
 
 import { splitPath } from '@helpers/objectPath.js'
 import { isPlainObject } from '@validate/isPlainObject.js'
@@ -26,7 +25,7 @@ type SetKey<TObj, Key extends string, Rest extends string[], TVal> = {
         : P extends keyof TObj ? TObj[P] : never
 }
 
-type UpdateObj<TObj extends PlainObject, TPath extends string, TVal> = SetKeys<TObj, PathToKeys<TPath>, TVal>
+type UpdateObj<TObj extends UnknownRecord, TPath extends string, TVal> = SetKeys<TObj, PathToKeys<TPath>, TVal>
 
 /**
  * Sets the value at path of object. If a portion of path doesn’t exist, it’s created.
@@ -59,7 +58,7 @@ type UpdateObj<TObj extends PlainObject, TPath extends string, TVal> = SetKeys<T
 
 export function set<TObj extends GenericObject, TPath extends Paths<TObj>, TVal>(obj: TObj, path: TPath, value: TVal): UpdateObj<TObj, TPath, TVal> {
     const pathParts = splitPath(path)
-    let currentObj: PlainObject = obj
+    let currentObj: UnknownRecord = obj
 
     for (let index = 0; index < pathParts.length; index++) {
         const key = pathParts[index]
@@ -83,7 +82,7 @@ export function set<TObj extends GenericObject, TPath extends Paths<TObj>, TVal>
             currentObj[key] = {}
         }
 
-        currentObj = currentObj[key] as PlainObject
+        currentObj = currentObj[key] as UnknownRecord
     }
 
     return obj as UpdateObj<TObj, TPath, TVal>
