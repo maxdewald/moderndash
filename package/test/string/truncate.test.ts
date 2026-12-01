@@ -40,6 +40,10 @@ test('should support a `separator` option', () => {
     )
 })
 
+test('should ignore a `separator` that is not found', () => {
+    expect(truncate(string, { length: 24, separator: '#' })).toBe('hi-diddly-ho there, n...')
+})
+
 test('should treat negative `length` as `0`', () => {
     for (const length of [0, -2]) {
         expect(truncate(string, { length })).toBe('...')
