@@ -70,9 +70,59 @@ test('use a custom ttl', () => {
     expect(testFn).toHaveBeenCalledTimes(2)
 })
 
+test('evict the least recently used entry beyond maxSize', () => {
+    const identity = vi.fn((value: string) => value)
+    const memoizedFunc = memoize(identity, { maxSize: 2 })
+
+    memoizedFunc('a')
+    memoizedFunc('b')
+    memoizedFunc('a')
+    memoizedFunc('c')
+    expect(Array.from(memoizedFunc.cache.keys())).to.deep.equal(['["a"]', '["c"]'])
+
+    memoizedFunc('a')
+    memoizedFunc('b')
+    expect(identity).toHaveBeenCalledTimes(4)
+})
+
+test('move a refreshed expired entry to the most recently used position', () => {
+    vi.useFakeTimers()
+    const memoizedFunc = memoize(testFn, { ttl: 1000, maxSize: 2 })
+
+    memoizedFunc(1, 1)
+    memoizedFunc(2, 2)
+    vi.advanceTimersByTime(1000)
+    memoizedFunc(1, 1)
+    memoizedFunc(3, 3)
+    expect(Array.from(memoizedFunc.cache.keys())).to.deep.equal(['[1,1]', '[3,3]'])
+    vi.useRealTimers()
+})
+
+test('keep hitting the cache while evictions reset the remembered keys', () => {
+    const identity = vi.fn((value: string) => value)
+    const memoizedFunc = memoize(identity, { maxSize: 1 })
+
+    for (const value of ['a', 'b', 'c', 'd', 'd'])
+        memoizedFunc(value)
+    expect(Array.from(memoizedFunc.cache.keys())).to.deep.equal(['["d"]'])
+    expect(identity).toHaveBeenCalledTimes(4)
+})
+
+test('reject a maxSize that is not a positive integer', () => {
+    const invalidSizes = [
+        0,
+        -1,
+        1.5,
+        Number.NaN,
+        Number.POSITIVE_INFINITY,
+    ]
+    for (const maxSize of invalidSizes)
+        expect(() => memoize(testFn, { maxSize })).toThrow(RangeError)
+})
+
 test('decorator', () => {
     class TestClass {
-        @decMemoize({ ttl: 1000 })
+        @decMemoize({ ttl: 1000, maxSize: 10 })
         testMethod(a: number, b: number) {
             return testFn(a, b)
         }
