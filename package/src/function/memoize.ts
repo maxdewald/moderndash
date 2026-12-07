@@ -57,9 +57,7 @@ export function memoize<TFunc extends GenericFunction<TFunc>, Cache extends Map<
     func: TFunc,
     options: { resolver?: (...args: Parameters<TFunc>) => string, ttl?: number, maxSize?: number } = {},
 ): TFunc & { cache: Cache } {
-    const resolver = options.resolver ?? defaultResolver
-    const ttl = options.ttl
-    const maxSize = options.maxSize
+    const { resolver = defaultResolver, ttl, maxSize } = options
     if (maxSize !== undefined && !(Number.isInteger(maxSize) && maxSize > 0))
         throw new RangeError(`maxSize must be a positive integer, got ${maxSize}`)
     const cache = new Map() as Cache
@@ -88,7 +86,9 @@ export function memoize<TFunc extends GenericFunction<TFunc>, Cache extends Map<
             result,
             Date.now(),
         ])
-        if (maxSize !== undefined && cache.size > maxSize)
+        // A loop, not an if: entries added directly through `cache.set` can push it over by more than one.
+        // eslint-disable-next-line no-unmodified-loop-condition
+        while (maxSize !== undefined && cache.size > maxSize)
             cache.delete(cache.keys().next().value!)
         if (keys.size > cache.size * 2)
             keys.clear()

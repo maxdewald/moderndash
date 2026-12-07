@@ -83,6 +83,13 @@ test('evict the least recently used entry beyond maxSize', () => {
     memoizedFunc('a')
     memoizedFunc('b')
     expect(identity).toHaveBeenCalledTimes(4)
+
+    memoizedFunc.cache.set('["x"]', [
+        'x',
+        Date.now(),
+    ])
+    memoizedFunc('d')
+    expect(memoizedFunc.cache.size).to.equal(2)
 })
 
 test('move a refreshed expired entry to the most recently used position', () => {
