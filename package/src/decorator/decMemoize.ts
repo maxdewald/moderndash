@@ -8,6 +8,7 @@ import { memoize } from '@function/memoize.js'
  * **Options:**
  * - `resolver` A function that determines the cache key for storing the result based on the arguments provided.
  * - `ttl` sets the time to live for the cache in milliseconds. After `ttl` milliseconds, the next call to the memoized function will result in a cache miss.
+ * - `maxSize` sets the maximum number of cached entries. When it is exceeded, the least recently used entry is removed.
  *
  * Look at {@link memoize} for the non-decorator version.
  *
@@ -29,6 +30,7 @@ import { memoize } from '@function/memoize.js'
  * @param options The options object.
  * @param options.resolver - A function that determines the cache key for storing the result based on the arguments provided.
  * @param options.ttl - The time to live for the cache in milliseconds.
+ * @param options.maxSize - The maximum number of cached entries, a positive integer.
  */
 
 export function decMemoize(options: Parameters<typeof memoize>[1] = {}) {
