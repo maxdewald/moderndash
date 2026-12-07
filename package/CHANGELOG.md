@@ -1,5 +1,11 @@
 # moderndash
 
+## 6.1.0
+
+### Minor Changes
+
+- `memoize` | Feature | New `maxSize` option caps the cache and evicts the least recently used entry. Also available on `decMemoize` ([#232](https://github.com/maxdewald/moderndash/pull/232))
+
 ## 6.0.2
 
 ### Patch Changes
