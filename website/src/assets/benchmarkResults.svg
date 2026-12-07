@@ -25,21 +25,22 @@
   <text x="634.1999999999999" y="102" text-anchor="middle" class="lib">lodash</text>
   <text x="763.4" y="102" text-anchor="middle" class="lib">remeda</text>
   <text x="44" y="142" class="fn">isEqual</text>
-  <text x="246.6" y="142" text-anchor="middle" class="num none">1.03×</text>
+  <rect x="204.6" y="122" width="84" height="28" rx="6" fill="#dcfce7"/>
+  <text x="246.6" y="142" text-anchor="middle" class="num faster">1.04×</text>
   <text x="375.79999999999995" y="142" text-anchor="middle" class="num none">1.00×</text>
   <rect x="463" y="122" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="505" y="142" text-anchor="middle" class="num slower">0.66×</text>
+  <text x="505" y="142" text-anchor="middle" class="num slower">0.71×</text>
   <rect x="592.1999999999999" y="122" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="634.1999999999999" y="142" text-anchor="middle" class="num slower">0.59×</text>
+  <text x="634.1999999999999" y="142" text-anchor="middle" class="num slower">0.60×</text>
   <rect x="721.4" y="122" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="763.4" y="142" text-anchor="middle" class="num faster best">1.75×</text>
+  <text x="763.4" y="142" text-anchor="middle" class="num faster best">1.79×</text>
   <line x1="32" y1="156" x2="828" y2="156" class="rule"/>
   <text x="44" y="182" class="fn">isEmpty</text>
   <rect x="204.6" y="162" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="182" text-anchor="middle" class="num faster best">1.32×</text>
+  <text x="246.6" y="182" text-anchor="middle" class="num faster best">1.30×</text>
   <text x="375.79999999999995" y="182" text-anchor="middle" class="num none">1.00×</text>
   <rect x="463" y="162" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="505" y="182" text-anchor="middle" class="num slower">0.92×</text>
+  <text x="505" y="182" text-anchor="middle" class="num slower">0.93×</text>
   <rect x="592.1999999999999" y="162" width="84" height="28" rx="6" fill="#fee2e2"/>
   <text x="634.1999999999999" y="182" text-anchor="middle" class="num slower">0.04×</text>
   <text x="763.4" y="182" text-anchor="middle" class="num none">–</text>
@@ -49,31 +50,32 @@
   <text x="375.79999999999995" y="222" text-anchor="middle" class="num none">1.00×</text>
   <text x="505" y="222" text-anchor="middle" class="num none best">1.00×</text>
   <rect x="592.1999999999999" y="202" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="634.1999999999999" y="222" text-anchor="middle" class="num slower">0.88×</text>
+  <text x="634.1999999999999" y="222" text-anchor="middle" class="num slower">0.86×</text>
   <rect x="721.4" y="202" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="763.4" y="222" text-anchor="middle" class="num slower">0.90×</text>
+  <text x="763.4" y="222" text-anchor="middle" class="num slower">0.89×</text>
   <line x1="32" y1="236" x2="828" y2="236" class="rule"/>
   <text x="44" y="262" class="fn">sort</text>
   <rect x="204.6" y="242" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="262" text-anchor="middle" class="num faster">1.10×</text>
+  <text x="246.6" y="262" text-anchor="middle" class="num faster">1.08×</text>
   <text x="375.79999999999995" y="262" text-anchor="middle" class="num none">1.00×</text>
   <rect x="463" y="242" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="505" y="262" text-anchor="middle" class="num faster best">1.25×</text>
+  <text x="505" y="262" text-anchor="middle" class="num faster best">1.20×</text>
   <rect x="592.1999999999999" y="242" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="634.1999999999999" y="262" text-anchor="middle" class="num slower">0.71×</text>
+  <text x="634.1999999999999" y="262" text-anchor="middle" class="num slower">0.69×</text>
   <text x="763.4" y="262" text-anchor="middle" class="num none">–</text>
   <line x1="32" y1="276" x2="828" y2="276" class="rule"/>
   <text x="44" y="302" class="fn">debounce</text>
-  <text x="246.6" y="302" text-anchor="middle" class="num none">1.01×</text>
+  <text x="246.6" y="302" text-anchor="middle" class="num none">1.03×</text>
   <text x="375.79999999999995" y="302" text-anchor="middle" class="num none">1.00×</text>
-  <text x="505" y="302" text-anchor="middle" class="num none">1.01×</text>
+  <text x="505" y="302" text-anchor="middle" class="num none">0.99×</text>
   <rect x="592.1999999999999" y="282" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="634.1999999999999" y="302" text-anchor="middle" class="num faster best">5.00×</text>
-  <text x="763.4" y="302" text-anchor="middle" class="num none">0.98×</text>
+  <text x="634.1999999999999" y="302" text-anchor="middle" class="num faster best">5.05×</text>
+  <rect x="721.4" y="282" width="84" height="28" rx="6" fill="#fee2e2"/>
+  <text x="763.4" y="302" text-anchor="middle" class="num slower">0.96×</text>
   <line x1="32" y1="316" x2="828" y2="316" class="rule"/>
   <text x="44" y="342" class="fn">memoize</text>
   <rect x="204.6" y="322" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="246.6" y="342" text-anchor="middle" class="num slower">0.87×</text>
+  <text x="246.6" y="342" text-anchor="middle" class="num slower">0.89×</text>
   <text x="375.79999999999995" y="342" text-anchor="middle" class="num none best">1.00×</text>
   <rect x="463" y="322" width="84" height="28" rx="6" fill="#fee2e2"/>
   <text x="505" y="342" text-anchor="middle" class="num slower">0.25×</text>
@@ -83,37 +85,37 @@
   <line x1="32" y1="356" x2="828" y2="356" class="rule"/>
   <text x="44" y="382" class="fn">merge</text>
   <rect x="204.6" y="362" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="382" text-anchor="middle" class="num faster best">7.01×</text>
+  <text x="246.6" y="382" text-anchor="middle" class="num faster best">6.95×</text>
   <text x="375.79999999999995" y="382" text-anchor="middle" class="num none">1.00×</text>
   <rect x="463" y="362" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="505" y="382" text-anchor="middle" class="num faster">4.62×</text>
+  <text x="505" y="382" text-anchor="middle" class="num faster">4.64×</text>
   <rect x="592.1999999999999" y="362" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="634.1999999999999" y="382" text-anchor="middle" class="num slower">0.44×</text>
+  <text x="634.1999999999999" y="382" text-anchor="middle" class="num slower">0.45×</text>
   <rect x="721.4" y="362" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="763.4" y="382" text-anchor="middle" class="num faster">5.77×</text>
+  <text x="763.4" y="382" text-anchor="middle" class="num faster">5.59×</text>
   <line x1="32" y1="396" x2="828" y2="396" class="rule"/>
   <text x="44" y="422" class="fn">get</text>
   <rect x="204.6" y="402" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="422" text-anchor="middle" class="num faster best">2.23×</text>
+  <text x="246.6" y="422" text-anchor="middle" class="num faster best">2.15×</text>
   <text x="375.79999999999995" y="422" text-anchor="middle" class="num none">1.00×</text>
   <rect x="463" y="402" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="505" y="422" text-anchor="middle" class="num slower">0.58×</text>
+  <text x="505" y="422" text-anchor="middle" class="num slower">0.54×</text>
   <rect x="592.1999999999999" y="402" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="634.1999999999999" y="422" text-anchor="middle" class="num faster">1.23×</text>
+  <text x="634.1999999999999" y="422" text-anchor="middle" class="num faster">1.18×</text>
   <text x="763.4" y="422" text-anchor="middle" class="num none">–</text>
   <line x1="32" y1="436" x2="828" y2="436" class="rule"/>
   <text x="44" y="462" class="fn">set</text>
   <rect x="204.6" y="442" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="462" text-anchor="middle" class="num faster best">3.36×</text>
+  <text x="246.6" y="462" text-anchor="middle" class="num faster best">3.26×</text>
   <text x="375.79999999999995" y="462" text-anchor="middle" class="num none">1.00×</text>
   <text x="505" y="462" text-anchor="middle" class="num none">–</text>
   <rect x="592.1999999999999" y="442" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="634.1999999999999" y="462" text-anchor="middle" class="num faster">1.12×</text>
+  <text x="634.1999999999999" y="462" text-anchor="middle" class="num faster">1.09×</text>
   <text x="763.4" y="462" text-anchor="middle" class="num none">–</text>
   <line x1="32" y1="476" x2="828" y2="476" class="rule"/>
   <text x="44" y="502" class="fn">titleCase</text>
   <rect x="204.6" y="482" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="502" text-anchor="middle" class="num faster best">2.20×</text>
+  <text x="246.6" y="502" text-anchor="middle" class="num faster best">2.13×</text>
   <text x="375.79999999999995" y="502" text-anchor="middle" class="num none">1.00×</text>
   <rect x="463" y="482" width="84" height="28" rx="6" fill="#fee2e2"/>
   <text x="505" y="502" text-anchor="middle" class="num slower">0.86×</text>
@@ -123,60 +125,61 @@
   <line x1="32" y1="516" x2="828" y2="516" class="rule"/>
   <text x="44" y="542" class="fn">camelCase</text>
   <rect x="204.6" y="522" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="542" text-anchor="middle" class="num faster best">3.13×</text>
+  <text x="246.6" y="542" text-anchor="middle" class="num faster best">2.94×</text>
   <text x="375.79999999999995" y="542" text-anchor="middle" class="num none">1.00×</text>
   <rect x="463" y="522" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="505" y="542" text-anchor="middle" class="num slower">0.53×</text>
+  <text x="505" y="542" text-anchor="middle" class="num slower">0.50×</text>
   <rect x="592.1999999999999" y="522" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="634.1999999999999" y="542" text-anchor="middle" class="num slower">0.63×</text>
+  <text x="634.1999999999999" y="542" text-anchor="middle" class="num slower">0.57×</text>
   <text x="763.4" y="542" text-anchor="middle" class="num none">–</text>
   <line x1="32" y1="556" x2="828" y2="556" class="rule"/>
   <text x="44" y="582" class="fn">kebabCase</text>
   <rect x="204.6" y="562" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="582" text-anchor="middle" class="num faster best">2.42×</text>
+  <text x="246.6" y="582" text-anchor="middle" class="num faster best">2.35×</text>
   <text x="375.79999999999995" y="582" text-anchor="middle" class="num none">1.00×</text>
   <rect x="463" y="562" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="505" y="582" text-anchor="middle" class="num slower">0.44×</text>
+  <text x="505" y="582" text-anchor="middle" class="num slower">0.42×</text>
   <rect x="592.1999999999999" y="562" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="634.1999999999999" y="582" text-anchor="middle" class="num slower">0.64×</text>
+  <text x="634.1999999999999" y="582" text-anchor="middle" class="num slower">0.60×</text>
   <text x="763.4" y="582" text-anchor="middle" class="num none">–</text>
   <line x1="32" y1="596" x2="828" y2="596" class="rule"/>
   <text x="44" y="622" class="fn">chunk</text>
   <rect x="204.6" y="602" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="622" text-anchor="middle" class="num faster best">1.64×</text>
+  <text x="246.6" y="622" text-anchor="middle" class="num faster best">1.62×</text>
   <text x="375.79999999999995" y="622" text-anchor="middle" class="num none">1.00×</text>
   <rect x="463" y="602" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="505" y="622" text-anchor="middle" class="num slower">0.93×</text>
+  <text x="505" y="622" text-anchor="middle" class="num slower">0.94×</text>
   <rect x="592.1999999999999" y="602" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="634.1999999999999" y="622" text-anchor="middle" class="num faster">1.44×</text>
+  <text x="634.1999999999999" y="622" text-anchor="middle" class="num faster">1.45×</text>
   <text x="763.4" y="622" text-anchor="middle" class="num none">1.00×</text>
   <line x1="32" y1="636" x2="828" y2="636" class="rule"/>
   <text x="44" y="662" class="fn">pick</text>
   <rect x="204.6" y="642" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="662" text-anchor="middle" class="num faster best">1.25×</text>
+  <text x="246.6" y="662" text-anchor="middle" class="num faster best">1.24×</text>
   <text x="375.79999999999995" y="662" text-anchor="middle" class="num none">1.00×</text>
   <text x="505" y="662" text-anchor="middle" class="num none">0.99×</text>
   <rect x="592.1999999999999" y="642" width="84" height="28" rx="6" fill="#fee2e2"/>
   <text x="634.1999999999999" y="662" text-anchor="middle" class="num slower">0.19×</text>
-  <text x="763.4" y="662" text-anchor="middle" class="num none">1.00×</text>
+  <text x="763.4" y="662" text-anchor="middle" class="num none">1.02×</text>
   <line x1="32" y1="676" x2="828" y2="676" class="rule"/>
   <text x="44" y="702" class="fn">omit</text>
   <rect x="204.6" y="682" width="84" height="28" rx="6" fill="#dcfce7"/>
-  <text x="246.6" y="702" text-anchor="middle" class="num faster best">2.22×</text>
+  <text x="246.6" y="702" text-anchor="middle" class="num faster best">2.26×</text>
   <text x="375.79999999999995" y="702" text-anchor="middle" class="num none">1.00×</text>
-  <text x="505" y="702" text-anchor="middle" class="num none">0.98×</text>
+  <text x="505" y="702" text-anchor="middle" class="num none">0.99×</text>
   <rect x="592.1999999999999" y="682" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="634.1999999999999" y="702" text-anchor="middle" class="num slower">0.36×</text>
-  <text x="763.4" y="702" text-anchor="middle" class="num none">0.98×</text>
+  <text x="634.1999999999999" y="702" text-anchor="middle" class="num slower">0.37×</text>
+  <text x="763.4" y="702" text-anchor="middle" class="num none">0.99×</text>
   <line x1="32" y1="716" x2="828" y2="716" class="rule"/>
   <text x="44" y="742" class="fn">difference</text>
-  <text x="246.6" y="742" text-anchor="middle" class="num none">0.98×</text>
+  <rect x="204.6" y="722" width="84" height="28" rx="6" fill="#fee2e2"/>
+  <text x="246.6" y="742" text-anchor="middle" class="num slower">0.96×</text>
   <text x="375.79999999999995" y="742" text-anchor="middle" class="num none best">1.00×</text>
   <rect x="463" y="722" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="505" y="742" text-anchor="middle" class="num slower">0.91×</text>
+  <text x="505" y="742" text-anchor="middle" class="num slower">0.90×</text>
   <rect x="592.1999999999999" y="722" width="84" height="28" rx="6" fill="#fee2e2"/>
   <text x="634.1999999999999" y="742" text-anchor="middle" class="num slower">0.14×</text>
   <rect x="721.4" y="722" width="84" height="28" rx="6" fill="#fee2e2"/>
-  <text x="763.4" y="742" text-anchor="middle" class="num slower">0.71×</text>
+  <text x="763.4" y="742" text-anchor="middle" class="num slower">0.68×</text>
   <text x="32" y="788" class="meta">Node 26.13.1 · AMD EPYC 9V74 80-Core Processor · – = no such function</text>
 </svg>
