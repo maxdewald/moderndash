@@ -9,10 +9,10 @@
     },
     "devDependencies": {
         "@types/lodash-es": "4.17.12",
-        "es-toolkit": "1.53.2",
+        "es-toolkit": "1.54.0",
         "lodash-es": "4.18.1",
         "moderndash": "../package",
-        "radashi": "13.1.1",
+        "radashi": "13.1.2",
         "rambda": "11.4.0",
         "remeda": "2.62.4"
     }
