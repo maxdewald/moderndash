@@ -1,8 +1,6 @@
 import type { CompareFunction } from '@helpers/ArrayTypeUtils.js'
 import type { MinimumLengthArray } from 'type-fest'
 
-import { fastArrayFlat } from '@helpers/fastArrayFlat.js'
-
 import { unique } from './unique.js'
 
 /**
@@ -43,18 +41,23 @@ export function intersection<TArrays extends MinimumLengthArray<unknown[], 2>, T
     const compareFunction = compareFnProvided && arraysOrCompareFn.pop() as CompareFunction<TArrays>
 
     const arrays = arraysOrCompareFn as TArrays
+
+    // Fewer than two arrays: nothing to intersect with.
+    // (Without this guard, `every` on zero rest arrays would keep everything.)
+    if (arrays.length < 2) {
+        return []
+    }
     const firstArray = unique(arrays.shift()!)
-    const combinedRestArray = fastArrayFlat(arrays)
 
     if (!compareFunction) {
-        const restSet = new Set(combinedRestArray)
-        return firstArray.filter(element => restSet.has(element))
+        const restSets = arrays.map(array => new Set(array))
+        return firstArray.filter(element => restSets.every(set => set.has(element)))
     }
 
     const intersection: TArrays[0] = []
 
     for (const element of firstArray) {
-        if (combinedRestArray.some(item => compareFunction(element, item))) {
+        if (arrays.every(array => array.some(item => compareFunction(element, item)))) {
             intersection.push(element)
         }
     }
